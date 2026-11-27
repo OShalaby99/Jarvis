@@ -14,9 +14,10 @@
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "postStartCommand": "bash .devcontainer/start.sh",
-  "forwardPorts": [10000],
+  "forwardPorts": [8000, 10000],
   "portsAttributes": {
-    "10000": { "label": "Jarvis", "onAutoForward": "openBrowser" }
+    "8000": { "label": "Jarvis HUD", "onAutoForward": "openBrowser" },
+    "10000": { "label": "Jarvis (classic UI)", "onAutoForward": "silent" }
   },
   "customizations": {
     "codespaces": { "openFiles": [".devcontainer/HOW-TO-USE.md"] }

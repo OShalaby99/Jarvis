@@ -16,7 +16,8 @@ This repo installs nothing on your laptop. Jarvis runs on a cloud server, and yo
 2. Under **Recommended secrets**, paste your OpenRouter key into `OPENROUTER_API_KEY`, then click
    **Create codespace**.
 3. Wait about 10–15 minutes the first time while it installs (you'll see progress in the terminal).
-   Jarvis then opens in a new tab. Click **Continue without sharing** on the popup and start chatting.
+   Then open the **Ports** tab, hover over **Jarvis HUD (8000)**, click the globe icon, and press **INITIALIZE**.
+   Click the mic (or hold Space) to talk. Voice input needs Chrome or Edge.
 4. Next time, reopen it from https://github.com/codespaces. It starts in about a minute.
 
 Only you can open it (it's private to your GitHub login). It stops after 30 minutes idle, and your chats are
@@ -37,6 +38,13 @@ Render's free plan may ask for a credit card.
    `OPENJARVIS_API_KEY`. This is your Jarvis password.
 6. Open your service URL (for example `https://jarvis-xxxx.onrender.com`). Go to **Settings**, paste the
    password into the API key field, and start chatting.
+
+## The HUD
+
+`hud/` holds an Iron Man-style interface: an animated core, live diagnostics, a transcript, and voice.
+Voice uses the browser's built-in speech recognition and text-to-speech, so it needs no extra keys or installs.
+(In Chrome, speech recognition is processed by Google.) Jarvis gets a calm, witty British personality from the
+system prompt in `hud/index.html`. `hud/server.py` serves the page and relays chat to the OpenJarvis server.
 
 ## Using it from code / other apps
 

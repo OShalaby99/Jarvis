@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #02060c;
+    --panel: rgba(6, 22, 36, 0.55);
+    --line: rgba(79, 216, 255, 0.28);
+    --cyan: #4fd8ff;
+    --cyan-dim: #2a8fb0;
+    --ice: #d8f6ff;
+    --amber: #ffb547;
+    --red: #ff5a5f;
+    --text: #bfe9f7;
+    --muted: #5f8fa3;
+    --accent: var(--cyan);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    overflow: hidden;
+  }
+  /* backdrop: grid, vignette, scanlines */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(20, 90, 130, 0.22) 0%, rgba(2, 6, 12, 0) 60%),
+      linear-gradient(rgba(79, 216, 255, 0.045) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgba(79, 216, 255, 0.045) 1px, transparent 1px) 0 0 / 44px 44px;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  .mono { font-family: "Share Tech Mono", ui-monospace, monospace; }
+  .hd { font-family: "Orbitron", "Rajdhani", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  .app {
+    position: relative; z-index: 1; height: 100%;
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) 1fr minmax(300px, 400px);
+    grid-template-rows: auto 1fr auto;
+    gap: 16px; padding: 16px 20px;
+  }
+  header {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--line); padding-bottom: 10px;
+  }
+  .brand { font-size: 22px; color: var(--ice); text-shadow: 0 0 12px var(--accent); }
+  .brand small { display: block; font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: 0.3em; color: var(--muted); margin-top: 2px; }
+  .clock { text-align: right; }
+  .clock .t { font-size: 26px; color: var(--ice); }
+  .clock .d { font-size: 12px; color: var(--muted); letter-spacing: 0.2em; }
+
+  .app > * { min-width: 0; }
+  .bar input { min-width: 0; }
+  .panel {
+    position: relative; background: var(--panel); border: 1px solid var(--line);
+    padding: 14px 16px; backdrop-filter: blur(4px); min-height: 0;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .panel h2 { font-size: 11px; margin: 0 0 12px; color: var(--accent); font-weight: 500; }
+  .panel h2::before { content: "▮ "; }
+
+  /* left: system readouts */
+  .sys { display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  .row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 5px 0; border-bottom: 1px dashed rgba(79,216,255,0.12); }
+  .row span:first-child { color: var(--muted); letter-spacing: 0.12em; }
+  .row span:last-child { color: var(--ice); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+  .ok { color: #6dffb0 !important; } .bad { color: var(--red) !important; }
+  .bars { display: flex; gap: 3px; height: 38px; align-items: flex-end; }
+  .bars i { flex: 1; background: linear-gradient(to top, var(--cyan-dim), var(--accent)); opacity: 0.75; transition: height 0.25s; }
+  .ctl { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .ctl label { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+  .ctl select {
+    width: 100%; background: rgba(2, 12, 20, 0.9); color: var(--text); border: 1px solid var(--line);
+    font: inherit; font-size: 13px; padding: 6px;
+  }
+  .toggle { appearance: none; width: 38px; height: 18px; border: 1px solid var(--line); background: transparent; position: relative; cursor: pointer; }
+  .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: var(--muted); transition: 0.2s; }
+  .toggle:checked { border-color: var(--accent); }
+  .toggle:checked::after { left: 22px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  /* center: the core */
+  .core { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  #reactor { width: 100%; height: 100%; max-width: 640px; max-height: 640px; }
+  .state {
+    position: absolute; bottom: 4%; left: 0; right: 0; text-align: center;
+    font-size: 13px; color: var(--accent); text-shadow: 0 0 10px var(--accent);
+  }
+  .caption {
+    position: absolute; top: 3%; left: 6%; right: 6%; text-align: center; font-size: 15px;
+    color: var(--ice); opacity: 0.85; min-height: 1.4em;
+  }
+
+  /* right: transcript */
+  .log { display: flex; flex-direction: column; min-height: 0; }
+  #log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; scroll-behavior: smooth; }
+  #log::-webkit-scrollbar { width: 4px; } #log::-webkit-scrollbar-thumb { background: var(--line); }
+  .msg { font-size: 15.5px; line-height: 1.4; animation: in 0.3s ease-out; }
+  .msg .who { font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: 0.25em; margin-bottom: 2px; }
+  .msg.user .who { color: var(--amber); }
+  .msg.jarvis .who { color: var(--accent); }
+  .msg.user .txt { color: #ffe2b8; }
+  .msg.jarvis .txt { color: var(--ice); white-space: pre-wrap; }
+  .msg.error .txt { color: var(--red); }
+  .cursor::after { content: "▌"; color: var(--accent); animation: blink 0.8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes in { from { opacity: 0; transform: translateY(4px); } }
+
+  /* bottom: input */
+  .bar { grid-column: 1 / -1; display: flex; gap: 12px; align-items: stretch; }
+  .bar input {
+    flex: 1; background: rgba(4, 18, 30, 0.8); border: 1px solid var(--line); color: var(--ice);
+    font: inherit; font-size: 17px; padding: 12px 16px; outline: none;
+  }
+  .bar input:focus { border-color: var(--accent); box-shadow: 0 0 12px rgba(79,216,255,0.25); }
+  .bar input::placeholder { color: var(--muted); }
+  .btn {
+    background: rgba(79, 216, 255, 0.08); border: 1px solid var(--accent); color: var(--accent);
+    font-family: "Orbitron", sans-serif; font-size: 12px; letter-spacing: 0.2em; padding: 0 22px; cursor: pointer;
+    transition: 0.2s; min-height: 48px;
+  }
+  .btn:hover { background: rgba(79, 216, 255, 0.2); box-shadow: 0 0 14px rgba(79,216,255,0.35); }
+  .btn.mic { width: 64px; padding: 0; display: grid; place-items: center; }
+  .btn.mic.live { border-color: var(--amber); color: var(--amber); background: rgba(255,181,71,0.15); box-shadow: 0 0 18px rgba(255,181,71,0.5); }
+  .btn svg { width: 22px; height: 22px; }
+  .hint { font-size: 12px; color: var(--muted); text-align: center; grid-column: 1 / -1; margin-top: -8px; }
+
+  /* boot overlay */
+  #boot {
+    position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 28px; transition: opacity 0.8s;
+  }
+  #boot.gone { opacity: 0; pointer-events: none; }
+  #boot .title { font-size: clamp(30px, 7vw, 64px); color: var(--ice); text-shadow: 0 0 24px var(--cyan); letter-spacing: 0.5em; margin-right: -0.5em; }
+  #boot .sub { color: var(--muted); font-size: 12px; letter-spacing: 0.35em; }
+  #bootlog { font-size: 13px; color: var(--cyan-dim); min-height: 8em; width: min(520px, 90vw); white-space: pre-line; }
+  #boot .btn { padding: 14px 34px; font-size: 14px; }
+
+  body.listening { --accent: var(--amber); }
+  body.error { --accent: var(--red); }
+
+  @media (max-width: 980px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; grid-template-rows: auto 46vh auto auto auto; height: auto; min-height: 100%; padding: 12px 16px; }
+    .sys { order: 4; } .core { order: 1; } .log { order: 2; max-height: 40vh; min-height: 200px; }
+    .bar { order: 3; position: sticky; bottom: 0; background: var(--bg); padding: 8px 0; }
+    .hint { order: 5; }
+    .clock .t { font-size: 20px; }
+    .app { gap: 12px; }
+    .brand { font-size: 17px; }
+    .brand small { letter-spacing: 0.15em; }
+    .btn { padding: 0 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="boot">
+  <div class="title hd">JARVIS</div>
+  <div class="sub mono">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+  <div id="bootlog" class="mono"></div>
+  <button class="btn" id="init">INITIALIZE</button>
+</div>
+
+<div class="app">
+  <header>
+    <div class="brand hd">J.A.R.V.I.S.<small>PERSONAL INTELLIGENCE INTERFACE</small></div>
+    <div class="clock"><div class="t mono" id="time">--:--:--</div><div class="d mono" id="date"></div></div>
+  </header>
+
+  <aside class="panel sys">
+    <div>
+      <h2 class="hd">Diagnostics</h2>
+      <div class="row mono"><span>CORE LINK</span><span id="link">CHECKING</span></div>
+      <div class="row mono"><span>MODEL</span><span id="model">—</span></div>
+      <div class="row mono"><span>LAST RESPONSE</span><span id="latency">—</span></div>
+      <div class="row mono"><span>EXCHANGES</span><span id="count">0</span></div>
+      <div class="row mono"><span>SESSION</span><span id="uptime">00:00:00</span></div>
+      <div class="row mono"><span>VOICE INPUT</span><span id="sr">—</span></div>
+    </div>
+    <div>
+      <h2 class="hd">Activity</h2>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div>
+      <h2 class="hd">Controls</h2>
+      <div class="ctl">
+        <label>Speak replies <input type="checkbox" class="toggle" id="speakOn" checked></label>
+        <label>Conversation mode <input type="checkbox" class="toggle" id="convo"></label>
+        <select id="voice" aria-label="Voice"></select>
+      </div>
+    </div>
+  </aside>
+
+  <main class="core">
+    <div class="caption" id="caption"></div>
+    <canvas id="reactor" aria-hidden="true"></canvas>
+    <div class="state hd" id="state">STANDBY</div>
+  </main>
+
+  <section class="panel log">
+    <h2 class="hd">Transcript</h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <form class="bar" id="form" autocomplete="off">
+    <button type="button" class="btn mic" id="mic" title="Talk (hold Space)" aria-label="Talk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <input id="text" placeholder="Speak or type a command…" aria-label="Message">
+    <button class="btn" type="submit">SEND</button>
+  </form>
+  <div class="hint mono">CLICK THE MIC OR HOLD SPACE TO TALK · ESC TO INTERRUPT</div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const SYSTEM_PROMPT = [
+    "You are JARVIS, a highly capable personal AI assistant with a calm, composed manner and a dry, understated British wit.",
+    "Address the user as \"sir\". Be loyal, precise and quietly confident; never gush.",
+    "Your replies are usually spoken aloud, so keep them short and natural: one to three sentences unless the user asks for detail.",
+    "Do not use markdown, bullet points, code blocks or emoji unless the user explicitly asks for written detail.",
+    "If you don't know something or can't do it, say so plainly and suggest the next best step.",
+  ].join(" ");
+
+  // ---------- state ----------
+  const S = { mode: "boot", level: 0, target: 0, history: [], count: 0, started: Date.now(), abort: null };
+  const STATE_LABEL = { idle: "STANDBY", listening: "LISTENING", thinking: "PROCESSING", speaking: "SPEAKING", error: "FAULT" };
+  function setMode(m) {
+    S.mode = m;
+    $("state").textContent = STATE_LABEL[m] || m.toUpperCase();
+    document.body.classList.toggle("listening", m === "listening");
+    document.body.classList.toggle("error", m === "error");
+    $("mic").classList.toggle("live", m === "listening");
+  }
+
+  // ---------- clock / uptime / bars ----------
+  const bars = $("bars");
+  for (let i = 0; i < 24; i++) bars.appendChild(document.createElement("i"));
+  function tick() {
+    const now = new Date();
+    $("time").textContent = now.toLocaleTimeString([], { hour12: false });
+    $("date").textContent = now.toLocaleDateString([], { weekday: "long", day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+    const s = Math.floor((Date.now() - S.started) / 1000);
+    $("uptime").textContent = [s / 3600, (s % 3600) / 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
+    const busy = S.mode === "thinking" || S.mode === "speaking" || S.mode === "listening";
+    for (const b of bars.children) b.style.height = (busy ? 25 + Math.random() * 75 : 8 + Math.random() * 22) + "%";
+  }
+  setInterval(tick, 1000); tick();
+
+  async function checkLink() {
+    try {
+      const r = await fetch("/api/health", { cache: "no-store" });
+      $("link").textContent = r.ok ? "ONLINE" : "DEGRADED";
+      $("link").className = r.ok ? "ok" : "bad";
+    } catch { $("link").textContent = "OFFLINE"; $("link").className = "bad"; }
+  }
+  setInterval(checkLink, 15000); checkLink();
+  fetch("/api/config").then((r) => r.json()).then((c) => { $("model").textContent = c.model.replace(/^openrouter\//, ""); $("model").title = c.model; }).catch(() => {});
+
+  // ---------- reactor ----------
+  const cv = $("reactor"), cx = cv.getContext("2d");
+  function fit() {
+    const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener("resize", fit);
+  let spin = 0;
+  function accent() { return getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#4fd8ff"; }
+  function arc(r, a0, a1, w, color, alpha) {
+    cx.beginPath(); cx.arc(0, 0, r, a0, a1); cx.lineWidth = w; cx.strokeStyle = color; cx.globalAlpha = alpha; cx.stroke();
+  }
+  function frame(t) {
+    const w = cv.clientWidth, h = cv.clientHeight, R = Math.min(w, h) * 0.42, col = accent();
+    // level targets per mode
+    const m = S.mode;
+    if (m === "idle" || m === "boot") S.target = 0.18 + 0.06 * Math.sin(t / 900);
+    else if (m === "listening") S.target = 0.45 + 0.35 * Math.abs(Math.sin(t / 140)) * Math.random();
+    else if (m === "thinking") S.target = 0.5 + 0.1 * Math.sin(t / 120);
+    else if (m === "speaking") S.target = 0.35 + 0.6 * Math.random();
+    else S.target = 0.3;
+    S.level += (S.target - S.level) * 0.12;
+    spin += m === "thinking" ? 0.045 : m === "speaking" ? 0.012 : 0.004;
+
+    cx.clearRect(0, 0, w, h);
+    cx.save(); cx.translate(w / 2, h / 2); cx.lineCap = "butt";
+    cx.shadowColor = col; cx.shadowBlur = 12;
+
+    // outer tick ring
+    cx.save(); cx.rotate(spin * 0.5);
+    for (let i = 0; i < 120; i++) {
+      const a = (i / 120) * Math.PI * 2, long = i % 10 === 0;
+      cx.beginPath(); cx.globalAlpha = long ? 0.9 : 0.35; cx.strokeStyle = col; cx.lineWidth = long ? 2 : 1;
+      cx.moveTo(Math.cos(a) * R, Math.sin(a) * R); cx.lineTo(Math.cos(a) * (R - (long ? 14 : 7)), Math.sin(a) * (R - (long ? 14 : 7))); cx.stroke();
+    }
+    cx.restore();
+    arc(R + 8, 0, Math.PI * 2, 1, col, 0.25);
+
+    // segmented arcs, counter-rotating
+    cx.save(); cx.rotate(-spin * 1.3);
+    for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2; arc(R * 0.86, a, a + Math.PI * 0.45, 5, col, 0.85); }
+    cx.restore();
+    cx.save(); cx.rotate(spin * 2.1);
+    for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; arc(R * 0.78, a, a + Math.PI * 0.18, 2, col, 0.6); }
+    cx.restore();
+
+    // dashed middle ring
+    cx.save(); cx.rotate(-spin * 0.7); cx.setLineDash([3, 9]); arc(R * 0.68, 0, Math.PI * 2, 2, col, 0.55); cx.setLineDash([]); cx.restore();
+
+    // reactive segments around the core
+    const segs = 12, inner = R * 0.36, outer = R * (0.5 + 0.1 * S.level);
+    cx.save(); cx.rotate(spin * 0.9);
+    for (let i = 0; i < segs; i++) {
+      const a = (i / segs) * Math.PI * 2, span = (Math.PI * 2) / segs * 0.62;
+      cx.beginPath(); cx.arc(0, 0, outer, a, a + span); cx.arc(0, 0, inner, a + span, a, true); cx.closePath();
+      cx.globalAlpha = 0.25 + 0.55 * S.level; cx.fillStyle = col; cx.fill();
+    }
+    cx.restore();
+
+    // glowing core
+    const coreR = R * (0.24 + 0.08 * S.level);
+    const g = cx.createRadialGradient(0, 0, 0, 0, 0, coreR * 1.9);
+    g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.25, col); g.addColorStop(1, "rgba(0,0,0,0)");
+    cx.globalAlpha = 0.55 + 0.45 * S.level; cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, coreR * 1.9, 0, Math.PI * 2); cx.fill();
+    arc(coreR, 0, Math.PI * 2, 2, "#ffffff", 0.7);
+
+    cx.restore(); cx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- transcript ----------
+  const log = $("log");
+  function addMsg(who, text, cls) {
+    const el = document.createElement("div");
+    el.className = "msg " + cls;
+    el.innerHTML = '<div class="who"></div><div class="txt"></div>';
+    el.querySelector(".who").textContent = who;
+    el.querySelector(".txt").textContent = text;
+    log.appendChild(el); log.scrollTop = log.scrollHeight;
+    return el.querySelector(".txt");
+  }
+  const clean = (s) => s.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\*\*|__|`|^#+\s*/gm, "").replace(/^\s*[-*]\s+/gm, "• ");
+
+  // ---------- speech out ----------
+  const synth = window.speechSynthesis;
+  let voices = [], queue = 0;
+  function pickVoices() {
+    if (!synth) return;
+    voices = synth.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+    const sel = $("voice"), saved = (() => { try { return localStorage.getItem("jarvis.voice"); } catch { return null; } })();
+    const score = (v) => (/en-GB/i.test(v.lang) ? 4 : 0) + (/male|daniel|george|arthur|ryan|oliver|brian/i.test(v.name) && !/female/i.test(v.name) ? 3 : 0) + (/google|natural|neural|online/i.test(v.name) ? 1 : 0);
+    voices.sort((a, b) => score(b) - score(a));
+    sel.innerHTML = "";
+    for (const v of voices) { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o); }
+    if (saved && voices.some((v) => v.name === saved)) sel.value = saved;
+    if (!voices.length) sel.innerHTML = "<option>Default system voice</option>";
+  }
+  if (synth) { pickVoices(); synth.onvoiceschanged = pickVoices; } else { $("voice").innerHTML = "<option>Voice output unavailable</option>"; }
+  $("voice").addEventListener("change", (e) => { try { localStorage.setItem("jarvis.voice", e.target.value); } catch {} });
+
+  function speak(text) {
+    if (!synth || !$("speakOn").checked || !text.trim()) return;
+    const u = new SpeechSynthesisUtterance(text);
+    const v = voices.find((x) => x.name === $("voice").value);
+    if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = 1.02; u.pitch = 0.92;
+    queue++;
+    u.onstart = () => setMode("speaking");
+    u.onend = u.onerror = () => {
+      queue = Math.max(0, queue - 1);
+      if (queue === 0 && S.mode === "speaking") { setMode("idle"); if ($("convo").checked) setTimeout(listen, 350); }
+    };
+    synth.speak(u);
+  }
+  function stopSpeaking() { if (synth) synth.cancel(); queue = 0; }
+
+  // ---------- speech in ----------
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, heard = "";
+  $("sr").textContent = SR ? "READY" : "UNSUPPORTED";
+  $("sr").className = SR ? "ok" : "bad";
+  function listen() {
+    if (!SR) { addMsg("SYSTEM", "Voice input needs Chrome or Edge. You can still type, sir.", "jarvis error"); return; }
+    if (rec) { rec.stop(); return; }
+    stopSpeaking();
+    heard = "";
+    rec = new SR();
+    rec.lang = navigator.language || "en-GB"; rec.interimResults = true; rec.continuous = false;
+    rec.onstart = () => { setMode("listening"); $("caption").textContent = ""; };
+    rec.onresult = (e) => {
+      let interim = ""; heard = "";
+      for (const r of e.results) (r.isFinal ? (heard += r[0].transcript) : (interim += r[0].transcript));
+      $("caption").textContent = (heard + interim).trim();
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") addMsg("SYSTEM", "Microphone access was blocked. Allow it in the browser's address bar, sir.", "jarvis error");
+    };
+    rec.onend = () => {
+      rec = null;
+      const said = (heard || $("caption").textContent).trim();
+      $("caption").textContent = "";
+      if (S.mode === "listening") setMode("idle");
+      if (said) send(said);
+    };
+    try { rec.start(); } catch { rec = null; }
+  }
+  $("mic").addEventListener("click", listen);
+  let spaceDown = false;
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { stopSpeaking(); if (S.abort) S.abort.abort(); if (rec) rec.abort(); setMode("idle"); }
+    if (e.code === "Space" && document.activeElement !== $("text") && !spaceDown && S.mode !== "boot") { spaceDown = true; e.preventDefault(); if (!rec) listen(); }
+  });
+  addEventListener("keyup", (e) => { if (e.code === "Space" && spaceDown) { spaceDown = false; if (rec) rec.stop(); } });
+
+  // ---------- chat ----------
+  async function send(text) {
+    text = text.trim();
+    if (!text) return;
+    stopSpeaking();
+    if (S.abort) S.abort.abort();
+    addMsg("YOU", text, "user");
+    S.history.push({ role: "user", content: text });
+    S.history = S.history.slice(-20);
+    const out = addMsg("JARVIS", "", "jarvis");
+    out.classList.add("cursor");
+    setMode("thinking");
+    const t0 = performance.now();
+    const ac = new AbortController(); S.abort = ac;
+    let full = "", spoken = 0, failed = false;
+
+    const flushSpeech = (final) => {
+      const shown = clean(full);
+      const rest = shown.slice(spoken);
+      const m = final ? rest.length : (() => { const r = rest.match(/^[\s\S]*?[.!?…](\s|$)/); return r ? r[0].length : 0; })();
+      if (m > 0) { speak(rest.slice(0, m)); spoken += m; }
+    };
+
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: ac.signal,
+        body: JSON.stringify({ stream: true, messages: [{ role: "system", content: SYSTEM_PROMPT }, ...S.history] }),
+      });
+      if (!r.ok || !r.body) throw new Error((await r.text()).slice(0, 300) || "HTTP " + r.status);
+      const reader = r.body.getReader(), dec = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+          if (!line.startsWith("data:")) continue;
+          const data = line.slice(5).trim();
+          if (data === "[DONE]") continue;
+          try {
+            const j = JSON.parse(data), d = j.choices && j.choices[0] && j.choices[0].delta;
+            if (d && d.content) {
+              if (!full) $("latency").textContent = Math.round(performance.now() - t0) + " MS";
+              full += d.content;
+              out.textContent = clean(full);
+              log.scrollTop = log.scrollHeight;
+              if (!/^Sorry, an error occurred/.test(full)) flushSpeech(false);
+            }
+          } catch {}
+        }
+      }
+      if (/^Sorry, an error occurred/.test(full)) throw new Error(full.replace(/^Sorry, an error occurred:\s*/, ""));
+      if (!full.trim()) throw new Error("Empty response from the core.");
+      flushSpeech(true);
+      S.history.push({ role: "assistant", content: clean(full) });
+      $("count").textContent = ++S.count;
+    } catch (err) {
+      if (err.name === "AbortError") { out.classList.remove("cursor"); return; }
+      failed = true;
+      if (S.history.length && S.history[S.history.length - 1].role === "user") S.history.pop();
+      out.parentElement.classList.add("error");
+      out.textContent = "I'm afraid something went wrong, sir. " + err.message;
+      setMode("error");
+      speak("I'm afraid something went wrong, sir.");
+      setTimeout(() => { if (S.mode === "error") setMode("idle"); }, 2500);
+    } finally {
+      out.classList.remove("cursor");
+      if (S.abort === ac) S.abort = null;
+      if (!failed && S.mode === "thinking") setMode("idle");
+    }
+  }
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("text").value; $("text").value = ""; send(v); });
+
+  // ---------- boot ----------
+  const BOOT = ["Initializing neural interface", "Calibrating voice systems", "Establishing link to core", "All systems nominal"];
+  fit(); requestAnimationFrame(frame);
+  $("init").addEventListener("click", async () => {
+    $("init").remove();
+    const bl = $("bootlog");
+    for (const line of BOOT) { bl.textContent += "> " + line + " …"; await new Promise((r) => setTimeout(r, 380)); bl.textContent += " OK\n"; }
+    await new Promise((r) => setTimeout(r, 300));
+    $("boot").classList.add("gone");
+    setMode("idle"); fit();
+    const h = new Date().getHours();
+    const part = h < 5 ? "evening" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
+    const hello = `Good ${part}, sir. All systems are online. How may I help?`;
+    addMsg("JARVIS", hello, "jarvis");
+    speak(hello);
+  });
+})();
+</script>
+</body>
+</html>
