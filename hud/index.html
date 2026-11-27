@@ -270,7 +270,9 @@
     } catch { $("link").textContent = "OFFLINE"; $("link").className = "bad"; }
   }
   setInterval(checkLink, 15000); checkLink();
-  fetch("/api/config").then((r) => r.json()).then((c) => { $("model").textContent = c.model.replace(/^openrouter\//, ""); $("model").title = c.model; }).catch(() => {});
+  const shortModel = (m) => (m || "").replace(/^openrouter\//, "");
+  function showModel(m, chain) { $("model").textContent = shortModel(m); $("model").title = chain ? "Fallback order: " + chain.join(" → ") : m; }
+  fetch("/api/config").then((r) => r.json()).then((c) => showModel(c.model, c.models)).catch(() => {});
 
   // ---------- reactor ----------
   const cv = $("reactor"), cx = cv.getContext("2d");
@@ -454,7 +456,13 @@
         method: "POST", headers: { "Content-Type": "application/json" }, signal: ac.signal,
         body: JSON.stringify({ stream: true, messages: [{ role: "system", content: SYSTEM_PROMPT }, ...S.history] }),
       });
-      if (!r.ok || !r.body) throw new Error((await r.text()).slice(0, 300) || "HTTP " + r.status);
+      if (!r.ok || !r.body) {
+        const t = await r.text();
+        let msg = t; try { msg = JSON.parse(t).error || t; } catch {}
+        throw new Error(msg.slice(0, 400) || "HTTP " + r.status);
+      }
+      const used = r.headers.get("X-Jarvis-Model");
+      if (used) { out.previousElementSibling.textContent = "JARVIS · " + shortModel(used).toUpperCase(); $("model").textContent = shortModel(used); }
       const reader = r.body.getReader(), dec = new TextDecoder();
       let buf = "";
       for (;;) {

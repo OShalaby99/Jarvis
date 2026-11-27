@@ -10,9 +10,13 @@
   - Pick a voice in **Controls** (British voices are listed first).
 - **Classic OpenJarvis page:** still available as **Jarvis (classic UI) (10000)** in the Ports tab.
 - **Next times:** open the Codespace from https://github.com/codespaces. Jarvis starts automatically.
-- **Restart Jarvis manually:** run `bash .devcontainer/start.sh` in the terminal.
+- **Restart Jarvis manually:** run `bash .devcontainer/start.sh --restart` in the terminal.
   Logs: `~/jarvis.log` (core) and `~/jarvis-hud.log` (HUD).
-- **Change the model:** `pkill -f "jarvis serve"; pkill -f hud/server.py; JARVIS_MODEL=openrouter/<model-id> bash .devcontainer/start.sh`
+- **Brain (Claude → ChatGPT → free):** Jarvis tries Claude first, then ChatGPT, then the free OpenRouter models,
+  using only the ones whose key you've added at https://github.com/settings/codespaces
+  (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`). After adding a key, reload the Codespace when
+  prompted and run `bash .devcontainer/start.sh --restart`. The HUD shows which model answered each message.
+- **Pick models yourself:** `JARVIS_MODELS=claude-opus-5-5,gpt-5-mini bash .devcontainer/start.sh --restart`
 - **Missing key warning:** add `OPENROUTER_API_KEY` at https://github.com/settings/codespaces
   (give it access to this repository), then stop and restart the Codespace.
 

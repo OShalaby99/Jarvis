@@ -39,6 +39,21 @@ Render's free plan may ask for a credit card.
 6. Open your service URL (for example `https://jarvis-xxxx.onrender.com`). Go to **Settings**, paste the
    password into the API key field, and start chatting.
 
+## Brain: Claude, then ChatGPT, then free
+
+Jarvis tries the models below in order and falls back to the next one if one fails (bad key, no credit,
+outage). Only models whose key is set as a Codespaces secret are used:
+
+| Order | Key (Codespaces secret) | Default model | Cost |
+|---|---|---|---|
+| 1 | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5` | paid API ([console.anthropic.com](https://console.anthropic.com)) |
+| 2 | `OPENAI_API_KEY` | `gpt-5-mini` | paid API ([platform.openai.com](https://platform.openai.com/api-keys)) |
+| 3 | `OPENROUTER_API_KEY` | `openrouter/openrouter/free` | free |
+
+A Claude Pro or ChatGPT Plus subscription doesn't include API access: API keys are billed separately.
+Override the models with `JARVIS_CLAUDE_MODEL`, `JARVIS_OPENAI_MODEL`, `JARVIS_FREE_MODEL`, or set the
+whole chain with `JARVIS_MODELS=a,b,c`. After changing keys, run `bash .devcontainer/start.sh --restart`.
+
 ## The HUD
 
 `hud/` holds an Iron Man-style interface: an animated core, live diagnostics, a transcript, and voice.
