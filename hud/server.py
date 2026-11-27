@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Serves the Jarvis HUD and relays chat requests to the OpenJarvis server.
 
-Standard library only. The HUD talks to this server (same origin), and this
-server forwards /api/* to OpenJarvis, adding its API key when one is set.
+The HUD talks to this server (same origin), and this server forwards chat to
+OpenJarvis, adding its API key when one is set. If the optional Kokoro voice is
+installed (kokoro-onnx + model files), it also speaks replies via /api/tts.
+Everything else is standard library.
 
     python3 hud/server.py            # http://127.0.0.1:8000
 
@@ -12,13 +14,16 @@ Environment:
     OPENJARVIS_API_KEY       sent as a Bearer token to OpenJarvis, if set
     JARVIS_MODELS            comma-separated fallback chain, tried in order until one
                              answers (default: JARVIS_MODEL, else openrouter/openrouter/free)
+    JARVIS_TTS_DIR           folder with kokoro-v1.0.onnx + voices-v1.0.bin (default ~/.jarvis-tts)
 """
 
 from __future__ import annotations
 
 import http.client
+import io
 import json
 import os
+import threading
 import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -31,6 +36,40 @@ MODELS = [
     if m.strip()
 ]
 ERROR_PREFIX = "Sorry, an error occurred"
+TTS_DIR = os.environ.get("JARVIS_TTS_DIR", os.path.expanduser("~/.jarvis-tts"))
+_tts = {"engine": None, "error": None, "lock": threading.Lock()}
+
+
+def _load_tts():
+    """Load the Kokoro voice once, on first use. Returns None if unavailable."""
+    with _tts["lock"]:
+        if _tts["engine"] is None and _tts["error"] is None:
+            try:
+                from kokoro_onnx import Kokoro
+
+                _tts["engine"] = Kokoro(
+                    os.path.join(TTS_DIR, "kokoro-v1.0.onnx"), os.path.join(TTS_DIR, "voices-v1.0.bin")
+                )
+            except Exception as exc:  # not installed, or model files missing
+                _tts["error"] = str(exc)
+        return _tts["engine"]
+
+
+def tts_available() -> bool:
+    if _tts["engine"] is not None:
+        return True
+    if _tts["error"] is not None:
+        return False
+    try:
+        import importlib.util
+
+        return importlib.util.find_spec("kokoro_onnx") is not None and os.path.exists(
+            os.path.join(TTS_DIR, "kokoro-v1.0.onnx")
+        )
+    except Exception:
+        return False
+
+
 ROUTES = {"/api/chat": ("POST", "/v1/chat/completions"), "/api/health": ("GET", "/health")}
 
 
@@ -52,7 +91,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/config":
-            body = json.dumps({"model": MODELS[0], "models": MODELS}).encode()
+            body = json.dumps({"model": MODELS[0], "models": MODELS, "tts": tts_available()}).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
@@ -66,10 +105,45 @@ class Handler(SimpleHTTPRequestHandler):
             super().do_GET()
 
     def do_POST(self):
-        if self.path in ROUTES:
+        if self.path == "/api/tts":
+            self._tts()
+        elif self.path in ROUTES:
             self._relay("POST")
         else:
             self.send_error(404)
+
+    def _tts(self) -> None:
+        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            req = json.loads(self.rfile.read(length) or b"{}")
+            text = str(req.get("text", "")).strip()[:1000]
+            voice = str(req.get("voice") or "bm_george")
+            speed = min(max(float(req.get("speed") or 1.0), 0.5), 2.0)
+        except (ValueError, TypeError):
+            self.send_error(400, "Invalid JSON")
+            return
+        engine = _load_tts() if text else None
+        if engine is None:
+            self._send_json(503 if text else 400, {"error": _tts["error"] or "No text"})
+            return
+        try:
+            import soundfile as sf
+
+            if voice not in engine.get_voices():
+                voice = "bm_george"
+            with _tts["lock"]:  # one synthesis at a time keeps the small machine responsive
+                audio, rate = engine.create(text, voice=voice, speed=speed, lang="en-gb")
+            buf = io.BytesIO()
+            sf.write(buf, audio, rate, format="WAV", subtype="PCM_16")
+            data = buf.getvalue()
+        except Exception as exc:
+            self._send_json(500, {"error": f"Voice synthesis failed: {exc}"})
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "audio/wav")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
 
     def _send_json(self, status: int, obj: dict) -> None:
         msg = json.dumps(obj).encode()

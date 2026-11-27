@@ -190,6 +190,7 @@
       <div class="row mono"><span>EXCHANGES</span><span id="count">0</span></div>
       <div class="row mono"><span>SESSION</span><span id="uptime">00:00:00</span></div>
       <div class="row mono"><span>VOICE INPUT</span><span id="sr">—</span></div>
+      <div class="row mono"><span>WAKE WORD</span><span id="wakeState">—</span></div>
     </div>
     <div>
       <h2 class="hd">Activity</h2>
@@ -198,6 +199,7 @@
     <div>
       <h2 class="hd">Controls</h2>
       <div class="ctl">
+        <label>Always listening ("Jarvis") <input type="checkbox" class="toggle" id="wake" checked></label>
         <label>Speak replies <input type="checkbox" class="toggle" id="speakOn" checked></label>
         <label>Conversation mode <input type="checkbox" class="toggle" id="convo"></label>
         <select id="voice" aria-label="Voice"></select>
@@ -223,7 +225,7 @@
     <input id="text" placeholder="Speak or type a command…" aria-label="Message">
     <button class="btn" type="submit">SEND</button>
   </form>
-  <div class="hint mono">CLICK THE MIC OR HOLD SPACE TO TALK · ESC TO INTERRUPT</div>
+  <div class="hint mono">SAY "JARVIS" · OR CLICK THE MIC / HOLD SPACE · ESC TO INTERRUPT</div>
 </div>
 
 <script>
@@ -238,11 +240,12 @@
   ].join(" ");
 
   // ---------- state ----------
-  const S = { mode: "boot", level: 0, target: 0, history: [], count: 0, started: Date.now(), abort: null };
+  const SRx = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const S = { replying: false, mode: "boot", level: 0, target: 0, history: [], count: 0, started: Date.now(), abort: null };
   const STATE_LABEL = { idle: "STANDBY", listening: "LISTENING", thinking: "PROCESSING", speaking: "SPEAKING", error: "FAULT" };
   function setMode(m) {
     S.mode = m;
-    $("state").textContent = STATE_LABEL[m] || m.toUpperCase();
+    $("state").textContent = m === "idle" && SRx && $("wake").checked ? "SAY \u201CJARVIS\u201D" : STATE_LABEL[m] || m.toUpperCase();
     document.body.classList.toggle("listening", m === "listening");
     document.body.classList.toggle("error", m === "error");
     $("mic").classList.toggle("live", m === "listening");
@@ -272,7 +275,7 @@
   setInterval(checkLink, 15000); checkLink();
   const shortModel = (m) => (m || "").replace(/^openrouter\//, "");
   function showModel(m, chain) { $("model").textContent = shortModel(m); $("model").title = chain ? "Fallback order: " + chain.join(" → ") : m; }
-  fetch("/api/config").then((r) => r.json()).then((c) => showModel(c.model, c.models)).catch(() => {});
+  fetch("/api/config").then((r) => r.json()).then((c) => { showModel(c.model, c.models); ttsServer = !!c.tts; buildVoiceList(); }).catch(() => {});
 
   // ---------- reactor ----------
   const cv = $("reactor"), cx = cv.getContext("2d");
@@ -358,49 +361,141 @@
   const clean = (s) => s.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\*\*|__|`|^#+\s*/gm, "").replace(/^\s*[-*]\s+/gm, "• ");
 
   // ---------- speech out ----------
+  // Two engines: the Kokoro British voices served by hud/server.py (if installed),
+  // and the browser's own voices as a fallback.
   const synth = window.speechSynthesis;
-  let voices = [], queue = 0;
-  function pickVoices() {
-    if (!synth) return;
-    voices = synth.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
-    const sel = $("voice"), saved = (() => { try { return localStorage.getItem("jarvis.voice"); } catch { return null; } })();
-    const score = (v) => (/en-GB/i.test(v.lang) ? 4 : 0) + (/male|daniel|george|arthur|ryan|oliver|brian/i.test(v.name) && !/female/i.test(v.name) ? 3 : 0) + (/google|natural|neural|online/i.test(v.name) ? 1 : 0);
-    voices.sort((a, b) => score(b) - score(a));
-    sel.innerHTML = "";
-    for (const v of voices) { const o = document.createElement("option"); o.value = v.name; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o); }
-    if (saved && voices.some((v) => v.name === saved)) sel.value = saved;
-    if (!voices.length) sel.innerHTML = "<option>Default system voice</option>";
-  }
-  if (synth) { pickVoices(); synth.onvoiceschanged = pickVoices; } else { $("voice").innerHTML = "<option>Voice output unavailable</option>"; }
-  $("voice").addEventListener("change", (e) => { try { localStorage.setItem("jarvis.voice", e.target.value); } catch {} });
+  const KOKORO = [["bm_george", "George"], ["bm_daniel", "Daniel"], ["bm_lewis", "Lewis"], ["bm_fable", "Fable"]];
+  let browserVoices = [], ttsServer = false;
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
-  function speak(text) {
-    if (!synth || !$("speakOn").checked || !text.trim()) return;
-    const u = new SpeechSynthesisUtterance(text);
-    const v = voices.find((x) => x.name === $("voice").value);
-    if (v) { u.voice = v; u.lang = v.lang; }
-    u.rate = 1.02; u.pitch = 0.92;
-    queue++;
-    u.onstart = () => setMode("speaking");
-    u.onend = u.onerror = () => {
-      queue = Math.max(0, queue - 1);
-      if (queue === 0 && S.mode === "speaking") { setMode("idle"); if ($("convo").checked) setTimeout(listen, 350); }
+  function buildVoiceList() {
+    const sel = $("voice"), cur = sel.value || store.get("jarvis.voice2");
+    sel.innerHTML = "";
+    const group = (label, items) => {
+      if (!items.length) return;
+      const g = document.createElement("optgroup"); g.label = label;
+      for (const [value, text] of items) { const o = document.createElement("option"); o.value = value; o.textContent = text; g.appendChild(o); }
+      sel.appendChild(g);
     };
-    synth.speak(u);
+    if (ttsServer) group("Jarvis voices (British)", KOKORO.map(([id, n]) => ["k:" + id, n + " · British"]));
+    group("Browser voices", browserVoices.map((v) => ["b:" + v.name, `${v.name} (${v.lang})`]));
+    if (!sel.options.length) { const o = document.createElement("option"); o.value = "b:"; o.textContent = "Default system voice"; sel.appendChild(o); }
+    if (cur && [...sel.options].some((o) => o.value === cur)) sel.value = cur;
   }
-  function stopSpeaking() { if (synth) synth.cancel(); queue = 0; }
+  function pickBrowserVoices() {
+    if (!synth) return;
+    const score = (v) => (/en-GB/i.test(v.lang) ? 4 : 0) + (/male|daniel|george|arthur|ryan|oliver|brian/i.test(v.name) && !/female/i.test(v.name) ? 3 : 0) + (/google|natural|neural|online/i.test(v.name) ? 1 : 0);
+    browserVoices = synth.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("en")).sort((a, b) => score(b) - score(a));
+    buildVoiceList();
+  }
+  if (synth) { pickBrowserVoices(); synth.onvoiceschanged = pickBrowserVoices; } else buildVoiceList();
+  $("voice").addEventListener("change", (e) => store.set("jarvis.voice2", e.target.value));
+
+  const SP = { q: [], playing: false, gen: 0 };
+  const audioEl = new Audio();
+  function browserSay(text, name) {
+    return new Promise((done) => {
+      if (!synth) return done();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = browserVoices.find((x) => x.name === name) || browserVoices[0];
+      if (v) { u.voice = v; u.lang = v.lang; }
+      u.rate = 1.02; u.pitch = 0.92;
+      u.onend = u.onerror = () => done();
+      synth.speak(u);
+    });
+  }
+  function playBlob(blob) {
+    return new Promise((done) => {
+      const url = URL.createObjectURL(blob);
+      const finish = () => { URL.revokeObjectURL(url); audioEl.onended = audioEl.onerror = null; done(); };
+      audioEl.onended = audioEl.onerror = finish;
+      audioEl.src = url;
+      audioEl.play().catch(finish);
+    });
+  }
+  function speak(text) {
+    if (!$("speakOn").checked || !text.trim()) return;
+    const v = $("voice").value || "b:";
+    const item = { text, kind: v[0], voice: v.slice(2) };
+    if (item.kind === "k") {  // start synthesizing now, so it's ready when its turn comes
+      item.blob = fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: item.voice }) })
+        .then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+    }
+    SP.q.push(item);
+    pump();
+  }
+  async function pump() {
+    if (SP.playing) return;
+    const item = SP.q.shift();
+    if (!item) { speechDone(); return; }
+    SP.playing = true;
+    const gen = SP.gen;
+    setMode("speaking");
+    pauseListening();
+    if (item.kind === "k") {
+      const blob = await item.blob;
+      if (gen !== SP.gen) return;
+      if (blob) await playBlob(blob); else await browserSay(item.text, "");
+    } else {
+      await browserSay(item.text, item.voice);
+    }
+    if (gen !== SP.gen) return;
+    SP.playing = false;
+    pump();
+  }
+  function speechDone() {
+    if (S.mode === "speaking") setMode("idle");
+    afterReply(true);
+  }
+  function stopSpeaking() {
+    SP.gen++; SP.q = []; SP.playing = false;
+    try { audioEl.pause(); } catch {}
+    if (synth) synth.cancel();
+  }
 
   // ---------- speech in ----------
+  // "command": one utterance (mic button, Space, conversation mode).
+  // "wake": always listening in the background for "Jarvis".
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec = null, heard = "";
+  const WAKE = /\b(?:(?:hey|hi|ok|okay|yo)[\s,]+)?(?:jarvis|jarvas|jervis|javis|jarviss)\b[\s,.!?]*/i;
+  let rec = null, recKind = null, heard = "", armedUntil = 0, quickEnds = 0, lastStart = 0;
   $("sr").textContent = SR ? "READY" : "UNSUPPORTED";
   $("sr").className = SR ? "ok" : "bad";
+  const wakeOn = () => !!SR && $("wake").checked;
+  function wakeStatus() {
+    const el = $("wakeState");
+    el.textContent = !SR ? "UNSUPPORTED" : !$("wake").checked ? "OFF" : recKind === "wake" ? "LISTENING" : "PAUSED";
+    el.className = recKind === "wake" ? "ok" : !SR ? "bad" : "";
+    if (S.mode === "idle") $("state").textContent = wakeOn() ? "SAY “JARVIS”" : "STANDBY";
+  }
+  function stopRec() {
+    if (rec) { const r = rec; rec = null; r.onend = null; try { r.abort(); } catch {} }
+    recKind = null; wakeStatus();
+  }
+  function pauseListening() { if (recKind === "wake") stopRec(); }
+  function chime() {
+    try {
+      const ac = chime.ctx || (chime.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      [880, 1320].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.09;
+        o.frequency.value = f; o.type = "sine"; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        o.start(t); o.stop(t + 0.18);
+      });
+    } catch {}
+  }
+  function afterReply(fromSpeech) {
+    if (S.replying || SP.playing || SP.q.length || S.mode === "boot") return;
+    if (fromSpeech && $("convo").checked && recKind !== "command") { setTimeout(() => { if (!rec && !S.replying && !SP.playing) listen(); }, 350); return; }
+    setTimeout(startWake, 300);
+  }
+
   function listen() {
     if (!SR) { addMsg("SYSTEM", "Voice input needs Chrome or Edge. You can still type, sir.", "jarvis error"); return; }
-    if (rec) { rec.stop(); return; }
-    stopSpeaking();
+    if (recKind === "command") { rec.stop(); return; }
+    stopRec(); stopSpeaking();
     heard = "";
-    rec = new SR();
+    rec = new SR(); recKind = "command"; wakeStatus();
     rec.lang = navigator.language || "en-GB"; rec.interimResults = true; rec.continuous = false;
     rec.onstart = () => { setMode("listening"); $("caption").textContent = ""; };
     rec.onresult = (e) => {
@@ -412,21 +507,72 @@
       if (e.error === "not-allowed" || e.error === "service-not-allowed") addMsg("SYSTEM", "Microphone access was blocked. Allow it in the browser's address bar, sir.", "jarvis error");
     };
     rec.onend = () => {
-      rec = null;
-      const said = (heard || $("caption").textContent).trim();
+      rec = null; recKind = null;
+      const said = (heard || $("caption").textContent).trim().replace(WAKE, "").trim();
       $("caption").textContent = "";
       if (S.mode === "listening") setMode("idle");
-      if (said) send(said);
+      if (said) send(said); else afterReply(false);
     };
-    try { rec.start(); } catch { rec = null; }
+    try { rec.start(); } catch { rec = null; recKind = null; }
   }
+
+  function arm() {
+    armedUntil = Date.now() + 8000;
+    setMode("listening"); chime();
+    $("caption").textContent = "Yes, sir?";
+    setTimeout(() => {
+      if (armedUntil && Date.now() >= armedUntil) { armedUntil = 0; if (S.mode === "listening") setMode("idle"); $("caption").textContent = ""; }
+    }, 8100);
+  }
+  function dispatch(text) { armedUntil = 0; stopRec(); $("caption").textContent = ""; setMode("idle"); send(text); }
+
+  function startWake() {
+    if (!wakeOn() || rec || S.mode === "boot" || S.replying || SP.playing || SP.q.length) { wakeStatus(); return; }
+    rec = new SR(); recKind = "wake";
+    rec.lang = navigator.language || "en-GB"; rec.continuous = true; rec.interimResults = true;
+    lastStart = Date.now();
+    rec.onresult = (e) => {
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i], t = r[0].transcript.trim();
+        if (!t) continue;
+        if (armedUntil) {  // already woken: this is the command
+          $("caption").textContent = t;
+          if (r.isFinal) dispatch(t.replace(WAKE, "").trim() || t);
+          continue;
+        }
+        const m = t.match(WAKE);
+        if (!m) continue;
+        const after = t.slice(m.index + m[0].length).trim();
+        $("caption").textContent = after || "…";
+        if (r.isFinal) { if (after.length > 1) { chime(); dispatch(after); } else arm(); }
+      }
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        $("wake").checked = false;
+        addMsg("SYSTEM", "Microphone access was blocked, so I can't listen for my name. Allow it in the address bar, sir.", "jarvis error");
+      }
+    };
+    rec.onend = () => {
+      rec = null; recKind = null;
+      // Chrome ends long sessions on its own; restart, backing off if it keeps failing fast.
+      quickEnds = Date.now() - lastStart < 1500 ? quickEnds + 1 : 0;
+      wakeStatus();
+      if (wakeOn()) setTimeout(startWake, quickEnds > 3 ? 5000 : 250);
+    };
+    try { rec.start(); } catch { rec = null; recKind = null; }
+    wakeStatus();
+  }
+  $("wake").addEventListener("change", () => { store.set("jarvis.wake", $("wake").checked ? "1" : "0"); if ($("wake").checked) startWake(); else if (recKind === "wake") stopRec(); wakeStatus(); });
+  if (store.get("jarvis.wake") === "0") $("wake").checked = false;
+
   $("mic").addEventListener("click", listen);
   let spaceDown = false;
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { stopSpeaking(); if (S.abort) S.abort.abort(); if (rec) rec.abort(); setMode("idle"); }
-    if (e.code === "Space" && document.activeElement !== $("text") && !spaceDown && S.mode !== "boot") { spaceDown = true; e.preventDefault(); if (!rec) listen(); }
+    if (e.key === "Escape") { stopSpeaking(); if (S.abort) S.abort.abort(); if (recKind === "command") stopRec(); armedUntil = 0; $("caption").textContent = ""; setMode("idle"); setTimeout(startWake, 300); }
+    if (e.code === "Space" && document.activeElement !== $("text") && !spaceDown && S.mode !== "boot") { spaceDown = true; e.preventDefault(); if (recKind !== "command") listen(); }
   });
-  addEventListener("keyup", (e) => { if (e.code === "Space" && spaceDown) { spaceDown = false; if (rec) rec.stop(); } });
+  addEventListener("keyup", (e) => { if (e.code === "Space" && spaceDown) { spaceDown = false; if (recKind === "command") rec.stop(); } });
 
   // ---------- chat ----------
   async function send(text) {
@@ -434,6 +580,8 @@
     if (!text) return;
     stopSpeaking();
     if (S.abort) S.abort.abort();
+    stopRec();
+    S.replying = true;
     addMsg("YOU", text, "user");
     S.history.push({ role: "user", content: text });
     S.history = S.history.slice(-20);
@@ -503,8 +651,9 @@
       setTimeout(() => { if (S.mode === "error") setMode("idle"); }, 2500);
     } finally {
       out.classList.remove("cursor");
-      if (S.abort === ac) S.abort = null;
+      if (S.abort === ac) { S.abort = null; S.replying = false; }
       if (!failed && S.mode === "thinking") setMode("idle");
+      if (!S.replying) afterReply(!failed);
     }
   }
   $("form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("text").value; $("text").value = ""; send(v); });
@@ -518,12 +667,13 @@
     for (const line of BOOT) { bl.textContent += "> " + line + " …"; await new Promise((r) => setTimeout(r, 380)); bl.textContent += " OK\n"; }
     await new Promise((r) => setTimeout(r, 300));
     $("boot").classList.add("gone");
-    setMode("idle"); fit();
+    setMode("idle"); fit(); wakeStatus();
     const h = new Date().getHours();
     const part = h < 5 ? "evening" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
     const hello = `Good ${part}, sir. All systems are online. How may I help?`;
     addMsg("JARVIS", hello, "jarvis");
     speak(hello);
+    if (!SP.playing && !SP.q.length) afterReply(false);
   });
 })();
 </script>

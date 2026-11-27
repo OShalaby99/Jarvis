@@ -48,7 +48,7 @@ outage). Only models whose key is set as a Codespaces secret are used:
 |---|---|---|---|
 | 1 | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5` | paid API ([console.anthropic.com](https://console.anthropic.com)) |
 | 2 | `OPENAI_API_KEY` | `gpt-5-mini` | paid API ([platform.openai.com](https://platform.openai.com/api-keys)) |
-| 3 | `OPENROUTER_API_KEY` | `openrouter/openrouter/free` | free |
+| 3 | `OPENROUTER_API_KEY` | ERNIE 5.5 Flash → Particle-1 → OpenRouter auto-pick (all `:free`) | free |
 
 A Claude Pro or ChatGPT Plus subscription doesn't include API access: API keys are billed separately.
 Override the models with `JARVIS_CLAUDE_MODEL`, `JARVIS_OPENAI_MODEL`, `JARVIS_FREE_MODEL`, or set the
@@ -57,9 +57,14 @@ whole chain with `JARVIS_MODELS=a,b,c`. After changing keys, run `bash .devconta
 ## The HUD
 
 `hud/` holds an Iron Man-style interface: an animated core, live diagnostics, a transcript, and voice.
-Voice uses the browser's built-in speech recognition and text-to-speech, so it needs no extra keys or installs.
-(In Chrome, speech recognition is processed by Google.) Jarvis gets a calm, witty British personality from the
-system prompt in `hud/index.html`. `hud/server.py` serves the page and relays chat to the OpenJarvis server.
+
+- **Always listening:** say "Jarvis" (then your request), using the browser's speech recognition
+  (Chrome/Edge; processed by Google, no key needed). It pauses while Jarvis talks so it doesn't hear itself.
+- **British voice:** free [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) voices (George, Daniel,
+  Lewis, Fable) synthesized in the Codespace by `hud/server.py`; installed by `.devcontainer/setup-voice.sh`.
+  Without it, the HUD falls back to the browser's voices.
+- **Personality:** a calm, witty British assistant, set by the system prompt in `hud/index.html`.
+- `hud/server.py` serves the page, relays chat to OpenJarvis with model fallback, and serves `/api/tts`.
 
 ## Using it from code / other apps
 

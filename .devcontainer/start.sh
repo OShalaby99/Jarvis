@@ -8,7 +8,8 @@
 # Models are included only when their key is set (as Codespaces secrets):
 #   ANTHROPIC_API_KEY  -> Claude      ($JARVIS_CLAUDE_MODEL,  default claude-sonnet-5-5)
 #   OPENAI_API_KEY     -> ChatGPT     ($JARVIS_OPENAI_MODEL,  default gpt-5-mini)
-#   OPENROUTER_API_KEY -> free models ($JARVIS_FREE_MODEL,    default openrouter/openrouter/free)
+#   OPENROUTER_API_KEY -> free models ($JARVIS_FREE_MODEL,    default: fastest free models measured,
+#                                      then OpenRouter's auto-pick as the last resort)
 # Set JARVIS_MODELS="model1,model2,..." to choose the chain yourself.
 set -uo pipefail
 
@@ -27,11 +28,14 @@ if [ "${1:-}" = "--restart" ]; then
 fi
 
 # ---- build the model chain ----
+# Fastest free models in testing (about 1.5-4 s per answer); free models come and go,
+# so OpenRouter's auto-pick stays at the end as a safety net.
+FREE_DEFAULT="openrouter/baidu/ernie-5.5-flash-preview:free,openrouter/particle-ai/particle-1:free,openrouter/openrouter/free"
 CHAIN="${JARVIS_MODELS:-${JARVIS_MODEL:-}}"
 if [ -z "$CHAIN" ]; then
   [ -n "${ANTHROPIC_API_KEY:-}" ]  && CHAIN="$CHAIN,${JARVIS_CLAUDE_MODEL:-claude-sonnet-5-5}"
   [ -n "${OPENAI_API_KEY:-}" ]     && CHAIN="$CHAIN,${JARVIS_OPENAI_MODEL:-gpt-5-mini}"
-  [ -n "${OPENROUTER_API_KEY:-}" ] && CHAIN="$CHAIN,${JARVIS_FREE_MODEL:-openrouter/openrouter/free}"
+  [ -n "${OPENROUTER_API_KEY:-}" ] && CHAIN="$CHAIN,${JARVIS_FREE_MODEL:-$FREE_DEFAULT}"
   CHAIN="${CHAIN#,}"
 fi
 if [ -z "$CHAIN" ]; then
@@ -46,7 +50,7 @@ MODEL="${CHAIN%%,*}"
 start_hud() {
   if ! curl -sf "http://127.0.0.1:$HUD_PORT/api/config" >/dev/null 2>&1; then
     JARVIS_MODELS="$CHAIN" HUD_PORT="$HUD_PORT" \
-      nohup python3 "$HERE/../hud/server.py" > "$HOME/jarvis-hud.log" 2>&1 < /dev/null &
+      nohup "$VENV/bin/python" "$HERE/../hud/server.py" > "$HOME/jarvis-hud.log" 2>&1 < /dev/null &
     sleep 1
   fi
   echo "Jarvis brain, in order: ${CHAIN//,/ -> }"

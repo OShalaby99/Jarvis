@@ -35,4 +35,5 @@ echo "==> Building the Rust extension"
 rm -rf /tmp/jarvis-rust-wheel /tmp/jarvis-req.txt
 
 "$VENV/bin/python" -c "import openjarvis_rust, anthropic; print('==> Jarvis installed')"
+bash "$HERE/setup-voice.sh" || echo "(Voice install failed; Jarvis will use the browser's voice.)"
 bash "$HERE/start.sh"
