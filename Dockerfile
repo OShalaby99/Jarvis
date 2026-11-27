@@ -65,8 +65,9 @@ FROM python:3.12.16-slim-bookworm
 COPY --from=builder /usr/local /usr/local
 COPY --from=builder /app /app
 WORKDIR /app
-RUN groupadd --system --gid 10001 openjarvis && \
-    useradd --system --uid 10001 --gid openjarvis \
+# UID 1000 is what Hugging Face Spaces runs containers as.
+RUN groupadd --system --gid 1000 openjarvis && \
+    useradd --system --uid 1000 --gid openjarvis \
         --create-home --home-dir /home/openjarvis openjarvis
 ENV HOME=/home/openjarvis \
     OPENJARVIS_HOME=/home/openjarvis/.openjarvis \

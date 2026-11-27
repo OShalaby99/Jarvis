@@ -8,9 +8,35 @@ This repo installs nothing on your laptop. Jarvis runs on a cloud server, and yo
 ## What you need
 
 1. A free **OpenRouter API key**: https://openrouter.ai/keys (no card needed).
-2. A free **Render** account: https://render.com (you can sign up with GitHub).
+2. A free **Hugging Face** account: https://huggingface.co/join (no card needed).
 
-## Deploy (about 10 minutes, all in the browser)
+## Deploy on Hugging Face Spaces (free, all in the browser)
+
+1. Go to https://huggingface.co/new-space.
+   - Space name: `jarvis`
+   - SDK: **Docker** → **Blank**
+   - Hardware: **CPU basic (free)**
+   - Visibility: **Private** (only you can open it while logged in)
+
+   Click **Create Space**.
+2. In the new Space, open **Settings → Variables and secrets** and add two **secrets**:
+   - `OPENROUTER_API_KEY`: your OpenRouter key
+   - `OPENJARVIS_API_KEY`: a long password you make up. This is your Jarvis password.
+3. Open the **Files** tab → **Add file → Upload files**, and upload these two files from this repo:
+   - [`Dockerfile`](Dockerfile)
+   - [`huggingface-space/README.md`](huggingface-space/README.md). Upload it as `README.md`, replacing the
+     Space's default one. Its header tells Hugging Face to use port 10000.
+
+   Commit. The build starts automatically and takes about 10–20 minutes (watch the **Logs** button).
+4. When the Space shows **Running**, open it. Go to **Settings**, paste your `OPENJARVIS_API_KEY` password
+   into the API key field, and chat.
+
+Free Spaces go to sleep after a long period with no visits and wake up when you open them again.
+Their disk is wiped on restart, so chat history doesn't persist.
+
+## Alternative: deploy on Render
+
+Render's free plan may ask for a credit card.
 
 1. Open https://dashboard.render.com/blueprint/new?repo=https://github.com/OShalaby99/Jarvis
    and connect your GitHub account if asked.
@@ -23,6 +49,8 @@ This repo installs nothing on your laptop. Jarvis runs on a cloud server, and yo
    password into the API key field, and start chatting.
 
 ## Using it from code / other apps
+
+(For API access from other apps, a Hugging Face Space must be **Public**: a private Space blocks requests that aren't from your logged-in browser. Your `OPENJARVIS_API_KEY` password still protects it either way.)
 
 The server is OpenAI-compatible:
 
