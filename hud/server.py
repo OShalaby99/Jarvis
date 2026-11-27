@@ -55,6 +55,10 @@ def _load_tts():
         return _tts["engine"]
 
 
+# Kokoro voice ids start with a language letter: a=US, b=UK English, f=French, ...
+TTS_LANGS = {"a": "en-us", "b": "en-gb", "f": "fr-fr", "e": "es", "i": "it", "p": "pt-br", "h": "hi"}
+
+
 def tts_available() -> bool:
     if _tts["engine"] is not None:
         return True
@@ -131,8 +135,9 @@ class Handler(SimpleHTTPRequestHandler):
 
             if voice not in engine.get_voices():
                 voice = "bm_george"
+            lang = TTS_LANGS.get(voice[0], "en-gb")
             with _tts["lock"]:  # one synthesis at a time keeps the small machine responsive
-                audio, rate = engine.create(text, voice=voice, speed=speed, lang="en-gb")
+                audio, rate = engine.create(text, voice=voice, speed=speed, lang=lang)
             buf = io.BytesIO()
             sf.write(buf, audio, rate, format="WAV", subtype="PCM_16")
             data = buf.getvalue()
@@ -262,6 +267,8 @@ def main() -> None:
     host = os.environ.get("HUD_HOST", "127.0.0.1")
     port = int(os.environ.get("HUD_PORT", "8000"))
     server = ThreadingHTTPServer((host, port), Handler)
+    if tts_available():  # load the voice now so the first reply isn't delayed
+        threading.Thread(target=_load_tts, daemon=True).start()
     print(f"Jarvis HUD on http://{host}:{port}  ->  {UPSTREAM.geturl()}  models: {', '.join(MODELS)}", flush=True)
     server.serve_forever()
 

@@ -4,13 +4,16 @@
   (`Ctrl+Shift+P` → **View Creation Log**). It's done when it prints "Jarvis is running".
 - **Open Jarvis:** in the **Ports** tab (bottom panel), hover over **Jarvis HUD (8000)** and click the globe icon.
   Click **INITIALIZE** to start.
-- **Talk to it, hands-free:** just say **"Jarvis"**, wait for the chime, then speak. Or say it all at once:
-  "Jarvis, what's the weather in London?" It's always listening while the HUD tab is open
-  (toggle **Always listening** in Controls). You can also click the mic or hold **Space**. **Esc** interrupts.
+- **Talk to it, hands-free:** the mic is always on, with no buttons to press. Say **"Jarvis"** (chime), then
+  your request, or all at once: "Jarvis, what's the weather in London?" After each reply Jarvis keeps
+  listening for about 8 seconds, so you can just keep talking. Go quiet and it waits for "Jarvis" again.
+  **Esc** interrupts. **Space** gets its attention without saying its name.
   - Voice input needs **Chrome or Edge**. The first time, allow microphone access when the browser asks.
   - Listening uses the browser's speech recognition (free, no key). Only your questions use the OpenRouter key.
-- **Voice:** Jarvis speaks with a free British voice (Kokoro) that runs in the Codespace. Pick
-  George, Daniel, Lewis or Fable in **Controls**. Browser voices are listed below them as a fallback.
+- **Language:** switch between **English** and **Français** in **Controls**. In French, Jarvis listens in
+  French, replies in French ("monsieur"), and speaks with the French voice.
+- **Voice:** free voices (Kokoro) run in the Codespace: George, Daniel, Lewis, Fable (British) and
+  Siwis (French). Browser voices for the chosen language are listed below them.
 - **Classic OpenJarvis page:** still available as **Jarvis (classic UI) (10000)** in the Ports tab.
 - **Next times:** open the Codespace from https://github.com/codespaces. Jarvis starts automatically.
 - **Add the voice to an older Codespace:** `git pull && bash .devcontainer/setup-voice.sh && bash .devcontainer/start.sh --restart`

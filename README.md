@@ -58,11 +58,13 @@ whole chain with `JARVIS_MODELS=a,b,c`. After changing keys, run `bash .devconta
 
 `hud/` holds an Iron Man-style interface: an animated core, live diagnostics, a transcript, and voice.
 
-- **Always listening:** say "Jarvis" (then your request), using the browser's speech recognition
-  (Chrome/Edge; processed by Google, no key needed). It pauses while Jarvis talks so it doesn't hear itself.
-- **British voice:** free [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) voices (George, Daniel,
-  Lewis, Fable) synthesized in the Codespace by `hud/server.py`; installed by `.devcontainer/setup-voice.sh`.
-  Without it, the HUD falls back to the browser's voices.
+- **Always listening, always in conversation:** the mic stays on (browser speech recognition, Chrome/Edge,
+  processed by Google, no key). Say "Jarvis" to start. After each reply it keeps listening for a follow-up
+  without the wake word, then goes back to waiting for "Jarvis". It pauses while Jarvis talks.
+- **Voices:** free [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) voices synthesized in the Codespace
+  by `hud/server.py`: British George, Daniel, Lewis, Fable, and French Siwis. Installed by
+  `.devcontainer/setup-voice.sh`; without it, the HUD falls back to the browser's voices.
+- **English / Français:** switches listening, reply language and voice.
 - **Personality:** a calm, witty British assistant, set by the system prompt in `hud/index.html`.
 - `hud/server.py` serves the page, relays chat to OpenJarvis with model fallback, and serves `/api/tts`.
 
