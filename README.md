@@ -8,31 +8,21 @@ This repo installs nothing on your laptop. Jarvis runs on a cloud server, and yo
 ## What you need
 
 1. A free **OpenRouter API key**: https://openrouter.ai/keys (no card needed).
-2. A free **Hugging Face** account: https://huggingface.co/join (no card needed).
+2. Your **GitHub account**. GitHub Codespaces is free for personal accounts (about 60 hours a month) with no card.
 
-## Deploy on Hugging Face Spaces (free, all in the browser)
+## Run it in GitHub Codespaces (free, all in the browser)
 
-1. Go to https://huggingface.co/new-space.
-   - Space name: `jarvis`
-   - SDK: **Docker** → **Blank**
-   - Hardware: **CPU basic (free)**
-   - Visibility: **Private** (only you can open it while logged in)
+1. Open https://github.com/codespaces/new?repo=OShalaby99/Jarvis
+2. Under **Recommended secrets**, paste your OpenRouter key into `OPENROUTER_API_KEY`, then click
+   **Create codespace**.
+3. Wait about 10–15 minutes the first time while it installs (you'll see progress in the terminal).
+   Jarvis then opens in a new tab. Click **Continue without sharing** on the popup and start chatting.
+4. Next time, reopen it from https://github.com/codespaces. It starts in about a minute.
 
-   Click **Create Space**.
-2. In the new Space, open **Settings → Variables and secrets** and add two **secrets**:
-   - `OPENROUTER_API_KEY`: your OpenRouter key
-   - `OPENJARVIS_API_KEY`: a long password you make up. This is your Jarvis password.
-3. Open the **Files** tab → **Add file → Upload files**, and upload these two files from this repo:
-   - [`Dockerfile`](Dockerfile)
-   - [`huggingface-space/README.md`](huggingface-space/README.md). Upload it as `README.md`, replacing the
-     Space's default one. Its header tells Hugging Face to use port 10000.
+Only you can open it (it's private to your GitHub login). It stops after 30 minutes idle, and your chats are
+kept until you delete the Codespace. See [`.devcontainer/HOW-TO-USE.md`](.devcontainer/HOW-TO-USE.md) for more.
 
-   Commit. The build starts automatically and takes about 10–20 minutes (watch the **Logs** button).
-4. When the Space shows **Running**, open it. Go to **Settings**, paste your `OPENJARVIS_API_KEY` password
-   into the API key field, and chat.
-
-Free Spaces go to sleep after a long period with no visits and wake up when you open them again.
-Their disk is wiped on restart, so chat history doesn't persist.
+> Hugging Face Spaces is no longer an option: Docker Spaces now require a paid PRO plan.
 
 ## Alternative: deploy on Render
 

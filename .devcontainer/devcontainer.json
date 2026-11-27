@@ -1,0 +1,24 @@
+{
+  "name": "Jarvis (cloud)",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/rust:1": { "version": "1.89", "profile": "minimal" }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "secrets": {
+    "OPENROUTER_API_KEY": {
+      "description": "Your OpenRouter API key (free at openrouter.ai/keys). Jarvis uses it to talk to the AI model.",
+      "documentationUrl": "https://openrouter.ai/keys"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [10000],
+  "portsAttributes": {
+    "10000": { "label": "Jarvis", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": [".devcontainer/HOW-TO-USE.md"] }
+  }
+}
