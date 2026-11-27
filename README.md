@@ -1,13 +1,13 @@
 # Jarvis (cloud)
 
-A cloud-only deployment of [OpenJarvis](https://github.com/open-jarvis/OpenJarvis), using **Claude** as its brain.
+A cloud-only deployment of [OpenJarvis](https://github.com/open-jarvis/OpenJarvis). By default it uses **free models from OpenRouter**, and it can switch to **Claude** later.
 
 The official installer (`curl … install.sh | bash`) installs everything on your laptop: Python, Ollama, and a ~2 GB local model (`qwen3.5:2b`).
 This repo installs nothing on your laptop. Jarvis runs on a cloud server, and you open it in a browser on your laptop or phone.
 
 ## What you need
 
-1. An **Anthropic API key**: https://console.anthropic.com → API Keys (pay-as-you-go).
+1. A free **OpenRouter API key**: https://openrouter.ai/keys (no card needed).
 2. A free **Render** account: https://render.com (you can sign up with GitHub).
 
 ## Deploy (about 10 minutes, all in the browser)
@@ -15,7 +15,7 @@ This repo installs nothing on your laptop. Jarvis runs on a cloud server, and yo
 1. Open https://dashboard.render.com/blueprint/new?repo=https://github.com/OShalaby99/Jarvis
    and connect your GitHub account if asked.
 2. Render reads `render.yaml` from the repo's default branch, so make sure these files are on it.
-3. When Render asks for `ANTHROPIC_API_KEY`, paste your Anthropic key.
+3. When Render asks for `OPENROUTER_API_KEY`, paste your OpenRouter key.
 4. Click **Apply**. The first build takes about 10–15 minutes. When it's done, the service shows **Live**.
 5. In the Render dashboard, open the `jarvis` service → **Environment**, and copy the value of
    `OPENJARVIS_API_KEY`. This is your Jarvis password.
@@ -30,16 +30,21 @@ The server is OpenAI-compatible:
 curl https://YOUR-SERVICE.onrender.com/v1/chat/completions \
   -H "Authorization: Bearer YOUR_OPENJARVIS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"claude-sonnet-5-5","messages":[{"role":"user","content":"Hello Jarvis"}]}'
+  -d '{"model":"openrouter/openrouter/free","messages":[{"role":"user","content":"Hello Jarvis"}]}'
 ```
 
 ## Changing the model
 
-Edit `--model` in `render.yaml` (`dockerCommand`), for example:
+The default model is `openrouter/openrouter/free`. It automatically picks a free model on OpenRouter.
+Free accounts get about 20 messages per minute and 50 per day (1,000 per day after buying $10 of OpenRouter credit).
+Some free models may log prompts, so don't send anything sensitive.
 
-- `claude-haiku-5-5`: cheapest and fastest
-- `claude-sonnet-5-5`: default, a good balance
-- `claude-opus-5-5`: smartest, and the most expensive
+To change the model, edit `--model` in `render.yaml` (`dockerCommand`):
+
+- Any OpenRouter model: `openrouter/<model-id>`, for example `openrouter/anthropic/claude-sonnet-4.5` (paid).
+- Claude directly (paid, needs an Anthropic key from https://console.anthropic.com): in Render's Environment tab,
+  add `ANTHROPIC_API_KEY`, then set `--model` to `claude-haiku-5-5` (cheapest), `claude-sonnet-5-5`
+  (balanced) or `claude-opus-5-5` (smartest).
 
 ## Good to know
 

@@ -1,4 +1,4 @@
-# Cloud-only OpenJarvis, powered by Claude.
+# Cloud-only OpenJarvis using hosted models (OpenRouter free models or Claude).
 #
 # Builds the upstream OpenJarvis server (https://github.com/open-jarvis/OpenJarvis)
 # at a pinned commit, adds the Anthropic SDK, and runs it with the cloud engine.
@@ -75,4 +75,4 @@ USER openjarvis
 EXPOSE 10000
 
 ENTRYPOINT ["jarvis"]
-CMD ["serve", "--host", "0.0.0.0", "--port", "10000", "--engine", "cloud", "--model", "claude-sonnet-5-5"]
+CMD ["serve", "--host", "0.0.0.0", "--port", "10000", "--engine", "cloud", "--model", "openrouter/openrouter/free"]

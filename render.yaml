@@ -1,4 +1,4 @@
-# Render Blueprint: cloud-only OpenJarvis running on Claude.
+# Render Blueprint: cloud-only OpenJarvis (free OpenRouter models by default).
 # Apply at: https://dashboard.render.com/blueprint/new?repo=https://github.com/OShalaby99/Jarvis
 services:
   - type: web
@@ -9,7 +9,7 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     # Render's Docker command doesn't expand $PORT, so the port is pinned to 10000.
-    dockerCommand: serve --host 0.0.0.0 --port 10000 --engine cloud --model claude-sonnet-5-5
+    dockerCommand: serve --host 0.0.0.0 --port 10000 --engine cloud --model openrouter/openrouter/free
     healthCheckPath: /health
     autoDeploy: true
     envVars:
@@ -18,8 +18,9 @@ services:
       # Password for your Jarvis web UI / API (shown in the Render dashboard).
       - key: OPENJARVIS_API_KEY
         generateValue: true
-      # Your Anthropic API key (https://console.anthropic.com). Entered once in Render.
-      - key: ANTHROPIC_API_KEY
+      # Your OpenRouter API key (https://openrouter.ai/keys). Entered once in Render.
+      # To use Claude instead: swap this for ANTHROPIC_API_KEY and set --model claude-sonnet-5-5.
+      - key: OPENROUTER_API_KEY
         sync: false
       - key: OPENJARVIS_HOME
         value: /home/openjarvis/.openjarvis
