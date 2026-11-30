@@ -49,8 +49,10 @@ small{font-size:.6em;color:var(--muted);font-weight:500}
 .nav{position:sticky;top:0;z-index:20;background:rgba(245,242,236,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
 .nav-left{display:flex;align-items:center;gap:20px}
-.logo{font-weight:700;letter-spacing:.2em;font-size:14px}
-.logo span{color:var(--accent)}
+.logo{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.logo-mark{width:30px;height:30px;flex:none;color:var(--ink)}
+.logo-word{font-family:var(--serif);font-size:27px;letter-spacing:-.01em;white-space:nowrap}
+.logo-word em{font-style:italic;color:var(--accent)}
 .links{display:flex;align-items:center;gap:4px}
 .nav-link{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid transparent;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
 .nav-link:hover{color:var(--text);border-color:var(--line)}
@@ -174,9 +176,9 @@ small{font-size:.6em;color:var(--muted);font-weight:500}
 .contact .btn-ghost:hover{border-color:#fff;background:#fff;color:var(--ink)}
 
 /* ---------- footer ---------- */
-.footer{background:var(--ink);color:#B9B3A9;border-top:1px solid #222;padding:28px 0}
+.footer{background:var(--ink);color:#B9B3A9;border-top:1px solid #222;padding:28px 0 96px}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
-.footer .logo{color:#fff}
+.footer .logo,.footer .logo-mark{color:#fff}
 .footer .muted{color:#8C867C}
 .footer a{color:#fff}
 .footer a:hover{color:var(--accent)}
@@ -253,7 +255,7 @@ small{font-size:.6em;color:var(--muted);font-weight:500}
   .m-range{width:56px}
   .music{left:10px;bottom:10px}
 }
-@media (max-width:380px){.nav-left .logo{font-size:12px;letter-spacing:.14em}}
+@media (max-width:380px){.nav-left .logo-word{font-size:22px}.nav-left .logo-mark{width:24px;height:24px}}
 
 /* ---------- cart & checkout ---------- */
 .add-btn{margin-top:22px;width:100%;justify-content:center}
