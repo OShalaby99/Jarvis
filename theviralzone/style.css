@@ -247,8 +247,5 @@ small{font-size:.6em;color:var(--muted);font-weight:500}
   .nav-link{padding:7px 13px;font-size:13px}
 }
 @media (max-width:380px){.nav-left .logo{font-size:13px;letter-spacing:.12em}}
-/* Home is always cyan; Get a Quote is always white (cyan ring when you're on it) */
+/* Home is always cyan */
 .home-btn,.home-btn:hover{background:var(--accent);color:#001318;border-color:var(--accent);font-weight:700;box-shadow:0 0 22px rgba(0,229,255,.35)}
-.quote-btn,.quote-btn:hover{background:#fff;color:#06070a;border-color:#fff;font-weight:700}
-.quote-btn:hover{box-shadow:0 0 22px rgba(255,255,255,.35)}
-.quote-btn.is-active{background:#fff;color:#06070a;border-color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent),0 0 24px rgba(0,229,255,.4)}
