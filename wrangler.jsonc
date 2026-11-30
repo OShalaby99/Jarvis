@@ -1,8 +1,10 @@
-// Cloudflare deploy config for the TheViralZone static site (theviralzone/ folder).
+// Cloudflare deploy config for TheViralZone: static site (theviralzone/) plus the Paymob checkout (/api/checkout).
 {
   "name": "theviralzone",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
   "assets": {
-    "directory": "./theviralzone"
+    "directory": "./theviralzone",
+    "binding": "ASSETS"
   }
 }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment — TheViralZone</title>
+<meta name="description" content="Payment result.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-left">
+      <a href="index.html" class="nav-link home-btn"><span aria-hidden="true">⌂</span> Home</a>
+      <a href="index.html" class="logo" aria-label="TheViralZone home">THEVIRALZONE<span>_</span></a>
+    </div>
+    <nav class="links" aria-label="Main">
+      <a href="websites-that-sell.html" class="nav-link">Websites That Sell</a>
+      <a href="campaigns-that-convert.html" class="nav-link">Campaigns That Convert</a>
+      <a href="get-a-quote.html" class="nav-link">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section page-hero">
+    <div class="wrap">
+      <p class="tag" id="pr-tag">PAYMENT</p>
+      <h1 id="pr-title">Checking your <em>payment</em>…</h1>
+      <p class="lead" id="pr-msg"></p>
+      <p class="fine" id="pr-ref"></p>
+      <div class="cta-row" id="pr-actions">
+        <a class="btn" href="https://wa.me/201028060467?text=Hi%20TheViralZone%2C%20I%20just%20paid%20my%20deposit" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn-ghost" href="index.html">Back to home</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="logo">THEVIRALZONE<span>_</span></span>
+    <span class="muted">Websites · Campaigns · Content · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    <a class="lounge" href="owners-lounge.html">Owner's Lounge</a>
+  </div>
+</footer>
+<script>
+// Paymob sends the visitor back here with the result in the address. This page only displays it;
+// the confirmed record of every payment is in your Paymob dashboard and email.
+(function(){var q=new URLSearchParams(location.search),ok=q.get("success")==="true",pending=q.get("pending")==="true";
+var t=document.getElementById("pr-title"),m=document.getElementById("pr-msg"),r=document.getElementById("pr-ref");
+if(ok){t.innerHTML="Payment <em>received</em>. Thank you!";
+  m.textContent="Your deposit went through. We'll message you within 24 hours to book your kickoff call. A receipt is on its way to your email.";
+  try{localStorage.removeItem("tvz-cart")}catch(e){}}
+else if(pending){t.innerHTML="Payment <em>pending</em>.";m.textContent="Your bank is still processing the payment. You'll get an email as soon as it's confirmed."}
+else if(q.has("success")){t.innerHTML="Payment <em>didn't go through</em>.";
+  m.textContent="Nothing was charged. You can try again from your cart, or message us and we'll help.";
+  document.getElementById("pr-actions").insertAdjacentHTML("afterbegin",'<a class="btn" href="get-a-quote.html#cart">Back to cart</a>')}
+else{t.innerHTML="No payment <em>found</em>.";m.textContent="Open your cart to check out."}
+var id=q.get("id")||q.get("order");if(id)r.textContent="Payment reference: "+id;})();
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

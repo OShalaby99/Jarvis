@@ -52,5 +52,6 @@ var i=document.getElementById("cb-code"),m=document.getElementById("cb-msg");
 if(c){i.value=c}else{i.value="";m.textContent=e?("Login failed: "+e):"No code found. Start the connection again from the Clipper on your PC."}
 document.getElementById("cb-copy").onclick=function(){i.select();navigator.clipboard&&navigator.clipboard.writeText(i.value);this.textContent="Copied ✓"};})();
 </script>
+<script src="cart.js"></script>
 </body>
 </html>

@@ -85,13 +85,25 @@
             <span class="opt-body"><b>Hero brand film</b><small>30–60 s cinematic brand film</small></span><span class="opt-price"><span class="price" data-usd="900">$900</span></span></label>
           </fieldset>
         </div>
-        <aside class="quote-sum" aria-live="polite">
-          <p class="tag">YOUR ESTIMATE</p>
-          <div class="sum-line"><span>One-time</span><b id="sum-once">$0</b></div>
+        <aside class="quote-sum" id="cart" aria-live="polite">
+          <p class="tag">YOUR CART</p>
+          <ul id="sum-items" class="sum-items"><li class="muted">Your cart is empty. Pick at least one service.</li></ul>
+          <div class="sum-line"><span>One-time total</span><b id="sum-once">$0</b></div>
           <div class="sum-line"><span>Monthly</span><b id="sum-month">$0</b></div>
-          <ul id="sum-items" class="sum-items"><li class="muted">Pick at least one service.</li></ul>
-          <a id="send-quote" class="btn" href="https://wa.me/201028060467?text=Hi%20TheViralZone%2C%20I%27d%20like%20to%20start%20a%20project" target="_blank" rel="noopener">Send this quote on WhatsApp</a>
-          <p class="fine">Estimates only. Ad spend not included. Prices in AED, EGP, GBP and EUR are converted from USD at recent rates and rounded; the currency you choose is the one we invoice in.</p>
+          <div class="sum-line due"><span>Due today<br><small>50% of projects + first month</small></span><b id="sum-due">$0</b></div>
+          <p class="sum-egp" id="sum-egp"></p>
+          <button type="button" class="btn" id="pay-open" disabled>Checkout &amp; pay deposit</button>
+          <form id="pay-box" class="pay-box" hidden>
+            <label>Full name<input name="name" type="text" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required placeholder="+20…"></label>
+            <label>Anything we should know? <small>(optional)</small><textarea name="note" rows="2"></textarea></label>
+            <button type="submit" class="btn">Pay securely with card</button>
+            <p class="pay-err" id="pay-err" hidden></p>
+            <p class="fine">You'll be taken to Paymob's secure checkout. We never see your card details.</p>
+          </form>
+          <a id="send-quote" class="btn btn-ghost" href="https://wa.me/201028060467?text=Hi%20TheViralZone%2C%20I%27d%20like%20to%20start%20a%20project" target="_blank" rel="noopener">Or send this quote on WhatsApp</a>
+          <p class="fine">Prices in AED, EGP, GBP and EUR are converted from USD at recent rates and rounded. Card payments are charged in EGP. Ad spend not included.</p>
         </aside>
       </div>
     </div>
@@ -132,6 +144,7 @@
   </div>
 </footer>
 <script src="currency.js"></script>
+<script src="cart.js"></script>
 <script src="quote.js"></script>
 <script src="music.js"></script>
 </body>

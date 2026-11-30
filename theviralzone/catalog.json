@@ -1,0 +1,27 @@
+{
+  "_note": "Prices in USD. The checkout server uses this file as the source of truth; keep it in sync with the prices shown on the pages.",
+  "usd_to_egp": 54.6,
+  "deposit_rate": 0.5,
+  "groups": {
+    "site": ["launch", "business", "signature"],
+    "brand": ["starter", "full"],
+    "plan": ["spark", "amplify", "dominate"]
+  },
+  "items": {
+    "launch":    {"name": "Website — Launch",            "usd": 450,  "type": "once"},
+    "business":  {"name": "Website — Business",          "usd": 1200, "type": "once"},
+    "signature": {"name": "Website — Signature",         "usd": 2800, "type": "once"},
+    "ecom":      {"name": "Online store upgrade",        "usd": 600,  "type": "once"},
+    "copy":      {"name": "Full copywriting",            "usd": 250,  "type": "once"},
+    "care":      {"name": "Website care plan",           "usd": 79,   "type": "monthly"},
+    "starter":   {"name": "Brand Starter",               "usd": 650,  "type": "once"},
+    "full":      {"name": "Full Brand Identity",         "usd": 1800, "type": "once"},
+    "spark":     {"name": "Spark plan",                  "usd": 650,  "type": "monthly"},
+    "amplify":   {"name": "Amplify plan",                "usd": 1500, "type": "monthly"},
+    "dominate":  {"name": "Dominate plan",               "usd": 3200, "type": "monthly"},
+    "edits":     {"name": "10 short-form edits",         "usd": 450,  "type": "once"},
+    "ads":       {"name": "3 custom video ads",          "usd": 750,  "type": "once"},
+    "shoot":     {"name": "Brand photo shoot",           "usd": 350,  "type": "once"},
+    "film":      {"name": "Hero brand film",             "usd": 900,  "type": "once"}
+  }
+}
