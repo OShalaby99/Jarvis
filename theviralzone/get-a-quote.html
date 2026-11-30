@@ -97,10 +97,10 @@
           <p class="sum-egp" id="sum-egp"></p>
           <form id="pay-box" class="pay-box" novalidate>
             <p class="pay-title">Your details</p>
-            <label><span>Full name <span class="req">required</span></span><input name="name" type="text" autocomplete="name" maxlength="80"></label>
-            <label><span>Email <span class="req">required for card payment</span></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
-            <label><span>Phone / WhatsApp <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" placeholder="+20…" maxlength="30"></label>
-            <label><span>Anything we should know? <small>(optional)</small></span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+            <label><span>Full name <span class="req">Required</span></span><input name="name" type="text" autocomplete="name" maxlength="80"></label>
+            <label><span>Email <span class="req">Required</span></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+            <div class="field"><label for="pay-phone">Phone / WhatsApp <small>(optional)</small></label><input id="pay-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Phone number" maxlength="20" data-intl></div>
+            <label><span>Notes <small>(optional)</small></span><textarea name="note" rows="2" maxlength="300"></textarea></label>
             <button type="submit" class="btn" id="pay-card" data-action="card">Pay deposit by card</button>
             <div class="pay-alt">
               <button type="submit" class="btn btn-ghost" data-action="whatsapp">Send on WhatsApp</button>
@@ -152,6 +152,7 @@
 </footer>
 <script src="currency.js"></script>
 <script src="cart.js"></script>
+<script src="phone.js"></script>
 <script src="quote.js"></script>
 <script src="music.js"></script>
 <script src="track.js"></script>

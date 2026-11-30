@@ -96,7 +96,8 @@
     e.preventDefault();
     err.hidden = true;
     box.querySelectorAll('input').forEach(function (i) { i.classList.remove('invalid'); });
-    var f = box.elements, name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim(), note = f.note.value.trim();
+    var f = box.elements, name = f.name.value.trim(), email = f.email.value.trim(), note = f.note.value.trim();
+    var phone = f.phone.dataset.full || f.phone.value.trim();   // full international number from the country picker
     var items = selection().map(function (s) { return s.key; });
     if (!name) return fail('Please enter your name.', f.name);
     if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return fail('That email doesn\'t look right.', f.email);
