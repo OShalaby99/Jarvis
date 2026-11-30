@@ -2,6 +2,10 @@
 // Sound starts at the visitor's first click, tap or key press (browsers block sound before that),
 // and the song resumes from the same spot on the next page.
 (function () {
+  // Music player switched OFF for now (kept, not deleted). Set to true to bring it back.
+  var ENABLED = false;
+  if (!ENABLED) return;
+
   var TRACKS = ['8LO8teVP3qo'];               // YouTube video IDs, played in order and looped
   var KEY = 'tvz-music';
   var state = { i: 0, t: 0, off: false, vol: 50, muted: false };
