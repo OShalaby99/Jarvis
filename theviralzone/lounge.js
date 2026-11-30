@@ -1,8 +1,9 @@
-// Owner's Lounge: decrypts the clip feed in the browser (the password is never stored in the page),
-// then auto-plays whichever video is in view and pauses the rest.
+// Owner's Lounge: decrypts the clip feed in the browser (the password is never stored in the page
+// or remembered by the browser), then auto-plays the video in view and stops the rest.
 (function () {
   var data = JSON.parse(document.getElementById('vault-data').textContent);
   var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  try { sessionStorage.removeItem('tvz-lounge'); } catch (e) {}  // clear the old "remember me" value
 
   async function unlock(pw) {
     var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
@@ -12,41 +13,53 @@
     return new TextDecoder().decode(plain);
   }
 
-  // --- TikTok player control (https://developers.tiktok.com/doc/embed-player) ---
-  var PLAYING = 1;
-  function send(frame, type, value) {
-    if (frame && frame.contentWindow) {
-      frame.contentWindow.postMessage({ 'x-tiktok-player': true, type: type, value: value }, '*');
-    }
+  // --- Clip feed playback ---
+  // The video in view is loaded with the player's autoplay setting; a video that leaves the view is
+  // reloaded without it, which always stops it. Play/mute messages to the player are a backup.
+  function send(frame, type) {
+    if (frame && frame.contentWindow) frame.contentWindow.postMessage({ 'x-tiktok-player': true, type: type }, '*');
+  }
+  function withAutoplay(url, on) {
+    url = url.replace(/([?&])autoplay=\d/, '$1').replace(/[?&]$/, '').replace('?&', '?');
+    return url + (url.indexOf('?') < 0 ? '?' : '&') + 'autoplay=' + (on ? 1 : 0);
   }
 
   function setupReel() {
     var reel = document.querySelector('#vault .reel');
     if (!reel) return;
     var frames = Array.prototype.slice.call(reel.querySelectorAll('iframe'));
-    var state = new Map();      // frame -> { ready, playing }
-    var current = null;
+    var playing = new Map();
+    var current = null, retry = null;
 
-    frames.forEach(function (f) {
-      f.removeAttribute('loading');           // load all players up front so swiping is instant
-      state.set(f, { ready: false, playing: false });
+    frames.forEach(function (f, i) {
+      f.removeAttribute('loading');
+      f.dataset.base = f.getAttribute('data-src');
+      f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+      f.src = withAutoplay(f.dataset.base, i === 0);
+      playing.set(f, false);
     });
 
-    function playOnly(target) {
+    function nudge(f) {                       // backup: ask the player to play, muted if sound is blocked
+      clearInterval(retry);
+      var tries = 0;
+      retry = setInterval(function () {
+        if (current !== f || playing.get(f) || ++tries > 8) { clearInterval(retry); return; }
+        if (tries > 2) send(f, 'mute');
+        send(f, 'play');
+      }, 700);
+    }
+
+    function activate(target) {
+      if (target === current) return;
+      var prev = current;
       current = target;
-      frames.forEach(function (f) {
-        if (f === target) {
-          if (state.get(f).ready) {
-            send(f, 'play');
-            // If the browser blocks sound, fall back to muted autoplay.
-            setTimeout(function () {
-              if (current === f && !state.get(f).playing) { send(f, 'mute'); send(f, 'play'); }
-            }, 900);
-          }
-        } else {
-          send(f, 'pause');
-        }
-      });
+      if (prev) {
+        send(prev, 'pause');
+        prev.src = withAutoplay(prev.dataset.base, false);   // reload stopped
+        playing.set(prev, false);
+      }
+      target.src = withAutoplay(target.dataset.base, true);  // reload playing
+      nudge(target);
     }
 
     window.addEventListener('message', function (e) {
@@ -55,41 +68,35 @@
       if (!msg || !msg['x-tiktok-player']) return;
       var frame = frames.find(function (f) { return f.contentWindow === e.source; });
       if (!frame) return;
-      var s = state.get(frame);
-      if (msg.type === 'onPlayerReady') {
-        s.ready = true;
-        if (frame === current) playOnly(frame); else send(frame, 'pause');
-      } else if (msg.type === 'onStateChange') {
-        s.playing = msg.value === PLAYING;
-        // A video that starts playing while it is not the one in view gets paused.
-        if (s.playing && frame !== current) send(frame, 'pause');
+      if (msg.type === 'onStateChange') {
+        playing.set(frame, msg.value === 1);
+        if (msg.value === 1 && frame !== current) send(frame, 'pause');
       }
     });
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && en.intersectionRatio >= 0.6 && en.target !== current) playOnly(en.target);
+        if (en.isIntersecting && en.intersectionRatio >= 0.6) activate(en.target);
       });
     }, { root: reel, threshold: [0.6] });
-    frames.forEach(function (f) { io.observe(f); });
-    current = frames[0];
-  }
 
-  async function open(pw, remember) {
-    try {
-      var html = await unlock(pw);
-      document.getElementById('vault').innerHTML = html;
-      document.getElementById('gate').hidden = true;
-      if (remember) { try { sessionStorage.setItem('tvz-lounge', pw); } catch (e) {} }
-      setupReel();
-      return true;
-    } catch (e) { return false; }
+    current = frames[0];
+    nudge(frames[0]);
+    frames.forEach(function (f) { io.observe(f); });
   }
 
   document.getElementById('gate-form').addEventListener('submit', async function (e) {
     e.preventDefault();
-    var ok = await open(document.getElementById('gate-pw').value, true);
-    document.getElementById('gate-err').hidden = ok;
+    var input = document.getElementById('gate-pw');
+    try {
+      var html = (await unlock(input.value)).replace(/<iframe([^>]*?) src="/g, '<iframe$1 data-src="');
+      input.value = '';
+      document.getElementById('vault').innerHTML = html;
+      document.getElementById('gate').hidden = true;
+      document.getElementById('gate-err').hidden = true;
+      setupReel();
+    } catch (err) {
+      document.getElementById('gate-err').hidden = false;
+    }
   });
-  try { var saved = sessionStorage.getItem('tvz-lounge'); if (saved) open(saved, false); } catch (e) {}
 })();
