@@ -38,6 +38,7 @@
       <button type="button" data-tab="sales" data-admin>Sales</button>
       <button type="button" data-tab="abandoned" data-admin>Abandoned carts <span class="crm-count" id="aband-count" hidden></span></button>
       <button type="button" data-tab="inbox">Inbox <span class="crm-count" id="inbox-count" hidden></span></button>
+      <button type="button" data-tab="questions">Questions <span class="crm-count" id="q-count" hidden></span></button>
       <button type="button" data-tab="leads" data-admin>Leads</button>
       <button type="button" data-tab="team" data-admin>Team</button>
       <button type="button" data-tab="account" data-admin>Account</button>
@@ -92,6 +93,14 @@
     <div class="crm-convo" id="convo">
       <div class="crm-empty">Pick a conversation.</div>
     </div>
+  </section>
+
+  <!-- questions -->
+  <section class="crm-pane" id="tab-questions" hidden>
+    <div class="crm-head"><h2>Questions</h2>
+      <div class="crm-seg" id="q-filter"><button type="button" data-status="new" class="on">New</button><button type="button" data-status="answered">Answered</button><button type="button" data-status="all">All</button></div></div>
+    <p class="muted">Questions sent from the "Ask us" form on the website. Reply by email, then they move to Answered.</p>
+    <div id="q-list" class="q-list"></div>
   </section>
 
   <!-- leads -->

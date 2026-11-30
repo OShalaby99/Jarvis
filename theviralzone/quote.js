@@ -96,7 +96,7 @@
     e.preventDefault();
     err.hidden = true;
     box.querySelectorAll('input').forEach(function (i) { i.classList.remove('invalid'); });
-    var f = box.elements, name = f.name.value.trim(), email = f.email.value.trim(), note = f.note.value.trim();
+    var f = box.elements, name = f.name.value.trim(), email = f.email.value.trim(), note = f.note.value.trim(), business = f.business.value.trim();
     var phone = f.phone.dataset.full || f.phone.value.trim();   // full international number from the country picker
     var items = selection().map(function (s) { return s.key; });
     if (!name) return fail('Please enter your name.', f.name);
@@ -107,7 +107,7 @@
       if (!email) return fail('Please enter your email to pay by card. We send your receipt there.', f.email);
       var btn = document.getElementById('pay-card');
       btn.disabled = true; btn.textContent = 'Opening secure checkout…';
-      post('/api/checkout', { items: items, name: name, email: email, phone: phone, note: note, currency: TVZ.current() })
+      post('/api/checkout', { items: items, name: name, business: business, email: email, phone: phone, note: note, currency: TVZ.current() })
         .then(function (res) {
           if (res.ok && res.d.url) { if (window.TVZTrack) TVZTrack('pay_redirect', String(res.d.amountEgp || '')); location.href = res.d.url; return; }
           throw new Error(res.status === 503 ? 'Online payment is coming soon. Send your quote on WhatsApp or by email and we\'ll send you a payment link.'
@@ -121,14 +121,14 @@
     }
 
     // WhatsApp / email: save the contact to the CRM, then open the app with the quote filled in.
-    var text = quoteText(name, note);
+    var text = quoteText(name + (business ? ' from ' + business : ''), note);
     var target = action === 'whatsapp'
       ? 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text)
       : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request from ' + name) + '&body=' + encodeURIComponent(text + (phone ? '\nPhone: ' + phone : ''));
     var win = action === 'whatsapp' ? window.open('', '_blank') : null;   // open now so pop-up blockers allow it
     var done = false;
     var go = function () { if (done) return; done = true; if (win) win.location.href = target; else location.href = target; };
-    post('/api/contact', { channel: action, name: name, email: email, phone: phone, note: note, items: items })
+    post('/api/contact', { channel: action, name: name, business: business, email: email, phone: phone, note: note, items: items })
       .catch(function () {}).then(go);
     setTimeout(go, 2500);                                                   // never block the visitor on the CRM
   });

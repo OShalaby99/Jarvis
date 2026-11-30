@@ -71,8 +71,8 @@ export async function handleLeads(request, env) {
   const leads = await all(db, "SELECT * FROM leads ORDER BY ts DESC LIMIT 1000");
   if (u.pathname.endsWith(".csv")) {
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const rows = [["date", "source", "name", "email", "phone", "amount_egp", "detail"],
-      ...leads.map((l) => [new Date(l.ts).toISOString(), l.source, l.name, l.email, l.phone, l.amount_egp, l.detail])];
+    const rows = [["date", "source", "name", "business", "email", "phone", "amount_egp", "detail"],
+      ...leads.map((l) => [new Date(l.ts).toISOString(), l.source, l.name, l.business, l.email, l.phone, l.amount_egp, l.detail])];
     return new Response(rows.map((r) => r.map(esc).join(",")).join("\n"), {
       headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="theviralzone-leads.csv"', "cache-control": "no-store" },
     });

@@ -52,38 +52,117 @@
     <div class="art hero-img" role="img" aria-label="Video editing timeline with a vertical clip preview" style="background-image:url(&quot;images/hero-editing-workspace.jpg&quot;)"></div>
   </section>
 
-  <section class="section">
+  <section class="section faq" id="questions">
     <div class="wrap">
-      <p class="tag">WHAT I DO</p>
-      <h2>Two ways to grow.</h2>
-      <div class="services">
-        <a class="service" href="websites-that-sell.html">
-          <div class="art" role="img" aria-label="Laptop and phone showing a TheViralZone website" style="background-image:url(&quot;images/web-design-mockup.jpg&quot;)"></div>
-          <span class="num">01</span>
-          <h3>Websites That Sell</h3>
-          <p>Brand-led, custom-coded websites engineered to turn visitors into paying customers.</p>
-          <span class="more">From <span class="price" data-usd="450">$450</span> →</span>
-        </a>
-        <a class="service" href="campaigns-that-convert.html">
-          <div class="art" role="img" aria-label="Campaign analytics dashboard" style="background-image:url(&quot;images/marketing-dashboard.jpg&quot;)"></div>
-          <span class="num">02</span>
-          <h3>Campaigns That Convert</h3>
-          <p>A full brand exposure plan: identity, custom photo and video, organic and paid distribution.</p>
-          <span class="more">From <span class="price" data-usd="650" data-per="mo">$650</span><small>/mo</small> →</span>
-        </a>
+      <p class="tag">QUESTIONS</p>
+      <h2 class="faq-title">Ask us <span class="typer" aria-hidden="true"><span class="typer-text"></span><span class="typer-caret"></span></span><span class="sr-only">anything</span></h2>
+      <div class="faq-grid">
+        <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>How much does a website cost?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>Most business websites land between $450 for a single high-converting landing page and $2,800 for a full brand experience. You can build an instant estimate on the Get a Quote page in USD, AED, EGP, GBP or EUR, and you'll always get a fixed written price before anything starts.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>How long does a project take?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>A landing page usually takes about a week, a business website around two weeks and a full flagship site or online store about four. Bigger rebrands take longer; you'll get a timeline with clear dates in your proposal.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Can you redesign or rebrand my existing website?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>Yes. We can refresh your current site, rebuild it from scratch, or start with your brand itself: logo, colours, typography and tone of voice, then carry that new identity across your website and social media.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Do you build online stores?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>Yes. We build stores with product pages, cart, checkout and online payments, plus the emails and analytics that come with them, so you can start selling as soon as you launch.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Will my site show up on Google and in AI answers?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>Every site launches search-ready: fast pages, clean structure, proper titles and descriptions, a sitemap and analytics. For more visibility we offer ongoing SEO and AI-search optimisation so your business is easier to find on Google and in AI assistants.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>What happens after launch?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>You get a handover session and support for the weeks after launch. After that you can join a monthly care plan for updates, backups, monitoring, content edits and small improvements, or simply reach out whenever you need us.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Do I own my website and content?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>Yes. Once the project is paid, the website, its content and your brand files are yours, and we hand over everything you need.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>How do payments work?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>Projects are paid 50% to start and 50% on delivery; monthly plans are billed at the start of each month. You can pay securely by card on the website or ask us for a payment link.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Do you work with clients outside Egypt?</span><i aria-hidden="true"></i></button>
+          <div class="faq-a"><div><p>Yes, we work with clients worldwide, including the US, the UK, the Gulf and Europe, entirely online. Prices can be shown in USD, AED, EGP, GBP or EUR.</p></div></div>
+        </div>
+        </div>
+        <form class="ask reveal" id="ask-form" novalidate>
+          <p class="ask-title">Still wondering?</p>
+          <p class="muted">Ask us anything. We'll reply by email within one business day.</p>
+          <label><span>Name <span class="req">Required</span></span><input name="name" autocomplete="name" maxlength="80"></label>
+          <label><span>Email <span class="req">Required</span></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+          <label><span>Business name <small>(optional)</small></span><input name="business" autocomplete="organization" maxlength="100"></label>
+          <label><span>Your question</span><textarea name="question" rows="4" maxlength="1500"></textarea></label>
+          <button class="btn" type="submit">Send question</button>
+          <p class="ask-msg" hidden></p>
+        </form>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="services">
     <div class="wrap">
-      <p class="tag">PROCESS</p>
-      <h2>How we work together.</h2>
-      <ol class="steps">
-        <li><span>01</span><h3>Call</h3><p>A free call about your goals, audience, timeline and budget.</p></li>
-        <li><span>02</span><h3>Plan</h3><p>A written proposal with scope, fixed price and delivery dates.</p></li>
-        <li><span>03</span><h3>Build</h3><p>Design, production and development, with progress you can see every week.</p></li>
-        <li><span>04</span><h3>Launch &amp; grow</h3><p>We go live, measure everything, and double down on what works.</p></li>
+      <p class="tag">SERVICES</p>
+      <h2>Everything your brand needs <em>online</em>.</h2>
+      <p class="lead">Design, stores, marketing and care, from one studio that knows your business.</p>
+      <div class="svcs">
+      <article class="svc reveal" id="svc-web">
+        <div class="svc-head">
+          <span class="svc-num">01</span>
+          <div><h3>Web Design &amp; Rebrands</h3><p class="muted">From a fresh logo to a full website redesign, we shape how your brand looks, sounds and feels everywhere people meet it.</p></div>
+        </div>
+        <ul class="chips"><li>Custom website design</li><li>Website redesigns</li><li>Logo &amp; brand identity</li><li>Brand guidelines</li><li>Landing pages</li><li>Mobile-first UI</li></ul>
+        <div class="shots shots-3"><figure class="shot"><div class="art" role="img" aria-label="A custom website on a laptop and phone" style="background-image:url(&quot;images/web-design-mockup.jpg&quot;)"></div></figure><figure class="shot"><div class="art" role="img" aria-label="A brand identity board with logo, colours and typography" style="background-image:url(&quot;images/brand-identity.jpg&quot;)"></div></figure><figure class="shot"><div class="art" role="img" aria-label="A wireframe turning into a finished design" style="background-image:url(&quot;images/wireframe-to-ui.jpg&quot;)"></div></figure></div>
+      </article>
+      <article class="svc reveal" id="svc-store">
+        <div class="svc-head">
+          <span class="svc-num">02</span>
+          <div><h3>Store Development</h3><p class="muted">Online stores that look premium and make buying effortless, from the first product page to a secure checkout.</p></div>
+        </div>
+        <ul class="chips"><li>Online store setup</li><li>Product &amp; collection pages</li><li>Cart &amp; secure checkout</li><li>Online payments</li><li>Order emails &amp; notifications</li><li>Store analytics</li></ul>
+        <div class="shots shots-2"><figure class="shot"><div class="art" role="img" aria-label="An online store on a laptop and a product page on a phone" style="background-image:url(&quot;images/store-front.jpg&quot;)"></div></figure><figure class="shot"><div class="art" role="img" aria-label="A secure checkout page with an order summary" style="background-image:url(&quot;images/store-checkout.jpg&quot;)"></div></figure></div>
+      </article>
+      <article class="svc reveal" id="svc-marketing">
+        <div class="svc-head">
+          <span class="svc-num">03</span>
+          <div><h3>Digital Marketing</h3><p class="muted">Get found and get chosen: search, social and content working together, measured every month.</p></div>
+        </div>
+        <ul class="chips"><li>SEO &amp; AI-search optimisation</li><li>Analytics &amp; conversion tracking</li><li>Short-form video &amp; social content</li><li>Paid ads management</li><li>Landing pages for campaigns</li><li>Monthly reporting</li></ul>
+        <div class="shots shots-2"><figure class="shot"><div class="art" role="img" aria-label="A marketing analytics dashboard with a growth chart" style="background-image:url(&quot;images/marketing-dashboard.jpg&quot;)"></div></figure><figure class="shot"><div class="art" role="img" aria-label="A phone showing a social video with likes and comments" style="background-image:url(&quot;images/social-engagement.jpg&quot;)"></div></figure></div>
+      </article>
+      <article class="svc reveal" id="svc-care">
+        <div class="svc-head">
+          <span class="svc-num">04</span>
+          <div><h3>Maintenance &amp; Support</h3><p class="muted">Your site stays fast, safe and up to date, with a real person on call when you need a change.</p></div>
+        </div>
+        <ul class="chips"><li>Updates &amp; security patches</li><li>Daily backups</li><li>Uptime &amp; speed monitoring</li><li>Content edits</li><li>Bug fixes</li><li>Monthly health reports</li></ul>
+        <div class="shots shots-1"><figure class="shot"><div class="art" role="img" aria-label="A website health dashboard with uptime, backups and page speed" style="background-image:url(&quot;images/care-dashboard.jpg&quot;)"></div></figure></div>
+      </article>
+      </div>
+      <div class="cta-row"><a class="btn" href="get-a-quote.html">Get a Quote</a><a class="btn btn-ghost" href="websites-that-sell.html">See website packages</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="tag">HOW WE WORK</p>
+      <h2>From first call to <em>launch</em>, and beyond.</h2>
+      <ol class="how" id="how-line">
+        <li class="how-step reveal"><span class="how-dot" aria-hidden="true"></span><span class="how-n">01</span><p class="how-when">Week 1</p><h3>Discover</h3><p class="muted">A free call about your goals, audience and competitors. We review what you have today and agree what success looks like.</p></li>
+        <li class="how-step reveal"><span class="how-dot" aria-hidden="true"></span><span class="how-n">02</span><p class="how-when">Week 1–2</p><h3>Plan</h3><p class="muted">Sitemap, content plan and a written proposal with a fixed price and delivery dates, so there are no surprises.</p></li>
+        <li class="how-step reveal"><span class="how-dot" aria-hidden="true"></span><span class="how-n">03</span><p class="how-when">Weeks 2–3</p><h3>Design</h3><p class="muted">Wireframes first, then full visual designs of every key page. You review, we refine until it feels right.</p></li>
+        <li class="how-step reveal"><span class="how-dot" aria-hidden="true"></span><span class="how-n">04</span><p class="how-when">Weeks 3–4</p><h3>Build</h3><p class="muted">We develop the site or store, connect payments, forms and analytics, and test on real phones and computers.</p></li>
+        <li class="how-step reveal"><span class="how-dot" aria-hidden="true"></span><span class="how-n">05</span><p class="how-when">Final week</p><h3>Launch</h3><p class="muted">Final checks, redirects, speed and SEO setup, then go-live and a recorded walkthrough of your new site.</p></li>
+        <li class="how-step reveal"><span class="how-dot" aria-hidden="true"></span><span class="how-n">06</span><p class="how-when">After launch</p><h3>Grow</h3><p class="muted">Weeks of support after launch, then optional care and marketing plans to keep improving what works.</p></li>
       </ol>
     </div>
   </section>
@@ -113,6 +192,7 @@
 <script src="currency.js"></script>
 <script src="cart.js"></script>
 <script src="music.js"></script>
+<script src="faq.js"></script>
 <script src="track.js"></script>
 <script src="chat.js"></script>
 </body>

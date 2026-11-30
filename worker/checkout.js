@@ -51,10 +51,10 @@ async function saveOrder(env, order) {
     const { getDB, run } = await import("./db.js");
     const db = await getDB(env);
     const t = Date.now(), d = new Date(t).toISOString().slice(0, 10);
-    await run(db, `INSERT INTO orders(ref, ts, name, email, phone, items, due_egp, status, note) VALUES(?,?,?,?,?,?,?,?,?)`,
-      order.ref, t, order.name, order.email, order.phone, JSON.stringify(order.items), order.dueEgp, order.status, order.note);
-    await run(db, "INSERT INTO leads(ts, source, name, email, phone, detail, amount_egp) VALUES(?, 'checkout', ?, ?, ?, ?, ?)",
-      t, order.name, order.email, order.phone,
+    await run(db, `INSERT INTO orders(ref, ts, name, email, phone, business, items, due_egp, status, note) VALUES(?,?,?,?,?,?,?,?,?,?)`,
+      order.ref, t, order.name, order.email, order.phone, order.business, JSON.stringify(order.items), order.dueEgp, order.status, order.note);
+    await run(db, "INSERT INTO leads(ts, source, name, email, phone, business, detail, amount_egp) VALUES(?, 'checkout', ?, ?, ?, ?, ?, ?)",
+      t, order.name, order.email, order.phone, order.business,
       (order.items.map((i) => i.name).join(", ") + (order.note ? " | Note: " + order.note : "") + " | Order " + order.ref).slice(0, 600), order.dueEgp);
     await run(db, "INSERT INTO events(ts, day, name, path, detail) VALUES(?, ?, 'checkout_start', '/get-a-quote.html', ?)", t, d, String(order.dueEgp));
   } catch (e) { console.log("order not saved", e && e.message); }
@@ -83,7 +83,8 @@ export async function handleCheckout(request, env) {
   if (!validEmail(email)) return json({ error: "Please enter a valid email address." }, 400);
   const note = clean(body.note, 300);
   const ref = "TVZ-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-  const order = { ref, name, email, phone, note, dueEgp: cart.dueEgp,
+  const business = clean(body.business, 100);
+  const order = { ref, name, email, phone, business, note, dueEgp: cart.dueEgp,
     items: cart.lines.map((l) => ({ key: l.key, name: l.name, type: l.type, egp: l.dueEgp })) };
 
   const configured = env.PAYMOB_SECRET_KEY && env.PAYMOB_PUBLIC_KEY && env.PAYMOB_INTEGRATION_ID;

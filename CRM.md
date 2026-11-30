@@ -42,6 +42,8 @@ The tables are created automatically the first time the CRM is used.
 |---|---|---|
 | Inbox: read and reply to chats, close or reopen | ✅ | ✅ |
 | Delete chats | ✅ | — |
+| Questions: read, reply, mark answered | ✅ | ✅ |
+| Delete questions | ✅ | — |
 | Overview (analytics) | ✅ | — |
 | Leads (and CSV export) | ✅ | — |
 | Team: add, disable, delete moderators, reset passwords | ✅ | — |
@@ -62,6 +64,7 @@ The tables are created automatically the first time the CRM is used.
 - **Abandoned carts** (administrator): card checkouts not paid within 30 minutes.
   - **Email reminder (Gmail)** opens a ready-written email to the customer from your Gmail, with a link that puts their cart back exactly as it was. **Mail app** does the same in your computer's email program.
   - Each cart shows how many reminders were sent; **Dismiss** removes it from the list.
+- **Questions** (owner and moderators): questions sent from the "Ask us" form on the home page, with the person's name, email and business name. **Reply (Gmail)** opens a reply already addressed to them and moves the question to **Answered**. Only the owner can delete questions.
 - **Leads:** everyone who started a checkout (name, email, phone, items, amount) sent their quote on **WhatsApp** or by **email** from the cart (name required), or left an email in the chat. Click a phone number to open WhatsApp. Use **Export CSV** for spreadsheets.
 
 ## Security notes

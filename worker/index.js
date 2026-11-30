@@ -5,6 +5,7 @@ import { handleChatPublic, handleChatStaff } from "./chat.js";
 import { handleCheckout } from "./checkout.js";
 import { handleConfirm, handleContact, handleOrders, handleSales, handleWebhook } from "./orders.js";
 import { HttpError, json } from "./http.js";
+import { handleAsk, handleQuestions } from "./questions.js";
 
 export async function handleApi(request, env) {
   const path = new URL(request.url).pathname.replace(/\/+$/, "");
@@ -17,6 +18,8 @@ export async function handleApi(request, env) {
     if (path === "/api/checkout") return await handleCheckout(request, env);
     if (path === "/api/track") return await handleTrack(request, env);
     if (path === "/api/contact") return await handleContact(request, env);
+    if (path === "/api/ask") return await handleAsk(request, env);
+    if (path.startsWith("/api/crm/questions")) return await handleQuestions(request, env, path);
     if (path === "/api/payment/webhook") return await handleWebhook(request, env);
     if (path === "/api/payment/confirm") return await handleConfirm(request, env);
     if (path === "/api/crm/sales") return await handleSales(request, env);

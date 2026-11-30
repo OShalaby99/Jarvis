@@ -50,6 +50,7 @@
     var allowed = $$('.crm-tabs button').filter(function (b) { return !b.hidden; }).map(function (b) { return b.dataset.tab; });
     go(allowed.indexOf(want) >= 0 ? want : allowed[0]);
     if (me.role === 'admin' && tab !== 'abandoned') loadAbandoned();
+    if (tab !== 'questions') loadQuestions();
   }
   $('#login-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -67,7 +68,7 @@
     history.replaceState(null, '', '#' + name);
     $$('.crm-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
     $$('.crm-pane').forEach(function (p) { p.hidden = p.id !== 'tab-' + name; });
-    ({ overview: loadOverview, sales: loadSales, abandoned: loadAbandoned, inbox: loadChats, leads: loadLeads, team: loadTeam, account: function () {} })[name]();
+    ({ overview: loadOverview, sales: loadSales, abandoned: loadAbandoned, inbox: loadChats, questions: loadQuestions, leads: loadLeads, team: loadTeam, account: function () {} })[name]();
   }
   $$('.crm-tabs button').forEach(function (b) { b.onclick = function () { go(b.dataset.tab); }; });
 
@@ -162,7 +163,7 @@
       if (!d.orders.length) t.appendChild(el('tr', {}, el('td', { class: 'muted', colspan: '6', text: orderView === 'paid' ? 'No paid orders yet.' : 'No checkouts yet.' })));
       d.orders.forEach(function (o) {
         t.appendChild(el('tr', {}, el('td', { text: fmtDate(o.paid_ts || o.ts) }),
-          el('td', {}, el('b', { text: o.name || '—' }), el('br'), el('a', { href: 'mailto:' + o.email, text: o.email || '' })),
+          el('td', {}, el('b', { text: o.name || '—' }), o.business ? el('small', { class: 'muted', text: ' · ' + o.business }) : null, el('br'), el('a', { href: 'mailto:' + o.email, text: o.email || '' })),
           el('td', { class: 'crm-detail', text: itemsText(o.items) }), el('td', { class: 'num', text: egp(o.due_egp) }),
           el('td', {}, el('span', { class: 'crm-tag st-' + o.status, text: STATUS[o.status] || o.status })),
           el('td', {}, el('small', { class: 'muted', text: o.ref }))));
@@ -194,7 +195,7 @@
         var links = reminder(o);
         var mark = function () { api('/api/crm/orders/' + o.id + '/reminded', 'POST').then(function () { setTimeout(loadAbandoned, 400); }); };
         t.appendChild(el('tr', {}, el('td', { text: fmtDate(o.ts) }),
-          el('td', {}, el('b', { text: o.name || '—' }), el('br'), el('a', { href: 'mailto:' + o.email, text: o.email || '' }),
+          el('td', {}, el('b', { text: o.name || '—' }), o.business ? el('small', { class: 'muted', text: ' · ' + o.business }) : null, el('br'), el('a', { href: 'mailto:' + o.email, text: o.email || '' }),
             o.phone ? el('br') : null, o.phone ? el('a', { href: 'https://wa.me/' + o.phone.replace(/[^\d]/g, ''), target: '_blank', rel: 'noopener', text: o.phone }) : null),
           el('td', { class: 'crm-detail', text: itemsText(o.items) + (o.status === 'failed' ? ' (card declined)' : '') }),
           el('td', { class: 'num', text: egp(o.due_egp) }),
@@ -203,6 +204,42 @@
             el('a', { class: 'btn btn-sm', href: links.gmail, target: '_blank', rel: 'noopener', text: 'Email reminder (Gmail)', onclick: mark }),
             el('a', { class: 'btn btn-ghost btn-sm', href: links.mailto, text: 'Mail app', onclick: mark }),
             el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Dismiss', onclick: function () { api('/api/crm/orders/' + o.id + '/dismiss', 'POST').then(loadAbandoned); } })))));
+      });
+    }).catch(function () {});
+  }
+
+  // ---------------------------------------------------------------- questions
+  var qFilter = 'new';
+  $$('#q-filter button').forEach(function (b) {
+    b.onclick = function () { qFilter = b.dataset.status; $$('#q-filter button').forEach(function (x) { x.classList.toggle('on', x === b); }); loadQuestions(); };
+  });
+  function setQCount(n) { var c = $('#q-count'); c.textContent = n; c.hidden = !n; }
+  function loadQuestions() {
+    return api('/api/crm/questions?status=' + qFilter).then(function (d) {
+      setQCount(d.new);
+      if (tab !== 'questions') return;
+      var box = $('#q-list'); box.innerHTML = '';
+      if (!d.questions.length) box.appendChild(el('div', { class: 'crm-empty', text: qFilter === 'new' ? 'No new questions.' : 'Nothing here yet.' }));
+      d.questions.forEach(function (q) {
+        var first = (q.name || '').split(' ')[0] || 'there';
+        var subject = 'Re: your question to TheViralZone';
+        var bodyText = 'Hi ' + first + ',\n\nThanks for your question:\n"' + q.question + '"\n\n\n\nBest,\n' + (me.display_name || 'TheViralZone') + '\nTheViralZone';
+        var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(q.email) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+        var mailto = 'mailto:' + q.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+        var markAnswered = function () { api('/api/crm/questions/' + q.id + '/answered', 'POST').then(function () { setTimeout(loadQuestions, 300); }); };
+        var actions = el('div', { class: 'crm-actions' },
+          el('a', { class: 'btn btn-sm', href: gmail, target: '_blank', rel: 'noopener', text: 'Reply (Gmail)', onclick: markAnswered }),
+          el('a', { class: 'btn btn-ghost btn-sm', href: mailto, text: 'Mail app', onclick: markAnswered }),
+          q.status === 'new'
+            ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Mark answered', onclick: markAnswered })
+            : el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Mark as new', onclick: function () { api('/api/crm/questions/' + q.id + '/new', 'POST').then(loadQuestions); } }),
+          me.role === 'admin' ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm crm-danger', text: 'Delete', onclick: function () { if (confirm('Delete this question?')) api('/api/crm/questions/' + q.id, 'DELETE').then(loadQuestions); } }) : null);
+        box.appendChild(el('div', { class: 'crm-card q-card' + (q.status === 'new' ? ' q-new' : '') },
+          el('div', { class: 'q-top' },
+            el('div', {}, el('b', { text: q.name }), q.business ? el('span', { class: 'crm-tag', text: q.business }) : null,
+              el('br'), el('a', { href: 'mailto:' + q.email, text: q.email })),
+            el('small', { class: 'muted', text: fmtDate(q.ts) + (q.status === 'answered' ? ' · answered by ' + (q.answered_by || '—') : '') })),
+          el('p', { class: 'q-text', text: q.question }), actions));
       });
     }).catch(function () {});
   }
@@ -274,6 +311,7 @@
     if (!me) return;
     if (tab === 'inbox') { loadChats(); refreshChat(); }
     else api('/api/crm/chats?status=open').then(function (d) { setUnread(d.unread); }).catch(function () {});
+    if (tab !== 'questions') api('/api/crm/questions?status=new').then(function (d) { setQCount(d.new); }).catch(function () {});
   }, 5000);
 
   // ---------------------------------------------------------------- leads
@@ -294,7 +332,7 @@
         var contact = el('td', {});
         if (l.email) contact.appendChild(el('a', { href: 'mailto:' + l.email, text: l.email }));
         if (l.phone) { contact.appendChild(el('br')); contact.appendChild(el('a', { href: 'https://wa.me/' + l.phone.replace(/[^\d]/g, ''), target: '_blank', rel: 'noopener', text: l.phone })); }
-        t.appendChild(el('tr', {}, el('td', { text: fmtDate(l.ts) }), el('td', {}, el('span', { class: 'crm-tag src-' + l.source, text: ({ checkout: 'Checkout', chat: 'Chat', whatsapp: 'WhatsApp', email: 'Email' })[l.source] || l.source })), el('td', { text: l.name || '—' }), contact,
+        t.appendChild(el('tr', {}, el('td', { text: fmtDate(l.ts) }), el('td', {}, el('span', { class: 'crm-tag src-' + l.source, text: ({ checkout: 'Checkout', chat: 'Chat', whatsapp: 'WhatsApp', email: 'Email', question: 'Question' })[l.source] || l.source })), el('td', {}, el('span', { text: l.name || '—' }), l.business ? el('br') : null, l.business ? el('small', { class: 'muted', text: l.business }) : null), contact,
           el('td', { class: 'num', text: l.amount_egp ? num(l.amount_egp) : '—' }), el('td', { class: 'crm-detail', text: l.detail || '' }),
           el('td', {}, el('button', { type: 'button', class: 'crm-x', title: 'Delete', text: '×', onclick: function () { if (confirm('Delete this lead?')) api('/api/crm/leads/' + l.id, 'DELETE').then(loadLeads); } }))));
       });

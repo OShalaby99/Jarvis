@@ -23,6 +23,10 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY, ref TEXT NOT NULL UNIQUE, ts INTEGER NOT NULL, name TEXT,
      email TEXT, phone TEXT, items TEXT, due_egp INTEGER, status TEXT NOT NULL DEFAULT 'pending', paymob_order TEXT,
      paymob_txn TEXT, paid_ts INTEGER, reminded_ts INTEGER, reminders INTEGER NOT NULL DEFAULT 0, note TEXT)`,
+  `CREATE TABLE IF NOT EXISTS questions (id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL,
+     business TEXT, question TEXT NOT NULL, page TEXT, status TEXT NOT NULL DEFAULT 'new', answered_by TEXT,
+     answered_ts INTEGER, ip TEXT)`,
+  `CREATE INDEX IF NOT EXISTS q_ts ON questions(ts)`,
   `CREATE INDEX IF NOT EXISTS ord_ts ON orders(ts)`,
   `CREATE INDEX IF NOT EXISTS ord_pm ON orders(paymob_order)`,
   `CREATE INDEX IF NOT EXISTS pv_day ON pageviews(day)`,
@@ -32,11 +36,24 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS la_ip ON login_attempts(ip, ts)`,
 ];
 
+// Columns added after the first release. Existing databases get them on first use; "duplicate column" errors are expected.
+const UPGRADES = [
+  "ALTER TABLE leads ADD COLUMN business TEXT",
+  "ALTER TABLE orders ADD COLUMN business TEXT",
+];
+
 let ready = null;
+
+async function prepare(db) {
+  await db.batch(SCHEMA.map((s) => db.prepare(s)));
+  for (const sql of UPGRADES) {
+    try { await db.prepare(sql).run(); } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
+  }
+}
 
 export async function getDB(env) {
   if (!env.DB) throw new HttpError(503, "The CRM database isn't connected yet.", "database_not_connected");
-  if (!ready) ready = env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s))).catch((e) => { ready = null; throw e; });
+  if (!ready) ready = prepare(env.DB).catch((e) => { ready = null; throw e; });
   await ready;
   return env.DB;
 }

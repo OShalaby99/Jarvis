@@ -90,8 +90,8 @@ export async function handleContact(request, env) {
   const cart = priceCart(b.items);
   const detail = `Sent quote via ${channel === "email" ? "email" : "WhatsApp"}: ` +
     (cart.lines.map((l) => l.name).join(", ") || "no items") + (b.note ? " | Note: " + clean(b.note, 300) : "");
-  await run(db, "INSERT INTO leads(ts, source, name, email, phone, detail, amount_egp) VALUES(?,?,?,?,?,?,?)",
-    now(), channel, name, email, clean(b.phone, 30), detail.slice(0, 600), cart.dueEgp || null);
+  await run(db, "INSERT INTO leads(ts, source, name, email, phone, business, detail, amount_egp) VALUES(?,?,?,?,?,?,?,?)",
+    now(), channel, name, email, clean(b.phone, 30), clean(b.business, 100), detail.slice(0, 600), cart.dueEgp || null);
   await run(db, "INSERT INTO events(ts, day, name, path) VALUES(?, ?, ?, '/get-a-quote.html')", now(), day(), channel === "email" ? "email_quote" : "whatsapp_quote");
   return json({ ok: true });
 }
