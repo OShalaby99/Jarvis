@@ -11,8 +11,8 @@
   --accent-dim:rgba(255,91,31,.12);
   --ink:#111111;
   --radius:4px;
-  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Unbounded","Noto Kufi Arabic",system-ui,sans-serif;          /* display: wide, geometric, futuristic */
+  --sans:"Exo 2","Noto Kufi Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -500,3 +500,52 @@ small{font-size:.6em;color:var(--muted);font-weight:500}
 @keyframes hs-fill{from{width:0}}
 @keyframes hs-ping{0%{box-shadow:0 0 0 0 rgba(30,123,76,.45)}100%{box-shadow:0 0 0 12px rgba(30,123,76,0)}}
 @keyframes hs-drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+
+/* ---- Futuristic type: Unbounded (display) + Exo 2 (text). Unbounded is wide, so headlines run a little smaller. ---- */
+h1,h2,.service h3,.tier h3,.quote legend,.logo-word{font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(38px,6.2vw,88px);line-height:1.02;max-width:16ch}
+.page-hero h1{font-size:clamp(36px,5.6vw,80px);max-width:17ch}
+h2{font-size:clamp(30px,4.2vw,56px);line-height:1.06;max-width:20ch}
+h1 em,h2 em,.logo-word em{font-style:normal;font-weight:300}
+.service h3{font-size:26px}.tier h3{font-size:24px}.quote legend{font-size:24px}
+.logo-word{font-size:21px}
+.tier-price{font-size:42px;font-weight:400;letter-spacing:-.03em}
+.stats strong{font-size:30px}
+.num,.phase span{font-style:normal;font-weight:400}
+.tag,.sub,.badge,.currency button,.btn{letter-spacing:.06em}
+.tag,.sub{letter-spacing:.2em}
+
+/* ---- language switcher ---- */
+.lang{position:relative;margin-left:8px}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 12px var(--sans);letter-spacing:.08em;cursor:pointer}
+.lang-btn:hover{border-color:var(--text)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:150px;box-shadow:0 12px 30px rgba(0,0,0,.12);z-index:50}
+[dir=rtl] .lang-menu{right:auto;left:0}
+.lang-menu button{display:block;width:100%;text-align:start;background:none;border:0;padding:9px 12px;border-radius:8px;font:500 14px var(--sans);color:var(--text);cursor:pointer}
+.lang-menu button:hover{background:var(--surface-2)}
+.lang-menu button.on{background:var(--ink);color:#fff}
+.lang-float{position:fixed;top:14px;right:14px;z-index:60}
+.i18n-wait body{visibility:hidden}
+/* Arabic & Russian: the display face has no Arabic letters, and long words need more room */
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .logo-word{letter-spacing:0}
+[lang=ar] body{line-height:1.8}
+[lang=ru] h1,[lang=ru] h2{letter-spacing:-.045em;overflow-wrap:anywhere;hyphens:auto}
+[lang=ru] h1{font-size:clamp(32px,5.2vw,74px)}
+[dir=rtl] .checks li{padding-left:0;padding-right:26px}[dir=rtl] .checks li::before{left:auto;right:0;content:"←"}
+[dir=rtl] .tier li{padding-left:0;padding-right:22px}
+/* futuristic type: services headings and mobile header */
+.svc h3{font-weight:500;letter-spacing:-.035em;font-size:clamp(24px,2.8vw,38px);line-height:1.08;overflow-wrap:anywhere}
+.svc-num{font-style:normal;font-weight:300}
+.svc-head>*{min-width:0}
+.nav-inner{position:relative}
+@media (max-width:900px){
+  .nav-inner .lang{position:absolute;right:16px;top:12px;margin:0}
+  [dir=rtl] .nav-inner .lang{right:auto;left:16px}
+}
+@media (max-width:520px){
+  .nav-left{gap:10px}
+  .nav-left .logo-word{font-size:17px}
+  .lang-btn{padding:6px 9px;font-size:11px;gap:4px}
+}
+.how{grid-template-columns:repeat(6,minmax(0,1fr))}
+.how-step h3{font-weight:500;letter-spacing:-.035em;font-size:clamp(17px,1.7vw,24px);overflow-wrap:anywhere;hyphens:auto}

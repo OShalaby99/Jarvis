@@ -63,8 +63,9 @@
     document.getElementById('sum-month').textContent = TVZ.format(monthly, cur) + (monthly ? '/mo' : '');
     // in EGP show the exact amount the card is charged; other currencies show a rounded conversion
     document.getElementById('sum-due').textContent = cur === 'EGP' ? TVZ.format(dueEgp, 'EGP') : TVZ.format(TVZ.convert(dueUsd, cur), cur);
-    document.getElementById('sum-egp').textContent = !dueEgp ? '' : cur === 'EGP' ? 'Charged securely by Paymob.'
-      : 'Charged securely by Paymob in Egyptian pounds: EGP ' + dueEgp.toLocaleString('en');
+    var t = function (x) { return window.TVZi18n ? TVZi18n.t(x) : x; };
+    document.getElementById('sum-egp').textContent = !dueEgp ? '' : cur === 'EGP' ? t('Charged securely by Paymob.')
+      : t('Charged securely by Paymob in Egyptian pounds:') + ' EGP ' + dueEgp.toLocaleString('en');
     document.getElementById('pay-card').disabled = !sel.length;
     totals = { cur: cur, once: once, monthly: monthly, sel: sel };
   }

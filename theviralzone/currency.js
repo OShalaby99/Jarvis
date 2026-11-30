@@ -31,6 +31,6 @@
     try { sessionStorage.setItem('tvz-cur', cur); } catch (err) {}
     render();
   });
-  window.TVZ = { convert: convert, format: format, current: function () { return cur; } };
+  window.TVZ = { RATES: RATES, convert: convert, format: format, current: function () { return cur; } };
   render();
 })();

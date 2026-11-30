@@ -34,7 +34,7 @@
 .crm-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
 .crm-kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .crm-kpi span{display:block;font-size:12px;color:var(--muted);font-weight:600}
-.crm-kpi b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1}
+.crm-kpi b{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.03em;line-height:1.1}
 .crm-chart{display:flex;align-items:flex-end;gap:3px;height:180px;position:relative;padding-bottom:22px}
 .crm-col{flex:1;height:100%;display:flex;align-items:flex-end}
 .crm-col i{display:block;width:100%;background:var(--ink);border-radius:2px 2px 0 0;min-height:2px}
@@ -113,3 +113,10 @@
 .q-text{font-size:17px;margin:14px 0 16px;white-space:pre-wrap;word-wrap:break-word}
 .src-question{background:#F1E6FB;color:#6B2DA8}
 .crm-co{margin-left:8px;vertical-align:2px}
+.crm-cur{margin:0 0 0 auto}
+.crm-conv-row{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.crm-conv-row label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.crm-conv-row input,.crm-conv-row select{font:500 16px var(--sans);padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:140px}
+.crm-conv-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.crm-conv-out .is-from{border-color:var(--accent)}
+.crm-note{font-size:12px;margin-top:10px}

@@ -126,7 +126,29 @@
 
   // ---------------------------------------------------------------- sales
   var salesDays = 30, orderView = 'paid';
-  var egp = function (n) { return 'EGP ' + num(n); };
+  // Amounts are stored in EGP (what Paymob charges). Show them in the chosen currency, USD by default.
+  function cur() { return window.TVZ ? TVZ.current() : 'EGP'; }
+  function egp(n) {
+    var c = cur(), R = window.TVZ && TVZ.RATES;
+    if (c === 'EGP' || !R) return 'EGP ' + num(n);
+    var v = Number(n || 0) / R.EGP * R[c];
+    return new Intl.NumberFormat('en', { style: 'currency', currency: c, minimumFractionDigits: 0, maximumFractionDigits: v < 100 ? 2 : 0, currencyDisplay: c === 'AED' ? 'code' : 'symbol' }).format(v);
+  }
+  function convert() {
+    var f = $('#conv'), out = $('#conv-out'), R = window.TVZ && TVZ.RATES;
+    if (!f || !R) return;
+    var amt = parseFloat(f.amount.value) || 0, from = f.from.value; out.innerHTML = '';
+    Object.keys(R).forEach(function (c) {
+      var v = amt / R[from] * R[c];
+      out.appendChild(el('div', { class: 'crm-kpi' + (c === from ? ' is-from' : '') }, el('span', { text: c }),
+        el('b', { text: v.toLocaleString('en', { maximumFractionDigits: v < 100 ? 2 : 0 }) })));
+    });
+  }
+  if ($('#conv')) { $('#conv').addEventListener('input', convert); convert(); }
+  document.addEventListener('tvz:currency', function () {
+    $$('.cur-code').forEach(function (s) { s.textContent = cur(); });
+    if (tab === 'sales') loadSales(); else if (tab === 'abandoned') loadAbandoned(); else if (tab === 'leads') loadLeads();
+  });
   var STATUS = { paid: 'Paid', pending: 'Not paid', failed: 'Payment failed', refunded: 'Refunded', voided: 'Voided', dismissed: 'Dismissed' };
   $$('#sales-range button').forEach(function (b) {
     b.onclick = function () { salesDays = +b.dataset.days; $$('#sales-range button').forEach(function (x) { x.classList.toggle('on', x === b); }); loadSales(); };
@@ -178,7 +200,7 @@
     var subject = 'Your TheViralZone cart is waiting';
     var bodyText = 'Hi ' + first + ',\n\nThanks for your interest in TheViralZone! You started an order for:\n' +
       (o.items || []).map(function (i) { return '• ' + i.name; }).join('\n') +
-      '\n\nDeposit due: EGP ' + num(o.due_egp) + '\n\nYou can pick up right where you left off here:\n' + site + '/get-a-quote.html?cart=' + keys + '#cart' +
+      '\n\nDeposit due: ' + egp(o.due_egp) + (cur() === 'EGP' ? '' : ' (EGP ' + num(o.due_egp) + ' by card)') + '\n\nYou can pick up right where you left off here:\n' + site + '/get-a-quote.html?cart=' + keys + '#cart' +
       '\n\nIf you have any questions or would like to adjust anything, just reply to this email or message us on WhatsApp: https://wa.me/201028060467' +
       '\n\nBest,\nOmar\nTheViralZone';
     return { gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(o.email) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText),
@@ -327,14 +349,14 @@
   function loadLeads() {
     api('/api/crm/leads').then(function (d) {
       var t = $('#t-leads'); t.innerHTML = '';
-      t.appendChild(el('tr', {}, el('th', { text: 'Date' }), el('th', { text: 'Source' }), el('th', { text: 'Name' }), el('th', { text: 'Contact' }), el('th', { text: 'Amount (EGP)' }), el('th', { text: 'Details' }), el('th')));
+      t.appendChild(el('tr', {}, el('th', { text: 'Date' }), el('th', { text: 'Source' }), el('th', { text: 'Name' }), el('th', { text: 'Contact' }), el('th', { text: 'Amount (' + cur() + ')' }), el('th', { text: 'Details' }), el('th')));
       if (!d.leads.length) t.appendChild(el('tr', {}, el('td', { class: 'muted', colspan: '7', text: 'No leads yet.' })));
       d.leads.forEach(function (l) {
         var contact = el('td', {});
         if (l.email) contact.appendChild(el('a', { href: 'mailto:' + l.email, text: l.email }));
         if (l.phone) { contact.appendChild(el('br')); contact.appendChild(el('a', { href: 'https://wa.me/' + l.phone.replace(/[^\d]/g, ''), target: '_blank', rel: 'noopener', text: l.phone })); }
         t.appendChild(el('tr', {}, el('td', { text: fmtDate(l.ts) }), el('td', {}, el('span', { class: 'crm-tag src-' + l.source, text: ({ checkout: 'Checkout', chat: 'Chat', whatsapp: 'WhatsApp', email: 'Email', question: 'Question' })[l.source] || l.source })), el('td', {}, el('span', { text: l.name || '—' }), l.business ? el('br') : null, l.business ? el('small', { class: 'muted', text: l.business }) : null), contact,
-          el('td', { class: 'num', text: l.amount_egp ? num(l.amount_egp) : '—' }), el('td', { class: 'crm-detail', text: l.detail || '' }),
+          el('td', { class: 'num', text: l.amount_egp ? egp(l.amount_egp) : '—' }), el('td', { class: 'crm-detail', text: l.detail || '' }),
           el('td', {}, el('button', { type: 'button', class: 'crm-x', title: 'Delete', text: '×', onclick: function () { if (confirm('Delete this lead?')) api('/api/crm/leads/' + l.id, 'DELETE').then(loadLeads); } }))));
       });
     }).catch(function () {});

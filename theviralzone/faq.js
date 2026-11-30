@@ -8,13 +8,21 @@
   // ---------- typed headline ----------
   var typer = document.querySelector('.typer-text');
   if (typer) {
-    var phrases = ['anything.'].concat(Array.prototype.map.call(document.querySelectorAll('.faq-q span'), function (s) {
-      return s.textContent.replace(/^(how|what|do|can|will)\b/i, function (w) { return w.toLowerCase(); });
-    }));
-    if (reduce) { typer.textContent = 'anything.'; }
+    // read the questions fresh each cycle so a translated page types translated questions
+    var t = function (s) { return window.TVZi18n ? TVZi18n.t(s) : s; };
+    var phrases = [];
+    var refresh = function () {
+      phrases = [t('anything.')].concat(Array.prototype.map.call(document.querySelectorAll('.faq-q span'), function (s) {
+        return s.textContent.replace(/^(how|what|do|can|will)\b/i, function (w) { return w.toLowerCase(); });
+      }));
+    };
+    refresh();
+    document.addEventListener('tvz:i18n', function () { refresh(); i = 0; j = 0; deleting = false; if (reduce) typer.textContent = t('anything.'); });
+    if (reduce) { typer.textContent = t('anything.'); }
     else {
       var i = 0, j = 0, deleting = false;
       (function tick() {
+        if (j === 0 && !deleting) refresh();   // pick up translations as soon as they load
         var p = phrases[i];
         typer.textContent = p.slice(0, j);
         if (!deleting && j < p.length) { j++; return setTimeout(tick, 38 + Math.random() * 40); }
