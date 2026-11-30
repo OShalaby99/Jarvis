@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner's Lounge — TheViralZone</title>
+<meta name="description" content="Private area.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo">THEVIRALZONE<span>_</span></a>
+    <nav class="links">
+      <a href="websites-that-sell.html">Websites That Sell</a>
+      <a href="campaigns-that-convert.html">Campaigns That Convert</a>
+      <a href="#contact" class="btn btn-sm">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="section page-hero">
+    <div class="wrap">
+      <p class="tag">// OWNER'S LOUNGE</p>
+      <h1>Clips that stop <em>the scroll</em>.</h1>
+      <p class="lead">Short-form clips cut, captioned and paced for TikTok, Reels and Shorts. Scroll inside the phone to watch them.</p>
+      <div class="gate" id="gate">
+        <p class="lead">This area is private. Enter the password to continue.</p>
+        <form id="gate-form" class="gate-form" autocomplete="off">
+          <label for="gate-pw" class="sr-only">Password</label>
+          <input id="gate-pw" type="password" placeholder="Password" required>
+          <button class="btn" type="submit">Enter</button>
+        </form>
+        <p class="gate-err" id="gate-err" hidden>Wrong password. Try again.</p>
+      </div>
+      <div id="vault"></div>
+      <script id="vault-data" type="application/json">{"salt":"iYtBjBfTuvkXgN9qs4Wy4A==","iv":"ch3cgfIBUH4yGIAa","iter":250000,"ct":"onrbTdN9It43A+85c8jkWlK05UYJQpX/iaEzkxrpSIKZpHEq72UysRUSNyg9VE+H7gOY8eYbfQw/i9qa0ChgdVUZ57e0jZouSq/PNQFKlWMSaBxteUiowLe7cgvlDD5jxjBiDBdfo/sTaiOQ5yhHnuXDXfaMMXlZr8g3Psiypi2TcZPpyZbvadjGOa+84H/xWaE+JCBY84c0tuFsLIsV1doGqrSc3wnwsDCvWH91MBgbQlM7TOdEZqafT/WoaldraCo055mLME6r/Zb+Vql/nziorfxQ8CafKCim7bTIfEY0/xt3MuyicDEzTOLQLOsiiBqyVyixN7KZMHKVXL/8MRSN/eoZp3YHzwHw/87K8LYltQWNtsfR6QOK56XqdEXxAigwyWpFp/FiYZrN+WRnTkTdTRrqdd8edDYN0X4QHcnBueKL9ANmRvOrC11xxTXL9pO7df1BtZhD+vrkWWxox2zcieSV9aOXbFQ/T90Xa/9yVZH8gu7RCEVZO5eMrKqrBZaH9PJBLvY+b1G0jaBo5uIpWGIgF6fjzd8SORHkuLisnaKEhbGKMslB3bl/cLpyPhCOgwNEbNRigXeM8O5PyLUcCTWR+VPXKGam38briJ4KufzkpNvQfDBGVped+b6YzhG/m8UHxDC3oWokQXY/XXfjewiBmyONS0Tg9wVjpdpI4wZvePxIsWkzdXs89rXylSTrSIeL/d/Od+MpXvwk37E9jqr/fS3FGpz2mKM3QHL7o6RiR27WhJXrWyl6R+4UvssDu7sPLTrnfl8hB7UAssnjeDwadyMVQEyxsYhcHLy7/K8R8f/bgZzzIBgX3m31Gy1NeLXuAPqLESRdzPSociI17w8fgatybGVk7i94hkBszOqnKvypXOvqNP9u9fL06mmKlZSZJImQGN0lyZ4O7wOhfOVvMlxOOJ6Tx067k9uwbWW6ioxnBJt9P5cnLblQHJ1pXs+62QeyV3S1LfkG6TrhVhCVCgEeAQ6BMTx3+W1ffvcQK9tEdB4zykRMAjEJvWz/4cF1Y/tUto7hMxYch/Yme3AChjJvJQEQIQ0xG3Ef23UB2suuvvF+qxOSJbebOyjp0qVxPvLLUTFcF2xBhU9xbwllRtEYHMEQjg4yf4sepkXXuL/U7G2xzPpDiTvdqtEAf7CuKVFgu5xRYnVMpBWWuq8+ffR0YW+27kDtJOOfMw/Q9vkSd57vVuyPZl4sX+zCpL0TAhXczcNH7IZVglZnpHP+TX3U/YjondzWqoTe982LJN3lsGWJABBMQucYrn6NMv2VSyy4pAqjCBFwrjGLOMi39jTz3CPJ+DcgNmT0ZY2oJcE7HLJcoaW8u4uU6YF+Z3T2D8YZWdagpOAQrrjbGLEbx957X+Fl1+U/fCy2F2FIIRw/uDtCi7Rmag/AbXBrEfvbpvXl5rQ4bL+ZbdPptZyYzgAz7AXzgsF5JmoRmdepIdUsJe8NldkiXOmHP6vWUOTZoTUWXlg9AvHsa2NaUHiUqwPIwe3RFiLzJ0TmNNtMRtA9JHdeMx6h0Cjf32hmNtwUwWgEUTOUALNxSkF+SiWAyRGb+xf0TVHryEe0RsNFfZiVj3DffaOhVaX96uDUvlfGyo4dvCVVs1NFZNbCtPlT4k3MP2hbmKvGdEe4RF6fUIMq9NaDKJNJKNILKjJ92zoqSfb6RhoATevayHaV9RVBMgl+Iyv8G3DeWVm2c+7abBPlzrR+sb79QQev3xQJBKxDM9Y6bNdNvlMoW7KGT5oC8GOrreCwQ4mB4cjWRcQt0cNawPicduerq9L0ZpvBmnUjmujASfB2z9wtyHHu7fD8xIq91c8zH6Mvuh/FfFXBnb2Slalgul/lhvYcPfBmFTb32UvxEOW4zDRBulKodiX0V56jkacFnomna4z+HHdc6Kek0Y6rzqBSuFkXAX+xBoSL1Dwa6X5lucd+VgVLUwz+WXHo7SSeJ018b+cSayo79v233UmterGNqarmlSIe2sKGiJ72vjPmfP+uGa5GlgYXJb5Vb6KPR2Bh2VPxnLH8JX8LL49Fvy6th8Bj8cgxpBI19UKTMeBhAee+afH6oTjiqNR5xq8C7Z4GBsFqiuvjthLP5uhZOeOcYVf2xyVheYPfoCeg8JnKZ/bbZe4pOrOqVqM9yrORYUP6huodLJ5FHgLfKxmL3ZDE485n9ENCQlgNpnbWekDMS27sCQcp3Tx6Jv91iPrdeMy9jYaFKh34j0NrpQ0sLPov+k9aisNxuwYBDyC3PuteKiH5BuuvoA9AkTQxsCMv32I3OT0ezkkfcqQaNr6X+wEQkxo2xJNvtLtr8rniEGDGDRP008tNkABoc0QwjeV9eZqXOOe5UOsGdq+wgYAkymaarHrGQKZ1a+4xvNW5Un0TajNsiEXW5gni4xUO2scE5bQxLZxkgbUtI+X/rSJxFjGxZTa2mAAgx4QjsiLcxBv2Cpw2Ue1oINpk4DYahOCfR1s/fHZ3ZIfwJ1J/8iPaAjRHP/o2N8kSOmw+ciEpGFs71KQcFPo/aFSkivkrtMs0ToukYfo7r0cwdzUVkNhilJBKKSyQEXwVbBbl5XPjR9QPX3Jte1/QNNEma5odvlUsiwx4jIZPPHnKz/degMbWVEk8BGIAwMPMT0ssxh+4JfN8RglOr+flVKwY9TwcLz0/PhsqXGlVbLvdjVfgmnGiPHqOLwg9ihRX9BLKuzUlPqVstzB2dJUcTjI4p8nWoXY1ypinxZpLrYoh3fXvpCnMXUgbjblh6qMK91G9IgCeSGYF14lOyfYpd8sAWMqxmsg858a1C9gr6nd0sH8kuwxRsgQTyrOCk/QT9RK+h6kOk6td3640Pyj3cV09TfnMT6uE0Tr9ElQjK/HRW52uq6Ec9GgZKPcmyBzEPysfmAU8+fBVnuOHqzp+qzS546lGjJ+R9uH8/z0lat1lxluWKs3sDBs9QpFnQruE07eFiX5iWi2eTPafRPber/lEgEDfepo0Omci4+9CWBijjUANRurzuonBx2CnwF7POxSiwEgBLFkZW+F6tQJ1IdL7WOW4o5bFLwtewjDkJtAhxD9zIXjgpQylQ1A1M/zCLbDZK/lUQdsCj953TYVbuSHbtW4tTln/bc98RZFUCrhap7qm7dEsPsEUleglJ+NpcmwTmul9OJwVwjmyfxecYNY8jLEP6q2qk56BNo2lIpzfmvNJMQAJXQjJ03T6YjlX25vVM7ucF5aUVSjNEflng0QH6+xbWm4uqPMKcKBlFoI0TUcpQ6FFFvWnhtJALytGHwfPJqFhXaLytBNek/nFkIr5dQ1Nl6zIWSktzq+RulblxaeV3j7+C4hBs96IRAks7IEZ4cTZCAmosj1FkeT51YeSdJ1dc/Xkec67fDWfn+luw9KwNLfDoJK2UZnnLN/7wfiUxuZrGN/jqtiLOc0="}</script>
+      <script src="lounge.js"></script>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="wrap">
+      <p class="tag">// CONTACT</p>
+      <h2>Ready to get noticed?</h2>
+      <p class="lead">Tell me what you're working on: a new website, a campaign, or both. Pick whichever app you use and send a message.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://wa.me/201028060467?text=Hi%20TheViralZone%2C%20I%27d%20like%20to%20start%20a%20project" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn-ghost" href="https://t.me/+201028060467" target="_blank" rel="noopener">Message on Telegram</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@kakkka5076" target="_blank" rel="noopener">Message on TikTok</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="logo">THEVIRALZONE<span>_</span></span>
+    <span class="muted">Websites · Campaigns · Content</span>
+    <a class="lounge" href="owners-lounge.html">Owner's Lounge</a>
+  </div>
+</footer>
+
+</body>
+</html>
