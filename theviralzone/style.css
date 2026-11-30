@@ -203,22 +203,20 @@ small{font-size:.6em;color:var(--muted);font-weight:500}
 }
 @media (max-width:520px){.phases,.timeline{grid-template-columns:1fr}.tier-price{font-size:34px}.currency button{padding:8px 9px}}
 
-/* ---------- music player ---------- */
-.music{position:fixed;left:16px;bottom:16px;z-index:50;width:224px;border:1px solid rgba(0,229,255,.35);border-radius:18px;overflow:hidden;
-  background:var(--surface);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(0,229,255,.12);font-size:13px}
-.music-frame{padding:12px;background:url("images/music-art.jpg") center/cover,radial-gradient(circle at 30% 20%,rgba(0,229,255,.45),transparent 60%),linear-gradient(160deg,#0c2a33,#06070a)}
-.music-frame iframe{display:block;width:200px;height:200px;border:0;border-radius:10px;box-shadow:0 0 0 1px rgba(0,229,255,.4),0 0 24px rgba(0,229,255,.3)}
-.music-bar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px}
-.music button{background:none;border:0;color:var(--text);cursor:pointer;font:inherit}
-.m-play{width:34px;height:34px;flex:none;border-radius:50%;background:var(--accent)!important;color:#001318!important;font-weight:700}
-.m-next,.m-min{width:28px;height:28px;flex:none;border-radius:50%;color:var(--muted)!important}
-.m-next:hover,.m-min:hover{color:var(--text)!important;background:rgba(255,255,255,.06)!important}
-.m-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
-.m-label{font:500 9px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--accent)}
-.music:not(.playing) .m-label{color:var(--muted)}
-.m-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-open{display:none;padding:10px 16px;font:500 12px "JetBrains Mono",monospace!important;letter-spacing:.08em;color:var(--accent)!important}
-.music.min{width:auto;border-radius:999px}
-.music.min .music-frame,.music.min .music-bar{display:none}
-.music.min .m-open{display:block}
+/* ---------- music tab ---------- */
+.music{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:2px;padding:6px 8px 6px 14px;
+  border:1px solid rgba(0,229,255,.35);border-radius:999px;background:rgba(13,16,22,.92);backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(0,229,255,.12)}
+.music button{background:none;border:0;cursor:pointer;color:var(--muted);font-size:13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:color .2s,background .2s}
+.music button:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.music .m-play{width:36px;height:36px;background:var(--accent);color:#001318;font-weight:700;font-size:12px}
+.music .m-play:hover{background:var(--accent);color:#001318;box-shadow:0 0 18px rgba(0,229,255,.6)}
+.m-eq{display:flex;align-items:flex-end;gap:2px;height:14px;margin-right:6px}
+.m-eq i{width:3px;height:4px;background:var(--accent);border-radius:1px;opacity:.5}
+.music.playing .m-eq i{opacity:1;animation:eq .9s ease-in-out infinite}
+.music.playing .m-eq i:nth-child(2){animation-delay:.2s}
+.music.playing .m-eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.music.error{display:none}
+.m-hidden{position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;z-index:-1}
 @media (max-width:520px){.music{left:10px;bottom:10px}}
