@@ -44,7 +44,7 @@
   }
 
   document.querySelectorAll('input[data-intl]').forEach(function (input) {
-    var current = byIso[guess()] || byIso.US;
+    var current = byIso.US;                       // always start on the United States (+1)
     var wrap = document.createElement('div');
     wrap.className = 'intl';
     input.parentNode.insertBefore(wrap, input);

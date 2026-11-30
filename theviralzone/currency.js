@@ -4,7 +4,8 @@
   var RATES = { USD: 1, AED: 3.6725, EGP: 54.6, GBP: 0.764, EUR: 0.912 };
   var STEP = { USD: 1, AED: 5, EGP: 50, GBP: 5, EUR: 5 };   // round to friendly numbers
   var cur = 'USD';
-  try { var saved = localStorage.getItem('tvz-cur'); if (RATES[saved]) cur = saved; } catch (e) {}
+  // Every visit starts in USD; a currency picked during the visit carries across pages until the tab is closed.
+  try { localStorage.removeItem('tvz-cur'); var saved = sessionStorage.getItem('tvz-cur'); if (RATES[saved]) cur = saved; } catch (e) {}
 
   function convert(usd, c) {
     var step = usd < 100 ? 1 : STEP[c];
@@ -27,7 +28,7 @@
     var b = e.target.closest('.currency button');
     if (!b) return;
     cur = b.dataset.cur;
-    try { localStorage.setItem('tvz-cur', cur); } catch (err) {}
+    try { sessionStorage.setItem('tvz-cur', cur); } catch (err) {}
     render();
   });
   window.TVZ = { convert: convert, format: format, current: function () { return cur; } };
