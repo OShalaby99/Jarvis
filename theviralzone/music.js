@@ -4,7 +4,7 @@
 (function () {
   var TRACKS = ['8LO8teVP3qo'];               // YouTube video IDs, played in order and looped
   var KEY = 'tvz-music';
-  var state = { i: 0, t: 0, off: false, vol: 70, muted: false };
+  var state = { i: 0, t: 0, off: false, vol: 50, muted: false };
   try { Object.assign(state, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) {}
   var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
