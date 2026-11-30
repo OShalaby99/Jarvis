@@ -53,7 +53,7 @@
       .then(function (d) { me = d.user; f.reset(); msg(f); showApp(); })
       .catch(function (ex) { msg(f, 'crm-err', ex.message); });
   });
-  $('#logout').onclick = function () { api('/api/auth/logout', 'POST').then(function () { location.href = 'owners-lounge.html'; }); };
+  $('#logout').onclick = function () { api('/api/auth/logout', 'POST').then(function () { location.href = 'manage.html'; }); };
 
   // ---------------------------------------------------------------- tabs
   function go(name) {

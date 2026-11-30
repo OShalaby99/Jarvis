@@ -5,7 +5,7 @@ A static, four-page site with no build step:
 - `index.html`: the home page
 - `websites-that-sell.html`: the web design page
 - `campaigns-that-convert.html`: the marketing page
-- `owners-lounge.html`: the private clip feed, encrypted with the Owner's Lounge password and unlocked in the browser by `lounge.js`
+- `manage.html` (the footer **Manage** button): the private clip feed, encrypted with its password and unlocked in the browser by `lounge.js`
 
 ## Put it online for free with Cloudflare Pages
 
