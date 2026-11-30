@@ -3,7 +3,7 @@
 The cart and checkout are already built into the site:
 - Every package has **Add to cart**, and the **Cart** button in the top bar shows the count.
 - The **Get a Quote** page is the cart.
-- **Checkout & pay deposit** takes the client to Paymob's secure card checkout and charges:
+- **Pay deposit by card** (name and email required) takes the client to Paymob's secure card checkout and charges:
   - 50% of one-time projects
   - the first month of any monthly plan
 
@@ -17,7 +17,7 @@ Until the steps below are done, the checkout button says **"Online payment is co
 2. Complete verification: national ID, a selfie, and your bank account (IBAN) for payouts. Paymob may ask for a tax card or commercial registration; their team tells you what your account type needs.
 3. Wait for activation. Until then you're in **test mode**, which is fine for trying everything with test cards.
 
-## 2. Copy three values from the Paymob dashboard
+## 2. Copy four values from the Paymob dashboard
 
 | Value | Where to find it |
 |---|---|
@@ -43,11 +43,11 @@ In the Cloudflare dashboard, open your site's project → **Settings → Variabl
 
 Save, then redeploy (Deployments → ⋯ → **Retry deployment**) so the new values are picked up.
 
-> The repo supports both Cloudflare setups: **Workers** uses `worker/index.js` via `wrangler.jsonc`, and **Pages** uses `functions/api/checkout.js`. Nothing to choose, it just works.
+> The repo supports both Cloudflare setups: **Workers** uses `worker/index.js` via `wrangler.jsonc`, and **Pages** uses `functions/api/[[path]].js`. Nothing to choose, it just works.
 
 ## 4. Test it
 
-1. Add something to the cart, open **Cart → Checkout & pay deposit**, fill in the form and pay with a Paymob **test card** (listed in the Paymob docs / dashboard while in test mode).
+1. Add something to the cart, open the **Cart**, fill in your name and email, press **Pay deposit by card** and pay with a Paymob **test card** (listed in the Paymob docs / dashboard while in test mode).
 2. You should land on the **Payment received** page, and the payment shows in your Paymob dashboard under **Transactions**.
 
 ## Good to know
