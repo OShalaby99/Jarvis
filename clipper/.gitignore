@@ -1,0 +1,8 @@
+# personal settings, logins and generated media never go to GitHub
+config.yaml
+.env
+secrets/
+data/
+.venv/
+__pycache__/
+*.pyc
