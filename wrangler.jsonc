@@ -1,0 +1,8 @@
+// Cloudflare deploy config for the TheViralZone static site (theviralzone/ folder).
+{
+  "name": "theviralzone",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./theviralzone"
+  }
+}
