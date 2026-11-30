@@ -1,0 +1,66 @@
+# TheViralZone CRM: setup and use
+
+What's built:
+- **CRM** at `/crm`: analytics, a live-chat inbox, leads, and team accounts.
+- **Live chat bubble** on every public page.
+- **Owner's Lounge:**
+  - the **clips password** opens your clip feed;
+  - your **CRM password** signs you in to the CRM as the administrator.
+
+Everything runs on Cloudflare's free tier with a **D1 database** (no card needed).
+
+## 1. Create the database (once, ~3 min)
+
+1. Open https://dash.cloudflare.com → **Storage & databases → D1 SQL database → Create**.
+2. Name it `theviralzone` and click **Create**.
+3. Connect it to your site. The steps depend on how your project was created:
+
+**If your project is a Worker (address ends in `.workers.dev`):**
+copy the database's **Database ID** (it's not a secret) and send it to Claude, or add this block to `wrangler.jsonc` yourself:
+```jsonc
+"d1_databases": [
+  { "binding": "DB", "database_name": "theviralzone", "database_id": "PASTE-THE-ID-HERE" }
+]
+```
+Then push. Cloudflare redeploys automatically.
+
+**If your project is a Pages project (address ends in `.pages.dev`):**
+open the project → **Settings → Bindings → Add → D1 database**, set **Variable name** to `DB`, choose `theviralzone`, and save. Then go to **Deployments → ⋯ → Retry deployment**.
+
+The tables are created automatically the first time the CRM is used.
+
+## 2. Sign in
+
+- **You (administrator):** go to **Owner's Lounge** (footer), type your CRM password and press Enter. You land in the CRM.
+- **Moderators:** in the CRM, open **Team → Add a moderator**, choose a username, display name and password (at least 10 characters), and give them that plus the link `https://YOUR-SITE/crm`. They sign in there, or from the "Team member? Sign in" link on the Owner's Lounge page.
+
+## 3. What each role can do
+
+| | Administrator (you) | Moderator |
+|---|---|---|
+| Inbox: read and reply to chats, close or reopen | ✅ | ✅ |
+| Delete chats | ✅ | — |
+| Overview (analytics) | ✅ | — |
+| Leads (and CSV export) | ✅ | — |
+| Team: add, disable, delete moderators, reset passwords | ✅ | — |
+| Change own password (Account) | ✅ | ✅ |
+
+## Sections
+
+- **Overview:**
+  - Visitors and page views per day
+  - Funnel: visitors → added to cart → started checkout → went to payment → paid
+  - Top pages, traffic sources (TikTok, Instagram…), countries, devices
+  - WhatsApp quotes and chats started
+- **Inbox:** conversations from the website chat. It refreshes every 5 seconds, and the tab shows an unread count. Replies appear in the visitor's chat within a few seconds, signed with your display name.
+- **Leads:** everyone who started a checkout (name, email, phone, items, amount) or left an email in the chat. Click a phone number to open WhatsApp. Use **Export CSV** for spreadsheets.
+
+## Security notes
+
+- **Passwords:** stored only as salted PBKDF2 hashes. The original CRM password is not stored anywhere in the code.
+- **Sign-ins:** use a secure, HTTP-only cookie that lasts 7 days. **Log out** ends it.
+- **Brute-force protection:** after 8 wrong passwords from the same connection, sign-in is blocked for 15 minutes.
+- **Revoking access:** disabling, deleting or resetting a moderator's password signs them out immediately. Changing your own password signs out your other devices.
+- **Chat messages** are always shown as plain text, so nobody can inject code through the chat.
+- **Analytics:** uses no cookies and stores no IP addresses. Visitors are counted with an anonymous code that changes daily. Bots are ignored.
+- **Recommended:** change your CRM password in **Account** after your first sign-in, since it was shared in a chat.

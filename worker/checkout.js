@@ -46,11 +46,21 @@ function clean(s, max = 80) {
   return String(s || "").replace(/[<>]/g, "").trim().slice(0, max);
 }
 
+async function saveLead(env, name, email, phone, cart, note, ref) {
+  if (!env.DB) return;                                   // CRM not connected: nothing to record
+  try {
+    const { getDB, run } = await import("./db.js");
+    const db = await getDB(env);
+    const t = Date.now(), d = new Date(t).toISOString().slice(0, 10);
+    const detail = cart.lines.map((l) => l.name).join(", ") + (note ? " | Note: " + note : "") + (ref ? " | Ref: " + ref : "");
+    await run(db, "INSERT INTO leads(ts, source, name, email, phone, detail, amount_egp) VALUES(?, 'checkout', ?, ?, ?, ?, ?)",
+      t, name, email, phone, detail.slice(0, 600), cart.dueEgp);
+    await run(db, "INSERT INTO events(ts, day, name, path, detail) VALUES(?, ?, 'checkout_start', '/get-a-quote.html', ?)", t, d, String(cart.dueEgp));
+  } catch (e) { console.log("lead not saved", e && e.message); }
+}
+
 export async function handleCheckout(request, env) {
   if (request.method !== "POST") return json({ error: "Use POST" }, 405);
-  if (!env.PAYMOB_SECRET_KEY || !env.PAYMOB_PUBLIC_KEY || !env.PAYMOB_INTEGRATION_ID) {
-    return json({ error: "not_configured", message: "Online payment isn't set up yet." }, 503);
-  }
   let body;
   try { body = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
 
@@ -62,6 +72,11 @@ export async function handleCheckout(request, env) {
   const phone = clean(body.phone, 30).replace(/[^\d+]/g, "");
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || phone.length < 7) {
     return json({ error: "Please enter your name, a valid email and phone number." }, 400);
+  }
+  const configured = env.PAYMOB_SECRET_KEY && env.PAYMOB_PUBLIC_KEY && env.PAYMOB_INTEGRATION_ID;
+  if (!configured) {
+    await saveLead(env, name, email, phone, cart, clean(body.note, 300), "payment not set up yet");
+    return json({ error: "not_configured", message: "Online payment isn't set up yet." }, 503);
   }
   const [first, ...rest] = name.split(/\s+/);
   const origin = new URL(request.url).origin;
@@ -98,6 +113,7 @@ export async function handleCheckout(request, env) {
     console.log("Paymob error", r.status, JSON.stringify(data).slice(0, 500));
     return json({ error: "The payment provider didn't accept the request. Please try again or message us." }, 502);
   }
+  await saveLead(env, name, email, phone, cart, clean(body.note, 300), ref);
   return json({
     url: `${base}/unifiedcheckout/?publicKey=${encodeURIComponent(env.PAYMOB_PUBLIC_KEY)}&clientSecret=${encodeURIComponent(data.client_secret)}`,
     reference: ref,

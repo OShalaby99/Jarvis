@@ -60,7 +60,7 @@
 var t=document.getElementById("pr-title"),m=document.getElementById("pr-msg"),r=document.getElementById("pr-ref");
 if(ok){t.innerHTML="Payment <em>received</em>. Thank you!";
   m.textContent="Your deposit went through. We'll message you within 24 hours to book your kickoff call. A receipt is on its way to your email.";
-  try{localStorage.removeItem("tvz-cart")}catch(e){}}
+  try{localStorage.removeItem("tvz-cart")}catch(e){}setTimeout(function(){window.TVZTrack&&TVZTrack("payment_success")},300)}
 else if(pending){t.innerHTML="Payment <em>pending</em>.";m.textContent="Your bank is still processing the payment. You'll get an email as soon as it's confirmed."}
 else if(q.has("success")){t.innerHTML="Payment <em>didn't go through</em>.";
   m.textContent="Nothing was charged. You can try again from your cart, or message us and we'll help.";
@@ -69,5 +69,7 @@ else{t.innerHTML="No payment <em>found</em>.";m.textContent="Open your cart to c
 var id=q.get("id")||q.get("order");if(id)r.textContent="Payment reference: "+id;})();
 </script>
 <script src="cart.js"></script>
+<script src="track.js"></script>
+<script src="chat.js"></script>
 </body>
 </html>

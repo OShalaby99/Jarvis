@@ -85,18 +85,31 @@
     frames.forEach(function (f) { io.observe(f); });
   }
 
+  // One box, two passwords: the clips password unlocks the feed here; the owner's CRM password signs in to the CRM.
   document.getElementById('gate-form').addEventListener('submit', async function (e) {
     e.preventDefault();
-    var input = document.getElementById('gate-pw');
+    var input = document.getElementById('gate-pw'), err = document.getElementById('gate-err');
+    var btn = this.querySelector('button');
+    btn.disabled = true;
     try {
       var html = (await unlock(input.value)).replace(/<iframe([^>]*?) src="/g, '<iframe$1 data-src="');
       input.value = '';
       document.getElementById('vault').innerHTML = html;
       document.getElementById('gate').hidden = true;
-      document.getElementById('gate-err').hidden = true;
+      err.hidden = true;
       setupReel();
-    } catch (err) {
-      document.getElementById('gate-err').hidden = false;
+    } catch (notClips) {
+      try {
+        var r = await fetch('/api/auth/lounge', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: input.value }), credentials: 'same-origin' });
+        if (r.ok) { location.href = 'crm.html'; return; }
+        var d = await r.json().catch(function () { return {}; });
+        err.textContent = r.status === 429 ? d.error : d.code === 'database_not_connected' ? 'The CRM isn\'t connected yet.' : 'Wrong password. Try again.';
+      } catch (net) {
+        err.textContent = 'Wrong password. Try again.';
+      }
+      err.hidden = false;
     }
+    btn.disabled = false;
   });
 })();

@@ -66,6 +66,7 @@
     var k = b.dataset.add;
     if (has(k)) { remove(k); notify('Removed from cart.'); return; }
     add(k);
+    if (window.TVZTrack) TVZTrack('add_to_cart', k);
     notify('Added to cart. <a href="get-a-quote.html#cart">View cart &amp; checkout →</a>');
   });
 

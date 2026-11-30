@@ -90,7 +90,7 @@
       })
     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function (res) {
-        if (res.ok && res.d.url) { location.href = res.d.url; return; }
+        if (res.ok && res.d.url) { if (window.TVZTrack) TVZTrack('pay_redirect', String(res.d.amountEgp || '')); location.href = res.d.url; return; }
         throw new Error(res.status === 503 ? 'Online payment is coming soon. Send your quote on WhatsApp and we\'ll send you a payment link.'
                                            : (res.d.error || 'Something went wrong. Please try again.'));
       })
@@ -102,6 +102,7 @@
       });
   });
 
+  document.getElementById('send-quote').addEventListener('click', function () { if (window.TVZTrack) TVZTrack('whatsapp_quote'); });
   form.addEventListener('change', function () { toCart(); update(); });
   document.addEventListener('tvz:currency', update);
   fromCart();

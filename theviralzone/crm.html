@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM — TheViralZone</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="crm.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+</head>
+<body class="crm-body">
+
+<!-- login -->
+<main id="login" class="crm-login" hidden>
+  <a href="index.html" class="logo crm-login-logo" aria-label="TheViralZone home"><img src="logo-mark.svg" alt="" width="34" height="34"><span class="logo-word">The<em>Viral</em>Zone</span></a>
+  <h1>Team <em>login</em></h1>
+  <p class="lead">Moderators sign in with the username and password the owner gave them. The owner can also sign in from the Owner's Lounge.</p>
+  <form id="login-form" class="crm-form">
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="crm-err" hidden></p>
+  </form>
+</main>
+
+<!-- app -->
+<div id="app" hidden>
+  <header class="crm-top">
+    <a href="index.html" class="logo" aria-label="TheViralZone home"><img src="logo-mark.svg" alt="" width="28" height="28"><span class="logo-word">The<em>Viral</em>Zone</span></a>
+    <span class="crm-badge">CRM</span>
+    <nav class="crm-tabs" aria-label="CRM sections">
+      <button type="button" data-tab="overview" data-admin>Overview</button>
+      <button type="button" data-tab="inbox">Inbox <span class="crm-count" id="inbox-count" hidden></span></button>
+      <button type="button" data-tab="leads" data-admin>Leads</button>
+      <button type="button" data-tab="team" data-admin>Team</button>
+      <button type="button" data-tab="account">Account</button>
+    </nav>
+    <div class="crm-me"><span id="me-name"></span><button type="button" class="btn btn-ghost btn-sm" id="logout">Log out</button></div>
+  </header>
+
+  <!-- overview -->
+  <section class="crm-pane" id="tab-overview" hidden>
+    <div class="crm-head"><h2>Overview</h2>
+      <div class="crm-seg" id="range"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="on">30 days</button><button type="button" data-days="90">90 days</button></div></div>
+    <div class="crm-kpis" id="kpis"></div>
+    <div class="crm-card"><h3>Visitors per day</h3><div id="chart" class="crm-chart"></div></div>
+    <div class="crm-grid">
+      <div class="crm-card"><h3>Funnel</h3><div id="funnel"></div></div>
+      <div class="crm-card"><h3>Top pages</h3><table class="crm-table" id="t-pages"></table></div>
+      <div class="crm-card"><h3>Traffic sources</h3><table class="crm-table" id="t-refs"></table></div>
+      <div class="crm-card"><h3>Countries</h3><table class="crm-table" id="t-countries"></table></div>
+      <div class="crm-card"><h3>Devices</h3><table class="crm-table" id="t-devices"></table></div>
+    </div>
+    <p class="fine">Visitors are counted anonymously per day without cookies; no personal data is collected by analytics.</p>
+  </section>
+
+  <!-- inbox -->
+  <section class="crm-pane crm-inbox" id="tab-inbox" hidden>
+    <aside class="crm-chats">
+      <div class="crm-seg" id="chat-filter"><button type="button" data-status="open" class="on">Open</button><button type="button" data-status="closed">Closed</button><button type="button" data-status="all">All</button></div>
+      <ul id="chat-list"></ul>
+    </aside>
+    <div class="crm-convo" id="convo">
+      <div class="crm-empty">Pick a conversation.</div>
+    </div>
+  </section>
+
+  <!-- leads -->
+  <section class="crm-pane" id="tab-leads" hidden>
+    <div class="crm-head"><h2>Leads</h2><a class="btn btn-sm" href="/api/crm/leads.csv">Export CSV</a></div>
+    <p class="muted">People who started a checkout or left their email in the chat.</p>
+    <div class="crm-card crm-scroll"><table class="crm-table" id="t-leads"></table></div>
+  </section>
+
+  <!-- team -->
+  <section class="crm-pane" id="tab-team" hidden>
+    <div class="crm-head"><h2>Team</h2></div>
+    <p class="muted">Moderators can read and reply to chats. Only you (the administrator) see analytics, leads and this page.</p>
+    <div class="crm-grid two">
+      <div class="crm-card"><h3>Members</h3><table class="crm-table" id="t-users"></table></div>
+      <form class="crm-card crm-form" id="add-user"><h3>Add a moderator</h3>
+        <label>Username<input name="username" required pattern="[A-Za-z0-9._-]{3,32}" placeholder="e.g. sara"></label>
+        <label>Display name<input name="display_name" placeholder="Shown to visitors, e.g. Sara"></label>
+        <label>Password<input name="password" type="text" minlength="10" required placeholder="At least 10 characters"></label>
+        <button class="btn" type="submit">Create moderator</button>
+        <p class="crm-err" hidden></p><p class="crm-ok" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- account -->
+  <section class="crm-pane" id="tab-account" hidden>
+    <div class="crm-head"><h2>Account</h2></div>
+    <form class="crm-card crm-form narrow" id="pw-form"><h3>Change your password</h3>
+      <label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
+      <label>New password<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Repeat new password<input name="password2" type="password" autocomplete="new-password" minlength="10" required></label>
+      <button class="btn" type="submit">Update password</button>
+      <p class="crm-err" hidden></p><p class="crm-ok" hidden></p>
+    </form>
+  </section>
+</div>
+
+<p id="crm-offline" class="crm-offline" hidden>The CRM database isn't connected yet. See CRM.md in the repository for the 3-minute setup.</p>
+<script src="crm.js"></script>
+</body>
+</html>

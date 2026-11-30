@@ -1,0 +1,250 @@
+// TheViralZone CRM: analytics, live-chat inbox, leads, team accounts.
+// Everything from visitors is inserted as text (never HTML), so chat messages can't inject code.
+(function () {
+  var me = null, tab = null, currentChat = null, chatFilter = 'open', lastMsgId = 0, days = 30;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function el(tag, attrs) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) if (arguments[i] != null) e.appendChild(typeof arguments[i] === 'string' ? document.createTextNode(arguments[i]) : arguments[i]);
+    return e;
+  }
+  function api(path, method, data) {
+    return fetch(path, { method: method || 'GET', credentials: 'same-origin',
+      headers: data ? { 'Content-Type': 'application/json' } : {}, body: data ? JSON.stringify(data) : undefined })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.status === 401 && path !== '/api/auth/login') { showLogin(); }
+          if (d.code === 'database_not_connected') $('#crm-offline').hidden = false;
+          if (!r.ok) { var e = new Error(d.error || 'Something went wrong.'); e.status = r.status; throw e; }
+          return d;
+        });
+      });
+  }
+  function msg(form, cls, text) {
+    $$('.crm-err,.crm-ok', form).forEach(function (p) { p.hidden = true; });
+    if (text) { var p = $('.' + cls, form); p.textContent = text; p.hidden = false; }
+  }
+  var fmtDate = function (ts) { return ts ? new Date(ts).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; };
+  var num = function (n) { return Number(n || 0).toLocaleString('en'); };
+
+  // ---------------------------------------------------------------- login / session
+  function showLogin() { $('#app').hidden = true; $('#login').hidden = false; me = null; }
+  function showApp() {
+    $('#login').hidden = true; $('#app').hidden = false;
+    $('#me-name').textContent = (me.display_name || me.username) + (me.role === 'admin' ? ' · Admin' : ' · Moderator');
+    $$('[data-admin]').forEach(function (b) { b.hidden = me.role !== 'admin'; });
+    var want = (location.hash || '').slice(1);
+    var allowed = $$('.crm-tabs button').filter(function (b) { return !b.hidden; }).map(function (b) { return b.dataset.tab; });
+    go(allowed.indexOf(want) >= 0 ? want : allowed[0]);
+  }
+  $('#login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    api('/api/auth/login', 'POST', { username: f.username.value, password: f.password.value })
+      .then(function (d) { me = d.user; f.reset(); msg(f); showApp(); })
+      .catch(function (ex) { msg(f, 'crm-err', ex.message); });
+  });
+  $('#logout').onclick = function () { api('/api/auth/logout', 'POST').then(function () { location.href = 'owners-lounge.html'; }); };
+
+  // ---------------------------------------------------------------- tabs
+  function go(name) {
+    tab = name;
+    history.replaceState(null, '', '#' + name);
+    $$('.crm-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
+    $$('.crm-pane').forEach(function (p) { p.hidden = p.id !== 'tab-' + name; });
+    ({ overview: loadOverview, inbox: loadChats, leads: loadLeads, team: loadTeam, account: function () {} })[name]();
+  }
+  $$('.crm-tabs button').forEach(function (b) { b.onclick = function () { go(b.dataset.tab); }; });
+
+  // ---------------------------------------------------------------- overview
+  $$('#range button').forEach(function (b) {
+    b.onclick = function () { days = +b.dataset.days; $$('#range button').forEach(function (x) { x.classList.toggle('on', x === b); }); loadOverview(); };
+  });
+  function table(id, rows, cols) {
+    var t = $(id); t.innerHTML = '';
+    if (!rows.length) { t.appendChild(el('tr', {}, el('td', { class: 'muted', text: 'No data yet.' }))); return; }
+    var max = Math.max.apply(null, rows.map(function (r) { return r[cols[1]]; }));
+    rows.forEach(function (r) {
+      var bar = el('span', { class: 'crm-bar' }); bar.style.width = Math.max(3, r[cols[1]] / max * 100) + '%';
+      t.appendChild(el('tr', {}, el('td', {}, el('span', { class: 'crm-cell', text: String(r[cols[0]]) }), bar), el('td', { class: 'num', text: num(r[cols[1]]) })));
+    });
+  }
+  function loadOverview() {
+    api('/api/crm/analytics?days=' + days).then(function (d) {
+      var e = d.events, tot = d.totals;
+      var kpis = [['Visitors', tot.visitors], ['Page views', tot.views], ['Chats', tot.chats], ['Leads', tot.leads],
+                  ['Added to cart', e.add_to_cart], ['Checkouts started', e.checkout_start]];
+      var k = $('#kpis'); k.innerHTML = '';
+      kpis.forEach(function (x) { k.appendChild(el('div', { class: 'crm-kpi' }, el('span', { text: x[0] }), el('b', { text: num(x[1]) }))); });
+
+      // daily bars (fill missing days with 0)
+      var map = {}; d.daily.forEach(function (r) { map[r.day] = r; });
+      var series = [];
+      for (var i = d.days - 1; i >= 0; i--) {
+        var day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        series.push({ day: day, v: map[day] ? map[day].visitors : 0, pv: map[day] ? map[day].views : 0 });
+      }
+      var max = Math.max(1, Math.max.apply(null, series.map(function (s) { return s.v; })));
+      var c = $('#chart'); c.innerHTML = '';
+      series.forEach(function (s) {
+        var b = el('div', { class: 'crm-col', title: s.day + ': ' + s.v + ' visitors, ' + s.pv + ' views' });
+        b.appendChild(el('i')).style.height = (s.v / max * 100) + '%';
+        c.appendChild(b);
+      });
+      c.appendChild(el('div', { class: 'crm-axis' }, el('span', { text: series[0].day }), el('span', { text: 'max ' + max + '/day' }), el('span', { text: series[series.length - 1].day })));
+
+      var f = $('#funnel'); f.innerHTML = '';
+      [['Visitors', tot.visitors], ['Added to cart', e.add_to_cart], ['Started checkout', e.checkout_start], ['Went to payment', e.pay_redirect], ['Paid', e.payment_success]]
+        .forEach(function (s, i, arr) {
+          var pct = arr[0][1] ? Math.round((s[1] || 0) / arr[0][1] * 100) : 0;
+          var bar = el('div', { class: 'crm-funnel-bar' }); bar.style.width = Math.max(2, pct) + '%';
+          f.appendChild(el('div', { class: 'crm-funnel' }, el('span', { text: s[0] }), bar, el('b', { text: num(s[1]) + (i ? ' · ' + pct + '%' : '') })));
+        });
+      f.appendChild(el('p', { class: 'fine', text: 'WhatsApp quotes sent: ' + num(e.whatsapp_quote) + ' · Chats started: ' + num(e.chat_start) }));
+      table('#t-pages', d.pages, ['path', 'views']);
+      table('#t-refs', d.refs, ['source', 'visitors']);
+      table('#t-countries', d.countries, ['country', 'visitors']);
+      table('#t-devices', d.devices, ['device', 'visitors']);
+    }).catch(function () {});
+  }
+
+  // ---------------------------------------------------------------- inbox
+  $$('#chat-filter button').forEach(function (b) {
+    b.onclick = function () { chatFilter = b.dataset.status; $$('#chat-filter button').forEach(function (x) { x.classList.toggle('on', x === b); }); loadChats(); };
+  });
+  function setUnread(n) { var c = $('#inbox-count'); c.textContent = n; c.hidden = !n; document.title = (n ? '(' + n + ') ' : '') + 'CRM — TheViralZone'; }
+  function loadChats() {
+    return api('/api/crm/chats?status=' + chatFilter).then(function (d) {
+      setUnread(d.unread);
+      var ul = $('#chat-list'); ul.innerHTML = '';
+      if (!d.chats.length) ul.appendChild(el('li', { class: 'crm-empty', text: 'No conversations here.' }));
+      d.chats.forEach(function (c) {
+        var li = el('li', { class: 'crm-chat' + (c.id === currentChat ? ' on' : '') + (c.unread_staff ? ' unread' : ''), onclick: function () { openChat(c.id); } },
+          el('div', { class: 'crm-chat-top' }, el('b', { text: c.name || 'Visitor' }), el('small', { text: fmtDate(c.updated) })),
+          el('p', { text: (c.last_from === 'staff' ? 'You: ' : '') + (c.preview || '') }),
+          el('small', { class: 'muted', text: [c.email, c.country, c.page].filter(Boolean).join(' · ') }),
+          c.unread_staff ? el('span', { class: 'crm-count', text: String(c.unread_staff) }) : null);
+        ul.appendChild(li);
+      });
+    }).catch(function () {});
+  }
+  function renderMsg(box, m) {
+    lastMsgId = Math.max(lastMsgId, m.id);
+    box.appendChild(el('div', { class: 'crm-msg ' + (m.from === 'staff' ? 'staff' : 'visitor') },
+      el('p', { text: m.body }), el('small', { text: (m.from === 'staff' ? (m.name || 'Team') : 'Visitor') + ' · ' + fmtDate(m.ts) })));
+  }
+  function openChat(id) {
+    currentChat = id; lastMsgId = 0;
+    api('/api/crm/chats/' + encodeURIComponent(id)).then(function (d) {
+      var c = d.chat, box = $('#convo'); box.innerHTML = '';
+      var log = el('div', { class: 'crm-log', id: 'crm-log' });
+      d.messages.forEach(function (m) { renderMsg(log, m); });
+      var closeBtn = el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: c.status === 'open' ? 'Close chat' : 'Reopen',
+        onclick: function () { api('/api/crm/chats/' + id + '/status', 'POST', { status: c.status === 'open' ? 'closed' : 'open' }).then(function () { loadChats(); openChat(id); }); } });
+      var del = me.role === 'admin' ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm crm-danger', text: 'Delete',
+        onclick: function () { if (confirm('Delete this conversation for good?')) api('/api/crm/chats/' + id, 'DELETE').then(function () { currentChat = null; $('#convo').innerHTML = '<div class="crm-empty">Pick a conversation.</div>'; loadChats(); }); } }) : null;
+      var info = el('div', { class: 'crm-convo-head' },
+        el('div', {}, el('b', { text: c.name || 'Visitor' }), el('small', { class: 'muted', text: [c.email, c.country, 'started on ' + (c.page || '/'), fmtDate(c.created)].filter(Boolean).join(' · ') })),
+        el('div', { class: 'crm-actions' }, c.email ? el('a', { class: 'btn btn-ghost btn-sm', href: 'mailto:' + c.email, text: 'Email' }) : null, closeBtn, del));
+      var form = el('form', { class: 'crm-reply' }, el('textarea', { name: 'message', rows: '2', placeholder: 'Write a reply… (Enter to send, Shift+Enter for a new line)', required: '' }), el('button', { class: 'btn', type: 'submit', text: 'Send' }));
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = form.message, text = t.value.trim();
+        if (!text) return;
+        t.value = '';
+        api('/api/crm/chats/' + id + '/reply', 'POST', { message: text }).then(function () { refreshChat(); loadChats(); }).catch(function (ex) { t.value = text; alert(ex.message); });
+      });
+      form.message.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+      box.appendChild(info); box.appendChild(log); box.appendChild(form);
+      log.scrollTop = log.scrollHeight;
+      form.message.focus();
+      $$('#chat-list .crm-chat').forEach(function (li) { li.classList.remove('on'); });
+      loadChats();
+    });
+  }
+  function refreshChat() {
+    if (!currentChat || tab !== 'inbox') return;
+    api('/api/crm/chats/' + encodeURIComponent(currentChat)).then(function (d) {
+      var log = $('#crm-log'); if (!log) return;
+      var atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+      d.messages.filter(function (m) { return m.id > lastMsgId; }).forEach(function (m) { renderMsg(log, m); });
+      if (atBottom) log.scrollTop = log.scrollHeight;
+    }).catch(function () {});
+  }
+  setInterval(function () {
+    if (!me) return;
+    if (tab === 'inbox') { loadChats(); refreshChat(); }
+    else api('/api/crm/chats?status=open').then(function (d) { setUnread(d.unread); }).catch(function () {});
+  }, 5000);
+
+  // ---------------------------------------------------------------- leads
+  function loadLeads() {
+    api('/api/crm/leads').then(function (d) {
+      var t = $('#t-leads'); t.innerHTML = '';
+      t.appendChild(el('tr', {}, el('th', { text: 'Date' }), el('th', { text: 'Source' }), el('th', { text: 'Name' }), el('th', { text: 'Contact' }), el('th', { text: 'Amount (EGP)' }), el('th', { text: 'Details' }), el('th')));
+      if (!d.leads.length) t.appendChild(el('tr', {}, el('td', { class: 'muted', colspan: '7', text: 'No leads yet.' })));
+      d.leads.forEach(function (l) {
+        var contact = el('td', {});
+        if (l.email) contact.appendChild(el('a', { href: 'mailto:' + l.email, text: l.email }));
+        if (l.phone) { contact.appendChild(el('br')); contact.appendChild(el('a', { href: 'https://wa.me/' + l.phone.replace(/[^\d]/g, ''), target: '_blank', rel: 'noopener', text: l.phone })); }
+        t.appendChild(el('tr', {}, el('td', { text: fmtDate(l.ts) }), el('td', {}, el('span', { class: 'crm-tag', text: l.source })), el('td', { text: l.name || '—' }), contact,
+          el('td', { class: 'num', text: l.amount_egp ? num(l.amount_egp) : '—' }), el('td', { class: 'crm-detail', text: l.detail || '' }),
+          el('td', {}, el('button', { type: 'button', class: 'crm-x', title: 'Delete', text: '×', onclick: function () { if (confirm('Delete this lead?')) api('/api/crm/leads/' + l.id, 'DELETE').then(loadLeads); } }))));
+      });
+    }).catch(function () {});
+  }
+
+  // ---------------------------------------------------------------- team
+  function loadTeam() {
+    api('/api/crm/users').then(function (d) {
+      var t = $('#t-users'); t.innerHTML = '';
+      t.appendChild(el('tr', {}, el('th', { text: 'User' }), el('th', { text: 'Role' }), el('th', { text: 'Last login' }), el('th')));
+      d.users.forEach(function (u) {
+        var actions = el('div', { class: 'crm-actions' });
+        if (u.role !== 'admin') {
+          actions.appendChild(el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'New password', onclick: function () {
+            var pw = prompt('New password for ' + u.username + ' (at least 10 characters):');
+            if (pw) api('/api/crm/users/' + u.id, 'PATCH', { password: pw }).then(function () { alert('Password changed. They have been signed out.'); }).catch(function (ex) { alert(ex.message); });
+          } }));
+          actions.appendChild(el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: u.active ? 'Disable' : 'Enable', onclick: function () {
+            api('/api/crm/users/' + u.id, 'PATCH', { active: !u.active }).then(loadTeam);
+          } }));
+          actions.appendChild(el('button', { type: 'button', class: 'btn btn-ghost btn-sm crm-danger', text: 'Delete', onclick: function () {
+            if (confirm('Delete ' + u.username + '? They will lose access immediately.')) api('/api/crm/users/' + u.id, 'DELETE').then(loadTeam);
+          } }));
+        }
+        t.appendChild(el('tr', { class: u.active ? '' : 'crm-off' },
+          el('td', {}, el('b', { text: u.display_name || u.username }), el('br'), el('small', { class: 'muted', text: '@' + u.username + (u.active ? '' : ' · disabled') })),
+          el('td', {}, el('span', { class: 'crm-tag', text: u.role })), el('td', { text: fmtDate(u.last_login) }), el('td', {}, actions)));
+      });
+    }).catch(function () {});
+  }
+  $('#add-user').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    api('/api/crm/users', 'POST', { username: f.username.value, display_name: f.display_name.value, password: f.password.value })
+      .then(function () { msg(f, 'crm-ok', 'Moderator created. Give them their username, password and this link: ' + location.origin + '/crm.html'); f.reset(); loadTeam(); })
+      .catch(function (ex) { msg(f, 'crm-err', ex.message); });
+  });
+
+  // ---------------------------------------------------------------- account
+  $('#pw-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (f.password.value !== f.password2.value) return msg(f, 'crm-err', "The new passwords don't match.");
+    api('/api/auth/password', 'POST', { current: f.current.value, password: f.password.value })
+      .then(function () { f.reset(); msg(f, 'crm-ok', 'Password updated. Other devices have been signed out.'); })
+      .catch(function (ex) { msg(f, 'crm-err', ex.message); });
+  });
+
+  // ---------------------------------------------------------------- start
+  api('/api/auth/me').then(function (d) { me = d.user; showApp(); }).catch(function (ex) { if (ex.status !== 401) showLogin(); });
+})();
