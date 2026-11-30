@@ -29,6 +29,8 @@ open the project → **Settings → Bindings → Add → D1 database**, set **Va
 
 The tables are created automatically the first time the CRM is used.
 
+> **Can't find "Retry deployment"?** Any new push to the branch redeploys the site, so ask Claude to push an update. In Pages it's under **Deployments** → the **⋯** menu at the right of the latest deployment. In Workers, saving a binding in the dashboard deploys it straight away, but the database also has to be listed in `wrangler.jsonc`, or the next push removes it.
+
 ## 2. Sign in
 
 - **You (administrator):** go to **Owner's Lounge** (footer), type your CRM password and press Enter. You land in the CRM.
