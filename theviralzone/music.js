@@ -4,7 +4,7 @@
 (function () {
   var TRACKS = ['8LO8teVP3qo'];               // YouTube video IDs, played in order and looped
   var KEY = 'tvz-music';
-  var state = { i: 0, t: 0, off: false };
+  var state = { i: 0, t: 0, off: false, vol: 70, muted: false };
   try { Object.assign(state, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) {}
   var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
@@ -17,6 +17,8 @@
     '<button type="button" class="m-prev" aria-label="Previous track">⏮</button>' +
     '<button type="button" class="m-play" aria-label="Play music">▶</button>' +
     '<button type="button" class="m-next" aria-label="Next track">⏭</button>' +
+    '<span class="m-vol"><button type="button" class="m-mute" aria-label="Mute">🔊</button>' +
+    '<input type="range" class="m-range" min="0" max="100" step="5" aria-label="Volume"></span>' +
     '<div class="m-hidden" aria-hidden="true"><div id="music-yt"></div></div>';
   document.body.appendChild(tab);
   var $ = function (s) { return tab.querySelector(s); };
@@ -30,14 +32,38 @@
     $('.m-play').setAttribute('aria-label', on ? 'Pause music' : 'Play music');
     tab.classList.toggle('playing', on);
   }
+  // ---------- volume ----------
+  var range = $('.m-range'), muteBtn = $('.m-mute');
+  function paintVolume() {
+    var v = state.muted ? 0 : state.vol;
+    range.value = v;
+    range.style.setProperty('--fill', v + '%');
+    muteBtn.textContent = v === 0 ? '🔇' : v < 50 ? '🔉' : '🔊';
+    muteBtn.setAttribute('aria-label', v === 0 ? 'Unmute' : 'Mute');
+  }
+  function applyVolume() {
+    if (!ready) return;
+    player.setVolume(state.vol);
+    if (state.muted || state.vol === 0) player.mute(); else player.unMute();
+  }
+  range.addEventListener('input', function () {
+    state.vol = +range.value; state.muted = state.vol === 0; save(); applyVolume(); paintVolume();
+  });
+  muteBtn.addEventListener('click', function () {
+    if (state.muted || state.vol === 0) { state.muted = false; if (state.vol === 0) state.vol = 50; }
+    else state.muted = true;
+    save(); applyVolume(); paintVolume();
+  });
+  paintVolume();
+
   function play() {                           // call from a user gesture
     state.off = false; save();
     if (!ready) { wantPlay = true; return; }
-    player.unMute(); player.setVolume(70); player.playVideo();
+    applyVolume(); player.playVideo();
   }
   function load(i) {
     state.i = (i + TRACKS.length) % TRACKS.length; state.t = 0; state.off = false; save();
-    if (ready) { player.loadVideoById(TRACKS[state.i]); player.unMute(); }
+    if (ready) { player.loadVideoById(TRACKS[state.i]); applyVolume(); }
   }
 
   window.onYouTubeIframeAPIReady = function () {
