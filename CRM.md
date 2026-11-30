@@ -33,7 +33,7 @@ The tables are created automatically the first time the CRM is used.
 
 ## 2. Sign in
 
-- **You (administrator):** go to **Owner's Lounge** (footer), type your CRM password and press Enter. You land in the CRM.
+- **You (administrator):** click **Manage** in the footer (it opens the Owner's Lounge), type your CRM password and press Enter. You land in the CRM.
 - **Moderators:** in the CRM, open **Team → Add a moderator**, choose a username, display name and password (at least 10 characters), and give them that plus the link `https://YOUR-SITE/crm`. They sign in there, or from the "Team member? Sign in" link on the Owner's Lounge page.
 
 ## 3. What each role can do
