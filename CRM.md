@@ -45,7 +45,7 @@ The tables are created automatically the first time the CRM is used.
 | Overview (analytics) | ✅ | — |
 | Leads (and CSV export) | ✅ | — |
 | Team: add, disable, delete moderators, reset passwords | ✅ | — |
-| Change own password (Account) | ✅ | ✅ |
+| Change passwords: your own (Account) and every moderator's (Team → New password) | ✅ | — |
 
 ## Sections
 

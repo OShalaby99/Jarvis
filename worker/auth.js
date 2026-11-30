@@ -106,8 +106,8 @@ export async function handleAuth(request, env, path) {
     const { user } = await currentUser(request, env);
     return json({ user: publicUser(user) });
   }
-  if (path === "/api/auth/password" && request.method === "POST") {      // change your own password
-    const { user, token } = await currentUser(request, env);
+  if (path === "/api/auth/password" && request.method === "POST") {      // owner changes their own password
+    const { user, token } = await currentUser(request, env, "admin");     // moderators can't change passwords
     const b = await body(request);
     if (!await verifyPassword(String(b.current || ""), user.pass)) throw new HttpError(400, "Your current password is wrong.");
     checkStrength(b.password);
