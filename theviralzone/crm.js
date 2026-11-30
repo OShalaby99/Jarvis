@@ -2,6 +2,10 @@
 // Everything from visitors is inserted as text (never HTML), so chat messages can't inject code.
 (function () {
   var me = null, tab = null, currentChat = null, chatFilter = 'open', lastMsgId = 0, days = 30;
+  // The sign-in lives only in this variable: reloading or closing the page always asks for the password again.
+  var TOKEN = null;
+  try { TOKEN = sessionStorage.getItem('tvz-handoff'); sessionStorage.removeItem('tvz-handoff'); } catch (e) {}
+  if (location.hash === '#login') history.replaceState(null, '', location.pathname);
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -17,8 +21,9 @@
     return e;
   }
   function api(path, method, data) {
-    return fetch(path, { method: method || 'GET', credentials: 'same-origin',
-      headers: data ? { 'Content-Type': 'application/json' } : {}, body: data ? JSON.stringify(data) : undefined })
+    var headers = data ? { 'Content-Type': 'application/json' } : {};
+    if (TOKEN) headers.Authorization = 'Bearer ' + TOKEN;
+    return fetch(path, { method: method || 'GET', credentials: 'omit', headers: headers, body: data ? JSON.stringify(data) : undefined })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (r.status === 401 && path !== '/api/auth/login') { showLogin(); }
@@ -36,7 +41,7 @@
   var num = function (n) { return Number(n || 0).toLocaleString('en'); };
 
   // ---------------------------------------------------------------- login / session
-  function showLogin() { $('#app').hidden = true; $('#login').hidden = false; me = null; }
+  function showLogin() { $('#app').hidden = true; $('#login').hidden = false; me = null; TOKEN = null; }
   function showApp() {
     $('#login').hidden = true; $('#app').hidden = false;
     $('#me-name').textContent = (me.display_name || me.username) + (me.role === 'admin' ? ' · Admin' : ' · Moderator');
@@ -50,10 +55,11 @@
     e.preventDefault();
     var f = e.target;
     api('/api/auth/login', 'POST', { username: f.username.value, password: f.password.value })
-      .then(function (d) { me = d.user; f.reset(); msg(f); showApp(); })
+      .then(function (d) { TOKEN = d.token; me = d.user; f.reset(); msg(f); showApp(); })
       .catch(function (ex) { msg(f, 'crm-err', ex.message); });
   });
-  $('#logout').onclick = function () { api('/api/auth/logout', 'POST').then(function () { location.href = 'manage.html'; }); };
+  $('#logout').onclick = function () { api('/api/auth/logout', 'POST').catch(function () {}).then(function () { TOKEN = null; location.href = 'manage.html'; }); };
+  window.addEventListener('pagehide', function () { if (TOKEN) { try { fetch('/api/auth/logout', { method: 'POST', keepalive: true, headers: { Authorization: 'Bearer ' + TOKEN } }); } catch (e) {} } });
 
   // ---------------------------------------------------------------- tabs
   function go(name) {
@@ -271,6 +277,14 @@
   }, 5000);
 
   // ---------------------------------------------------------------- leads
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="/api/crm/leads.csv"]');
+    if (!a) return;
+    e.preventDefault();
+    fetch('/api/crm/leads.csv', { headers: { Authorization: 'Bearer ' + TOKEN } }).then(function (r) { return r.blob(); }).then(function (b) {
+      var u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = 'theviralzone-leads.csv'; document.body.appendChild(l); l.click(); l.remove(); URL.revokeObjectURL(u);
+    });
+  });
   function loadLeads() {
     api('/api/crm/leads').then(function (d) {
       var t = $('#t-leads'); t.innerHTML = '';
@@ -331,5 +345,6 @@
   });
 
   // ---------------------------------------------------------------- start
-  api('/api/auth/me').then(function (d) { me = d.user; showApp(); }).catch(function (ex) { if (ex.status !== 401) showLogin(); });
+  if (TOKEN) api('/api/auth/me').then(function (d) { me = d.user; showApp(); }).catch(function () { showLogin(); });
+  else { showLogin(); fetch('/api/auth/logout', { method: 'POST' }).catch(function () {}); }   // also clears any old remembered login
 })();

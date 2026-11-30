@@ -101,9 +101,14 @@
     } catch (notClips) {
       try {
         var r = await fetch('/api/auth/lounge', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password: input.value }), credentials: 'same-origin' });
-        if (r.ok) { location.href = 'crm.html'; return; }
+          body: JSON.stringify({ password: input.value }), credentials: 'omit' });
         var d = await r.json().catch(function () { return {}; });
+        if (r.ok && d.token) {                       // hand the sign-in to the CRM page once; it isn't kept
+          try { sessionStorage.setItem('tvz-handoff', d.token); } catch (x) {}
+          input.value = '';
+          location.href = 'crm.html';
+          return;
+        }
         err.textContent = r.status === 429 ? d.error : d.code === 'database_not_connected' ? 'The CRM isn\'t connected yet.' : 'Wrong password. Try again.';
       } catch (net) {
         err.textContent = 'Wrong password. Try again.';

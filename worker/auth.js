@@ -6,8 +6,9 @@ import { HttpError, body, clean, ip, json, now, randomToken } from "./http.js";
 // After you change the password inside the CRM, the new hash lives in the database instead.
 const ADMIN_HASH = "pbkdf2$100000$HHGzDCEuEN/0jwKpVVTasA==$TKT/5xRJhDoyyvcuL4ksG+vV8fJXf+ildrgBBEWMtsA=";
 const ITER = 100000;                     // Cloudflare Workers' maximum for PBKDF2
-const SESSION_DAYS = 7;
-const COOKIE = "tvz_s";
+const SESSION_HOURS = 8;                 // a sign-in lasts at most 8 hours, and only while the CRM page stays open
+const OLD_COOKIE = "tvz_s";              // logins used to be remembered in this cookie; it is now always cleared
+const CLEAR = { "set-cookie": `${OLD_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0` };
 
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -55,22 +56,22 @@ async function throttle(db, request) {
 const failed = (db, request) => run(db, "INSERT INTO login_attempts(ip, ts) VALUES(?,?)", ip(request), now());
 
 async function startSession(db, user) {
+  // The token is handed to the page and kept in memory only, never stored by the browser,
+  // so every new visit (or reload) asks for the password again.
   const token = randomToken();
-  const expires = now() + SESSION_DAYS * 86400000;
+  const expires = now() + SESSION_HOURS * 3600000;
   await run(db, "INSERT INTO sessions(token, user_id, created, expires) VALUES(?,?,?,?)", token, user.id, now(), expires);
   await run(db, "UPDATE users SET last_login=? WHERE id=?", now(), user.id);
-  await run(db, "DELETE FROM sessions WHERE expires<?", now());
+  await run(db, "DELETE FROM sessions WHERE expires<? OR expires>?", now(), now() + (SESSION_HOURS + 1) * 3600000); // also old 7-day logins
   await run(db, "DELETE FROM login_attempts WHERE ts<?", now() - 86400000);
-  return json({ ok: true, user: publicUser(user) }, 200, {
-    "set-cookie": `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}`,
-  });
+  return json({ ok: true, user: publicUser(user), token }, 200, CLEAR);
 }
 
 const publicUser = (u) => ({ id: u.id, username: u.username, display_name: u.display_name || u.username, role: u.role });
 
 export async function currentUser(request, env, role) {
   const db = await getDB(env);
-  const m = (request.headers.get("cookie") || "").match(new RegExp(`(?:^|; )${COOKIE}=([^;]+)`));
+  const m = (request.headers.get("authorization") || "").match(/^Bearer\s+([A-Za-z0-9_-]{20,})$/);
   if (!m) throw new HttpError(401, "Please log in.");
   const u = await first(db, "SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=? AND s.expires>? AND u.active=1",
     m[1], now());
@@ -100,11 +101,11 @@ export async function handleAuth(request, env, path) {
   }
   if (path === "/api/auth/logout" && request.method === "POST") {
     try { const { token } = await currentUser(request, env); await run(db, "DELETE FROM sessions WHERE token=?", token); } catch {}
-    return json({ ok: true }, 200, { "set-cookie": `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0` });
+    return json({ ok: true }, 200, CLEAR);
   }
   if (path === "/api/auth/me") {
     const { user } = await currentUser(request, env);
-    return json({ user: publicUser(user) });
+    return json({ user: publicUser(user) }, 200, CLEAR);
   }
   if (path === "/api/auth/password" && request.method === "POST") {      // owner changes their own password
     const { user, token } = await currentUser(request, env, "admin");     // moderators can't change passwords

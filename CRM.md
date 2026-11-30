@@ -67,7 +67,7 @@ The tables are created automatically the first time the CRM is used.
 ## Security notes
 
 - **Passwords:** stored only as salted PBKDF2 hashes. The original CRM password is not stored anywhere in the code.
-- **Sign-ins:** use a secure, HTTP-only cookie that lasts 7 days. **Log out** ends it.
+- **Sign-ins are never remembered.** The CRM keeps your sign-in only while its page is open (at most 8 hours). Reloading, closing the tab, or leaving the page always asks for the password again. Nothing is saved in the browser.
 - **Brute-force protection:** after 8 wrong passwords from the same connection, sign-in is blocked for 15 minutes.
 - **Revoking access:** disabling, deleting or resetting a moderator's password signs them out immediately. Changing your own password signs out your other devices.
 - **Chat messages** are always shown as plain text, so nobody can inject code through the chat.
