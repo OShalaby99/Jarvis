@@ -40,6 +40,7 @@ const SCHEMA = [
 const UPGRADES = [
   "ALTER TABLE leads ADD COLUMN business TEXT",
   "ALTER TABLE orders ADD COLUMN business TEXT",
+  "ALTER TABLE chats ADD COLUMN business TEXT",
 ];
 
 let ready = null;

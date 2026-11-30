@@ -256,7 +256,7 @@
       if (!d.chats.length) ul.appendChild(el('li', { class: 'crm-empty', text: 'No conversations here.' }));
       d.chats.forEach(function (c) {
         var li = el('li', { class: 'crm-chat' + (c.id === currentChat ? ' on' : '') + (c.unread_staff ? ' unread' : ''), onclick: function () { openChat(c.id); } },
-          el('div', { class: 'crm-chat-top' }, el('b', { text: c.name || 'Visitor' }), el('small', { text: fmtDate(c.updated) })),
+          el('div', { class: 'crm-chat-top' }, el('b', { text: (c.name || 'Visitor') + (c.business ? ' · ' + c.business : '') }), el('small', { text: fmtDate(c.updated) })),
           el('p', { text: (c.last_from === 'staff' ? 'You: ' : '') + (c.preview || '') }),
           el('small', { class: 'muted', text: [c.email, c.country, c.page].filter(Boolean).join(' · ') }),
           c.unread_staff ? el('span', { class: 'crm-count', text: String(c.unread_staff) }) : null);
@@ -280,7 +280,8 @@
       var del = me.role === 'admin' ? el('button', { type: 'button', class: 'btn btn-ghost btn-sm crm-danger', text: 'Delete',
         onclick: function () { if (confirm('Delete this conversation for good?')) api('/api/crm/chats/' + id, 'DELETE').then(function () { currentChat = null; $('#convo').innerHTML = '<div class="crm-empty">Pick a conversation.</div>'; loadChats(); }); } }) : null;
       var info = el('div', { class: 'crm-convo-head' },
-        el('div', {}, el('b', { text: c.name || 'Visitor' }), el('small', { class: 'muted', text: [c.email, c.country, 'started on ' + (c.page || '/'), fmtDate(c.created)].filter(Boolean).join(' · ') })),
+        el('div', {}, el('b', { text: c.name || 'Visitor' }), c.business ? el('span', { class: 'crm-tag crm-co', text: c.business }) : null,
+          el('small', { class: 'muted', text: [c.email, c.country, 'started on ' + (c.page || '/'), fmtDate(c.created)].filter(Boolean).join(' · ') })),
         el('div', { class: 'crm-actions' }, c.email ? el('a', { class: 'btn btn-ghost btn-sm', href: 'mailto:' + c.email, text: 'Email' }) : null, closeBtn, del));
       var form = el('form', { class: 'crm-reply' }, el('textarea', { name: 'message', rows: '2', placeholder: 'Write a reply… (Enter to send, Shift+Enter for a new line)', required: '' }), el('button', { class: 'btn', type: 'submit', text: 'Send' }));
       form.addEventListener('submit', function (e) {

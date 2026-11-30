@@ -17,6 +17,7 @@
       '<form class="chatw-start">' +
         '<p>Hi! Tell us what you\'re working on and we\'ll get back to you here.</p>' +
         '<input name="name" placeholder="Your name" maxlength="60" autocomplete="name">' +
+        '<input name="business" placeholder="Company name (optional)" maxlength="100" autocomplete="organization">' +
         '<input name="email" type="email" placeholder="Email (so we can reply if you leave)" maxlength="120" autocomplete="email">' +
         '<textarea name="message" placeholder="Your message" rows="3" maxlength="2000" required></textarea>' +
         '<button class="btn" type="submit">Start chat</button>' +
@@ -79,7 +80,7 @@
     var f = e.target, btn = f.querySelector('button');
     btn.disabled = true; showErr('');
     api('/api/chat/start', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, email: f.email.value, message: f.message.value, page: location.pathname }) })
+      body: JSON.stringify({ name: f.name.value, business: f.business.value, email: f.email.value, message: f.message.value, page: location.pathname }) })
       .then(function (d) {
         state = { chat_id: d.chat_id, token: d.token }; save();
         f.reset(); active(); startPolling();

@@ -34,11 +34,12 @@ export async function handleChatPublic(request, env, path) {
     if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new HttpError(400, "That email doesn't look right.");
     const id = "c_" + randomToken(9), token = randomToken(24), t = now();
     const name = clean(b.name, 60);
-    await run(db, `INSERT INTO chats(id, visitor_token, name, email, status, created, updated, last_from, unread_staff, page, country, ip)
-                   VALUES(?,?,?,?, 'open', ?, ?, 'visitor', 1, ?, ?, ?)`,
-      id, token, name, email, t, t, clean(b.page, 120), request.cf?.country || "", ip(request));
+    const business = clean(b.business, 100);
+    await run(db, `INSERT INTO chats(id, visitor_token, name, email, business, status, created, updated, last_from, unread_staff, page, country, ip)
+                   VALUES(?,?,?,?,?, 'open', ?, ?, 'visitor', 1, ?, ?, ?)`,
+      id, token, name, email, business, t, t, clean(b.page, 120), request.cf?.country || "", ip(request));
     await run(db, "INSERT INTO messages(chat_id, sender, body, ts) VALUES(?, 'visitor', ?, ?)", id, message, t);
-    if (email) await run(db, "INSERT INTO leads(ts, source, name, email, detail) VALUES(?, 'chat', ?, ?, ?)", t, name, email, message.slice(0, 300));
+    if (email) await run(db, "INSERT INTO leads(ts, source, name, email, business, detail) VALUES(?, 'chat', ?, ?, ?, ?)", t, name, email, business, message.slice(0, 300));
     await run(db, "INSERT INTO events(ts, day, name, path) VALUES(?, ?, 'chat_start', ?)", t, new Date(t).toISOString().slice(0, 10), clean(b.page, 120));
     return json({ chat_id: id, token }, 201);
   }
@@ -71,7 +72,7 @@ export async function handleChatStaff(request, env, path) {
   const id = parts[4], action = parts[5];
   if (!id && request.method === "GET") {
     const status = new URL(request.url).searchParams.get("status") || "open";
-    const rows = await all(db, `SELECT c.id, c.name, c.email, c.status, c.updated, c.created, c.unread_staff, c.page, c.country, c.last_from,
+    const rows = await all(db, `SELECT c.id, c.name, c.email, c.business, c.status, c.updated, c.created, c.unread_staff, c.page, c.country, c.last_from,
         (SELECT body FROM messages m WHERE m.chat_id=c.id ORDER BY id DESC LIMIT 1) AS preview
       FROM chats c WHERE (?='all' OR c.status=?) ORDER BY c.updated DESC LIMIT 200`, status, status);
     const unread = await first(db, "SELECT COALESCE(SUM(unread_staff),0) n FROM chats WHERE status='open'");
