@@ -35,6 +35,8 @@
     <span class="crm-badge">CRM</span>
     <nav class="crm-tabs" aria-label="CRM sections">
       <button type="button" data-tab="overview" data-admin>Overview</button>
+      <button type="button" data-tab="sales" data-admin>Sales</button>
+      <button type="button" data-tab="abandoned" data-admin>Abandoned carts <span class="crm-count" id="aband-count" hidden></span></button>
       <button type="button" data-tab="inbox">Inbox <span class="crm-count" id="inbox-count" hidden></span></button>
       <button type="button" data-tab="leads" data-admin>Leads</button>
       <button type="button" data-tab="team" data-admin>Team</button>
@@ -57,6 +59,28 @@
       <div class="crm-card"><h3>Devices</h3><table class="crm-table" id="t-devices"></table></div>
     </div>
     <p class="fine">Visitors are counted anonymously per day without cookies; no personal data is collected by analytics.</p>
+  </section>
+
+  <!-- sales -->
+  <section class="crm-pane" id="tab-sales" hidden>
+    <div class="crm-head"><h2>Sales</h2>
+      <div class="crm-seg" id="sales-range"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="on">30 days</button><button type="button" data-days="90">90 days</button><button type="button" data-days="365">1 year</button></div></div>
+    <div class="crm-kpis" id="sales-kpis"></div>
+    <div class="crm-card"><h3>Revenue per day (EGP, paid deposits)</h3><div id="sales-chart" class="crm-chart"></div></div>
+    <div class="crm-grid">
+      <div class="crm-card"><h3>Best-selling services</h3><table class="crm-table" id="t-top"></table></div>
+    </div>
+    <div class="crm-card crm-scroll"><div class="crm-head"><h3>Orders</h3>
+      <div class="crm-seg" id="order-filter"><button type="button" data-view="paid" class="on">Paid</button><button type="button" data-view="all">All checkouts</button></div></div>
+      <table class="crm-table" id="t-orders"></table></div>
+    <p class="fine">An order is marked paid only when Paymob's signed confirmation arrives. Amounts are the deposits charged (50% of projects + first month of plans).</p>
+  </section>
+
+  <!-- abandoned carts -->
+  <section class="crm-pane" id="tab-abandoned" hidden>
+    <div class="crm-head"><h2>Abandoned carts</h2></div>
+    <p class="muted">People who started a card checkout but didn't pay within 30 minutes. Send a friendly reminder. It opens a ready-written email with a link that restores their cart.</p>
+    <div class="crm-card crm-scroll"><table class="crm-table" id="t-abandoned"></table></div>
   </section>
 
   <!-- inbox -->

@@ -53,9 +53,16 @@ The tables are created automatically the first time the CRM is used.
   - Visitors and page views per day
   - Funnel: visitors → added to cart → started checkout → went to payment → paid
   - Top pages, traffic sources (TikTok, Instagram…), countries, devices
-  - WhatsApp quotes and chats started
+  - quotes sent on WhatsApp and by email, chats started, and clicks on the WhatsApp / email / Telegram contact buttons
 - **Inbox:** conversations from the website chat. It refreshes every 5 seconds, and the tab shows an unread count. Replies appear in the visitor's chat within a few seconds, signed with your display name.
-- **Leads:** everyone who started a checkout (name, email, phone, items, amount) or left an email in the chat. Click a phone number to open WhatsApp. Use **Export CSV** for spreadsheets.
+- **Sales** (administrator):
+  - revenue from **paid** deposits, number of paid orders, average order, and the share of checkouts that get paid
+  - revenue per day, best-selling services, and every order with its status
+  - an order turns **paid** only when Paymob's signed confirmation arrives (`PAYMOB_HMAC`, see PAYMENTS.md)
+- **Abandoned carts** (administrator): card checkouts not paid within 30 minutes.
+  - **Email reminder (Gmail)** opens a ready-written email to the customer from your Gmail, with a link that puts their cart back exactly as it was. **Mail app** does the same in your computer's email program.
+  - Each cart shows how many reminders were sent; **Dismiss** removes it from the list.
+- **Leads:** everyone who started a checkout (name, email, phone, items, amount) sent their quote on **WhatsApp** or by **email** from the cart (name required), or left an email in the chat. Click a phone number to open WhatsApp. Use **Export CSV** for spreadsheets.
 
 ## Security notes
 

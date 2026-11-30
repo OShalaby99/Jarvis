@@ -95,17 +95,20 @@
           <div class="sum-line"><span>Monthly</span><b id="sum-month">$0</b></div>
           <div class="sum-line due"><span>Due today<br><small>50% of projects + first month</small></span><b id="sum-due">$0</b></div>
           <p class="sum-egp" id="sum-egp"></p>
-          <button type="button" class="btn" id="pay-open" disabled>Checkout &amp; pay deposit</button>
-          <form id="pay-box" class="pay-box" hidden>
-            <label>Full name<input name="name" type="text" autocomplete="name" required></label>
-            <label>Email<input name="email" type="email" autocomplete="email" required></label>
-            <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required placeholder="+20…"></label>
-            <label>Anything we should know? <small>(optional)</small><textarea name="note" rows="2"></textarea></label>
-            <button type="submit" class="btn">Pay securely with card</button>
+          <form id="pay-box" class="pay-box" novalidate>
+            <p class="pay-title">Your details</p>
+            <label><span>Full name <span class="req">required</span></span><input name="name" type="text" autocomplete="name" maxlength="80"></label>
+            <label><span>Email <span class="req">required for card payment</span></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
+            <label><span>Phone / WhatsApp <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" placeholder="+20…" maxlength="30"></label>
+            <label><span>Anything we should know? <small>(optional)</small></span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+            <button type="submit" class="btn" id="pay-card" data-action="card">Pay deposit by card</button>
+            <div class="pay-alt">
+              <button type="submit" class="btn btn-ghost" data-action="whatsapp">Send on WhatsApp</button>
+              <button type="submit" class="btn btn-ghost" data-action="email">Send by email</button>
+            </div>
             <p class="pay-err" id="pay-err" hidden></p>
-            <p class="fine">You'll be taken to Paymob's secure checkout. We never see your card details.</p>
+            <p class="fine">Card payments go through Paymob's secure checkout; we never see your card details. Prefer to talk first? Send your quote on WhatsApp or by email and we'll reply with a payment link.</p>
           </form>
-          <a id="send-quote" class="btn btn-ghost" href="https://wa.me/201028060467?text=Hi%20TheViralZone%2C%20I%27d%20like%20to%20start%20a%20project" target="_blank" rel="noopener">Or send this quote on WhatsApp</a>
           <p class="fine">Prices in AED, EGP, GBP and EUR are converted from USD at recent rates and rounded. Card payments are charged in EGP. Ad spend not included.</p>
         </aside>
       </div>
@@ -134,6 +137,7 @@
         <a class="btn" href="get-a-quote.html">Get a Quote</a>
         <a class="btn btn-ghost" href="https://wa.me/201028060467?text=Hi%20TheViralZone%2C%20I%27d%20like%20to%20start%20a%20project" target="_blank" rel="noopener">Message on WhatsApp</a>
         <a class="btn btn-ghost" href="https://t.me/+201028060467" target="_blank" rel="noopener">Message on Telegram</a>
+        <a class="btn btn-ghost" href="mailto:realomarmohamed@gmail.com?subject=Project%20enquiry%20%E2%80%94%20TheViralZone">Email us</a>
       </div>
     </div>
   </section>
@@ -142,7 +146,7 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <span class="logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M34.52 52.00L49.09 20.89L44.74 18.85L29.22 52.00Z" fill="#FF5B1F"/><path d="M52.00 9.00L53.73 24.17L39.24 17.38Z" fill="#FF5B1F"/><path d="M8.10 13.89L22.83 52.00L34.08 52.00L17.90 10.11Z" fill="currentColor"/><path d="M6.00 9.50L21.00 9.50L21.00 13.00L6.00 13.00Z" fill="currentColor"/></svg><span class="logo-word">The<em>Viral</em>Zone</span></span>
-    <span class="muted">Websites · Campaigns · Content · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    <span class="muted">Websites · Campaigns · Content · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:realomarmohamed@gmail.com">Email us</a></span>
     <a class="lounge" href="owners-lounge.html">Owner's Lounge</a>
   </div>
 </footer>

@@ -1,10 +1,18 @@
 // Get a Quote / Cart page: keeps the selection in sync with the cart, totals it in the chosen currency,
-// sends it on WhatsApp, or checks out with Paymob (50% deposit on projects + first month of plans).
+// and offers three ways to proceed — card (name + email), WhatsApp (name) or email (name).
+// Every choice is saved to the CRM before the visitor leaves the page.
 (function () {
   var form = document.querySelector('.quote-form');
   if (!form) return;
-  var WA = 'https://wa.me/201028060467?text=';
+  var WA_NUMBER = '201028060467', EMAIL = 'realomarmohamed@gmail.com';
   var DEPOSIT = 0.5, EGP_RATE = 54.6;
+
+  // A reminder link can restore a cart: get-a-quote.html?cart=business,spark#cart
+  var fromLink = new URLSearchParams(location.search).get('cart');
+  if (fromLink) {
+    TVZCart.set(fromLink.split(',').map(function (s) { return s.trim(); }).filter(Boolean));
+    history.replaceState(null, '', location.pathname + '#cart');
+  }
 
   // ---- cart <-> form ----
   function fromCart() {
@@ -25,7 +33,6 @@
     form.querySelectorAll('input:checked').forEach(function (i) { if (i.value !== 'none' && +i.dataset.usd) keys.push(i.value); });
     TVZCart.set(keys);
   }
-
   function selection() {
     var out = [];
     form.querySelectorAll('input:checked').forEach(function (i) {
@@ -34,6 +41,7 @@
     return out;
   }
 
+  var totals = {};
   function update() {
     var cur = TVZ.current(), once = 0, monthly = 0, dueUsd = 0, dueEgp = 0, sel = selection();
     var ul = document.getElementById('sum-items');
@@ -55,54 +63,75 @@
     document.getElementById('sum-month').textContent = TVZ.format(monthly, cur) + (monthly ? '/mo' : '');
     // in EGP show the exact amount the card is charged; other currencies show a rounded conversion
     document.getElementById('sum-due').textContent = cur === 'EGP' ? TVZ.format(dueEgp, 'EGP') : TVZ.format(TVZ.convert(dueUsd, cur), cur);
-    var egpNote = document.getElementById('sum-egp');
-    egpNote.textContent = !dueEgp ? '' : cur === 'EGP' ? 'Charged securely by Paymob.'
+    document.getElementById('sum-egp').textContent = !dueEgp ? '' : cur === 'EGP' ? 'Charged securely by Paymob.'
       : 'Charged securely by Paymob in Egyptian pounds: EGP ' + dueEgp.toLocaleString('en');
-    document.getElementById('pay-open').disabled = !sel.length;
-
-    var msg = 'Hi TheViralZone, I\'d like a quote for:\n' +
-      (sel.length ? sel.map(function (s) { return '• ' + s.label + ' (' + TVZ.format(TVZ.convert(s.usd, cur), cur) + (s.monthly ? '/mo' : '') + ')'; }).join('\n')
-                  : '• (not sure yet, let\'s talk)') +
-      '\n\nEstimate: ' + TVZ.format(once, cur) + ' one-time' + (monthly ? ' + ' + TVZ.format(monthly, cur) + '/month' : '') +
-      '\nCurrency: ' + cur;
-    document.getElementById('send-quote').href = WA + encodeURIComponent(msg);
+    document.getElementById('pay-card').disabled = !sel.length;
+    totals = { cur: cur, once: once, monthly: monthly, sel: sel };
   }
 
-  // ---- checkout ----
-  var box = document.getElementById('pay-box');
-  document.getElementById('pay-open').addEventListener('click', function () {
-    box.hidden = false;
-    this.hidden = true;
-    box.querySelector('input').focus();
-  });
+  function quoteText(name, note) {
+    var cur = totals.cur, sel = totals.sel;
+    return 'Hi TheViralZone, I\'m ' + name + ' and I\'d like a quote for:\n' +
+      (sel.length ? sel.map(function (s) { return '• ' + s.label + ' (' + TVZ.format(TVZ.convert(s.usd, cur), cur) + (s.monthly ? '/mo' : '') + ')'; }).join('\n')
+                  : '• (not sure yet, let\'s talk)') +
+      '\n\nEstimate: ' + TVZ.format(totals.once, cur) + ' one-time' + (totals.monthly ? ' + ' + TVZ.format(totals.monthly, cur) + '/month' : '') +
+      '\nCurrency: ' + cur + (note ? '\n\nNote: ' + note : '');
+  }
+
+  // ---- proceed: card / WhatsApp / email ----
+  var box = document.getElementById('pay-box'), err = document.getElementById('pay-err');
+  var action = 'card';
+  box.querySelectorAll('[data-action]').forEach(function (b) { b.addEventListener('click', function () { action = b.dataset.action; }); });
+  function fail(msg, field) {
+    err.textContent = msg; err.hidden = false;
+    box.querySelectorAll('input').forEach(function (i) { i.classList.toggle('invalid', i === field); });
+    if (field) field.focus();
+  }
+  function post(url, data) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); });
+  }
+
   box.addEventListener('submit', function (e) {
     e.preventDefault();
-    var btn = box.querySelector('button[type=submit]'), err = document.getElementById('pay-err');
     err.hidden = true;
-    btn.disabled = true;
-    btn.textContent = 'Opening secure checkout…';
-    fetch('/api/checkout', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        items: selection().map(function (s) { return s.key; }),
-        name: box.elements.name.value, email: box.elements.email.value, phone: box.elements.phone.value,
-        note: box.elements.note.value, currency: TVZ.current()
-      })
-    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
-      .then(function (res) {
-        if (res.ok && res.d.url) { if (window.TVZTrack) TVZTrack('pay_redirect', String(res.d.amountEgp || '')); location.href = res.d.url; return; }
-        throw new Error(res.status === 503 ? 'Online payment is coming soon. Send your quote on WhatsApp and we\'ll send you a payment link.'
-                                           : (res.d.error || 'Something went wrong. Please try again.'));
-      })
-      .catch(function (ex) {
-        err.textContent = ex.message && ex.message.indexOf('Failed to fetch') < 0 ? ex.message : 'Could not reach the checkout. Please try again or message us on WhatsApp.';
-        err.hidden = false;
-        btn.disabled = false;
-        btn.textContent = 'Pay securely with card';
-      });
+    box.querySelectorAll('input').forEach(function (i) { i.classList.remove('invalid'); });
+    var f = box.elements, name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim(), note = f.note.value.trim();
+    var items = selection().map(function (s) { return s.key; });
+    if (!name) return fail('Please enter your name.', f.name);
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return fail('That email doesn\'t look right.', f.email);
+
+    if (action === 'card') {
+      if (!items.length) return fail('Your cart is empty.');
+      if (!email) return fail('Please enter your email to pay by card. We send your receipt there.', f.email);
+      var btn = document.getElementById('pay-card');
+      btn.disabled = true; btn.textContent = 'Opening secure checkout…';
+      post('/api/checkout', { items: items, name: name, email: email, phone: phone, note: note, currency: TVZ.current() })
+        .then(function (res) {
+          if (res.ok && res.d.url) { if (window.TVZTrack) TVZTrack('pay_redirect', String(res.d.amountEgp || '')); location.href = res.d.url; return; }
+          throw new Error(res.status === 503 ? 'Online payment is coming soon. Send your quote on WhatsApp or by email and we\'ll send you a payment link.'
+                                             : (res.d.error || 'Something went wrong. Please try again.'));
+        })
+        .catch(function (ex) {
+          fail(ex.message && ex.message.indexOf('Failed to fetch') < 0 ? ex.message : 'Could not reach the checkout. Please try again or message us.');
+          btn.disabled = false; btn.textContent = 'Pay deposit by card';
+        });
+      return;
+    }
+
+    // WhatsApp / email: save the contact to the CRM, then open the app with the quote filled in.
+    var text = quoteText(name, note);
+    var target = action === 'whatsapp'
+      ? 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text)
+      : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request from ' + name) + '&body=' + encodeURIComponent(text + (phone ? '\nPhone: ' + phone : ''));
+    var win = action === 'whatsapp' ? window.open('', '_blank') : null;   // open now so pop-up blockers allow it
+    var done = false;
+    var go = function () { if (done) return; done = true; if (win) win.location.href = target; else location.href = target; };
+    post('/api/contact', { channel: action, name: name, email: email, phone: phone, note: note, items: items })
+      .catch(function () {}).then(go);
+    setTimeout(go, 2500);                                                   // never block the visitor on the CRM
   });
 
-  document.getElementById('send-quote').addEventListener('click', function () { if (window.TVZTrack) TVZTrack('whatsapp_quote'); });
   form.addEventListener('change', function () { toCart(); update(); });
   document.addEventListener('tvz:currency', update);
   fromCart();

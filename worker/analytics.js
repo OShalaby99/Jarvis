@@ -4,7 +4,7 @@ import { currentUser } from "./auth.js";
 import { all, analyticsSalt, first, getDB, run } from "./db.js";
 import { HttpError, body, clean, day, ip, json, now, sha256hex } from "./http.js";
 
-const EVENTS = new Set(["add_to_cart", "checkout_start", "chat_start", "whatsapp_quote", "pay_redirect", "payment_success"]);
+const EVENTS = new Set(["add_to_cart", "pay_redirect", "whatsapp_click", "email_click", "telegram_click"]);
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|pingdom|curl|wget|python|axios/i;
 
 function device(ua) {

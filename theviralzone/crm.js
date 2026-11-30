@@ -44,6 +44,7 @@
     var want = (location.hash || '').slice(1);
     var allowed = $$('.crm-tabs button').filter(function (b) { return !b.hidden; }).map(function (b) { return b.dataset.tab; });
     go(allowed.indexOf(want) >= 0 ? want : allowed[0]);
+    if (me.role === 'admin' && tab !== 'abandoned') loadAbandoned();
   }
   $('#login-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -60,7 +61,7 @@
     history.replaceState(null, '', '#' + name);
     $$('.crm-tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
     $$('.crm-pane').forEach(function (p) { p.hidden = p.id !== 'tab-' + name; });
-    ({ overview: loadOverview, inbox: loadChats, leads: loadLeads, team: loadTeam, account: function () {} })[name]();
+    ({ overview: loadOverview, sales: loadSales, abandoned: loadAbandoned, inbox: loadChats, leads: loadLeads, team: loadTeam, account: function () {} })[name]();
   }
   $$('.crm-tabs button').forEach(function (b) { b.onclick = function () { go(b.dataset.tab); }; });
 
@@ -108,11 +109,95 @@
           var bar = el('div', { class: 'crm-funnel-bar' }); bar.style.width = Math.max(2, pct) + '%';
           f.appendChild(el('div', { class: 'crm-funnel' }, el('span', { text: s[0] }), bar, el('b', { text: num(s[1]) + (i ? ' · ' + pct + '%' : '') })));
         });
-      f.appendChild(el('p', { class: 'fine', text: 'WhatsApp quotes sent: ' + num(e.whatsapp_quote) + ' · Chats started: ' + num(e.chat_start) }));
+      f.appendChild(el('p', { class: 'fine', text: 'Quotes sent on WhatsApp: ' + num(e.whatsapp_quote) + ' · by email: ' + num(e.email_quote) + ' · Chats started: ' + num(e.chat_start) + ' · Contact clicks (WhatsApp / email / Telegram): ' + num(e.whatsapp_click) + ' / ' + num(e.email_click) + ' / ' + num(e.telegram_click) }));
       table('#t-pages', d.pages, ['path', 'views']);
       table('#t-refs', d.refs, ['source', 'visitors']);
       table('#t-countries', d.countries, ['country', 'visitors']);
       table('#t-devices', d.devices, ['device', 'visitors']);
+    }).catch(function () {});
+  }
+
+  // ---------------------------------------------------------------- sales
+  var salesDays = 30, orderView = 'paid';
+  var egp = function (n) { return 'EGP ' + num(n); };
+  var STATUS = { paid: 'Paid', pending: 'Not paid', failed: 'Payment failed', refunded: 'Refunded', voided: 'Voided', dismissed: 'Dismissed' };
+  $$('#sales-range button').forEach(function (b) {
+    b.onclick = function () { salesDays = +b.dataset.days; $$('#sales-range button').forEach(function (x) { x.classList.toggle('on', x === b); }); loadSales(); };
+  });
+  $$('#order-filter button').forEach(function (b) {
+    b.onclick = function () { orderView = b.dataset.view; $$('#order-filter button').forEach(function (x) { x.classList.toggle('on', x === b); }); loadOrders(); };
+  });
+  function itemsText(items) { return (items || []).map(function (i) { return i.name; }).join(', '); }
+  function loadSales() {
+    api('/api/crm/sales?days=' + salesDays).then(function (d) {
+      var k = $('#sales-kpis'); k.innerHTML = '';
+      [['Revenue', egp(d.revenue)], ['Paid orders', num(d.paid)], ['Average order', egp(d.avg)], ['Checkout → paid', d.conversion + '%'],
+       ['Abandoned carts', num(d.abandoned)], ['Abandoned value', egp(d.abandonedValue)]]
+        .forEach(function (x) { k.appendChild(el('div', { class: 'crm-kpi' }, el('span', { text: x[0] }), el('b', { text: x[1] }))); });
+      var map = {}; d.daily.forEach(function (r) { map[r.day] = r; });
+      var n = Math.min(d.days, 90), series = [];
+      for (var i = n - 1; i >= 0; i--) { var day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10); series.push({ day: day, v: map[day] ? map[day].revenue : 0, c: map[day] ? map[day].n : 0 }); }
+      var max = Math.max(1, Math.max.apply(null, series.map(function (s) { return s.v; })));
+      var c = $('#sales-chart'); c.innerHTML = '';
+      series.forEach(function (s) {
+        var b = el('div', { class: 'crm-col', title: s.day + ': ' + egp(s.v) + ' from ' + s.c + ' order(s)' });
+        var bar = el('i'); bar.style.height = (s.v / max * 100) + '%'; if (s.v) bar.style.background = 'var(--accent)';
+        b.appendChild(bar); c.appendChild(b);
+      });
+      c.appendChild(el('div', { class: 'crm-axis' }, el('span', { text: series[0].day }), el('span', { text: 'max ' + egp(max) + '/day' }), el('span', { text: series[series.length - 1].day })));
+      table('#t-top', d.topItems, ['name', 'n']);
+    }).catch(function () {});
+    loadOrders();
+  }
+  function loadOrders() {
+    api('/api/crm/orders?view=' + orderView).then(function (d) {
+      var t = $('#t-orders'); t.innerHTML = '';
+      t.appendChild(el('tr', {}, el('th', { text: 'Date' }), el('th', { text: 'Customer' }), el('th', { text: 'Services' }), el('th', { text: 'Deposit' }), el('th', { text: 'Status' }), el('th', { text: 'Reference' })));
+      if (!d.orders.length) t.appendChild(el('tr', {}, el('td', { class: 'muted', colspan: '6', text: orderView === 'paid' ? 'No paid orders yet.' : 'No checkouts yet.' })));
+      d.orders.forEach(function (o) {
+        t.appendChild(el('tr', {}, el('td', { text: fmtDate(o.paid_ts || o.ts) }),
+          el('td', {}, el('b', { text: o.name || '—' }), el('br'), el('a', { href: 'mailto:' + o.email, text: o.email || '' })),
+          el('td', { class: 'crm-detail', text: itemsText(o.items) }), el('td', { class: 'num', text: egp(o.due_egp) }),
+          el('td', {}, el('span', { class: 'crm-tag st-' + o.status, text: STATUS[o.status] || o.status })),
+          el('td', {}, el('small', { class: 'muted', text: o.ref }))));
+      });
+    }).catch(function () {});
+  }
+
+  // ---------------------------------------------------------------- abandoned carts
+  function reminder(o) {
+    var site = location.origin, keys = (o.items || []).map(function (i) { return i.key; }).join(',');
+    var first = (o.name || '').split(' ')[0] || 'there';
+    var subject = 'Your TheViralZone cart is waiting';
+    var bodyText = 'Hi ' + first + ',\n\nThanks for your interest in TheViralZone! You started an order for:\n' +
+      (o.items || []).map(function (i) { return '• ' + i.name; }).join('\n') +
+      '\n\nDeposit due: EGP ' + num(o.due_egp) + '\n\nYou can pick up right where you left off here:\n' + site + '/get-a-quote.html?cart=' + keys + '#cart' +
+      '\n\nIf you have any questions or would like to adjust anything, just reply to this email or message us on WhatsApp: https://wa.me/201028060467' +
+      '\n\nBest,\nOmar\nTheViralZone';
+    return { gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(o.email) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText),
+             mailto: 'mailto:' + o.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText) };
+  }
+  function loadAbandoned() {
+    api('/api/crm/orders?view=abandoned').then(function (d) {
+      var c = $('#aband-count'); var fresh = d.orders.filter(function (o) { return !o.reminders; }).length; c.textContent = fresh; c.hidden = !fresh;
+      if (tab !== 'abandoned') return;
+      var t = $('#t-abandoned'); t.innerHTML = '';
+      t.appendChild(el('tr', {}, el('th', { text: 'Started' }), el('th', { text: 'Customer' }), el('th', { text: 'Cart' }), el('th', { text: 'Deposit' }), el('th', { text: 'Reminder' }), el('th')));
+      if (!d.orders.length) t.appendChild(el('tr', {}, el('td', { class: 'muted', colspan: '6', text: 'No abandoned carts. Nice!' })));
+      d.orders.forEach(function (o) {
+        var links = reminder(o);
+        var mark = function () { api('/api/crm/orders/' + o.id + '/reminded', 'POST').then(function () { setTimeout(loadAbandoned, 400); }); };
+        t.appendChild(el('tr', {}, el('td', { text: fmtDate(o.ts) }),
+          el('td', {}, el('b', { text: o.name || '—' }), el('br'), el('a', { href: 'mailto:' + o.email, text: o.email || '' }),
+            o.phone ? el('br') : null, o.phone ? el('a', { href: 'https://wa.me/' + o.phone.replace(/[^\d]/g, ''), target: '_blank', rel: 'noopener', text: o.phone }) : null),
+          el('td', { class: 'crm-detail', text: itemsText(o.items) + (o.status === 'failed' ? ' (card declined)' : '') }),
+          el('td', { class: 'num', text: egp(o.due_egp) }),
+          el('td', { text: o.reminders ? 'Sent ' + o.reminders + '× · ' + fmtDate(o.reminded_ts) : 'Not sent' }),
+          el('td', {}, el('div', { class: 'crm-actions' },
+            el('a', { class: 'btn btn-sm', href: links.gmail, target: '_blank', rel: 'noopener', text: 'Email reminder (Gmail)', onclick: mark }),
+            el('a', { class: 'btn btn-ghost btn-sm', href: links.mailto, text: 'Mail app', onclick: mark }),
+            el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Dismiss', onclick: function () { api('/api/crm/orders/' + o.id + '/dismiss', 'POST').then(loadAbandoned); } })))));
+      });
     }).catch(function () {});
   }
 
@@ -195,7 +280,7 @@
         var contact = el('td', {});
         if (l.email) contact.appendChild(el('a', { href: 'mailto:' + l.email, text: l.email }));
         if (l.phone) { contact.appendChild(el('br')); contact.appendChild(el('a', { href: 'https://wa.me/' + l.phone.replace(/[^\d]/g, ''), target: '_blank', rel: 'noopener', text: l.phone })); }
-        t.appendChild(el('tr', {}, el('td', { text: fmtDate(l.ts) }), el('td', {}, el('span', { class: 'crm-tag', text: l.source })), el('td', { text: l.name || '—' }), contact,
+        t.appendChild(el('tr', {}, el('td', { text: fmtDate(l.ts) }), el('td', {}, el('span', { class: 'crm-tag src-' + l.source, text: ({ checkout: 'Checkout', chat: 'Chat', whatsapp: 'WhatsApp', email: 'Email' })[l.source] || l.source })), el('td', { text: l.name || '—' }), contact,
           el('td', { class: 'num', text: l.amount_egp ? num(l.amount_egp) : '—' }), el('td', { class: 'crm-detail', text: l.detail || '' }),
           el('td', {}, el('button', { type: 'button', class: 'crm-x', title: 'Delete', text: '×', onclick: function () { if (confirm('Delete this lead?')) api('/api/crm/leads/' + l.id, 'DELETE').then(loadLeads); } }))));
       });

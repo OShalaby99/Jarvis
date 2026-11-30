@@ -24,6 +24,7 @@ Until the steps below are done, the checkout button says **"Online payment is co
 | **Secret key** | Settings → Account info → Secret key |
 | **Public key** | Settings → Account info → Public key |
 | **Card integration ID** | Developers → Payment integrations → the **Online Card** integration → its ID (a number) |
+| **HMAC secret** | Settings → Account info → **HMAC** |
 
 Use the **test** values first, then swap them for the **live** values once Paymob activates you. If you add more methods later (wallets, Valu…), list their IDs separated by commas: `4567890,4567891`.
 
@@ -36,6 +37,9 @@ In the Cloudflare dashboard, open your site's project → **Settings → Variabl
 | `PAYMOB_SECRET_KEY` | **Secret** | your secret key |
 | `PAYMOB_PUBLIC_KEY` | Text | your public key |
 | `PAYMOB_INTEGRATION_ID` | Text | your card integration ID |
+| `PAYMOB_HMAC` | **Secret** | your HMAC secret |
+
+`PAYMOB_HMAC` lets the site check that each "payment successful" message really comes from Paymob, so orders are only marked **paid** in the CRM when the signature is valid. Without it, payments still go through, but the CRM's Sales tab can't confirm them.
 
 Save, then redeploy (Deployments → ⋯ → **Retry deployment**) so the new values are picked up.
 

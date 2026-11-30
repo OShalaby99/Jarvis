@@ -318,3 +318,11 @@ small{font-size:.6em;color:var(--muted);font-weight:500}
 .cart-toast{bottom:80px}
 .gate-team{margin-top:18px;font-size:13px;color:var(--muted)}
 .gate-team a{color:var(--text);border-bottom:1px solid var(--line)}
+
+/* cart details form */
+.pay-title{font-family:var(--serif);font-size:26px;color:#fff;margin:6px 0 2px}
+.pay-box .req{font-size:11px;font-weight:600;color:var(--accent);margin-left:4px}
+.pay-box input.invalid{border-color:#FF8A65;box-shadow:0 0 0 3px rgba(255,138,101,.2)}
+.pay-alt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay-alt .btn{justify-content:center;padding:13px 10px;font-size:14px}
+.quote-sum #pay-card{width:100%;justify-content:center;margin-top:6px}

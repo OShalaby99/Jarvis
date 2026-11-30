@@ -11,4 +11,13 @@
   var utm = new URLSearchParams(location.search).get('utm_source') || '';
   send({ type: 'pageview', path: location.pathname, ref: document.referrer, utm: utm });
   window.TVZTrack = function (name, detail) { send({ type: 'event', name: name, path: location.pathname, detail: detail || '' }); };
+  // count clicks on the contact buttons (anonymous)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('https://wa.me/') === 0) TVZTrack('whatsapp_click');
+    else if (h.indexOf('mailto:') === 0) TVZTrack('email_click');
+    else if (h.indexOf('https://t.me/') === 0) TVZTrack('telegram_click');
+  }, true);
 })();

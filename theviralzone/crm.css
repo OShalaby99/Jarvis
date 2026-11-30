@@ -96,3 +96,10 @@
   .crm-head h2{font-size:38px}
   .crm-funnel{grid-template-columns:100px 1fr auto}
 }
+
+.st-paid{background:#DDF3E6;color:#1E7B4C}.st-failed{background:#FBE3DD;color:#C8341B}.st-pending{background:#FFF1E6;color:#B4521C}
+.st-refunded,.st-voided,.st-dismissed{background:var(--surface-2);color:var(--muted)}
+.src-whatsapp{background:#DDF3E6;color:#1E7B4C}.src-email{background:#E3ECFB;color:#2752A8}.src-checkout{background:#FFF1E6;color:#B4521C}
+.crm-card .crm-head{margin-bottom:12px}.crm-card .crm-head h3{margin:0}
+.crm-kpi b{font-size:clamp(24px,2.4vw,34px);white-space:nowrap;display:block}
+.crm-table td.num{font-family:var(--sans);font-style:normal;font-size:14px;color:var(--text);margin:0;display:table-cell;line-height:inherit}
