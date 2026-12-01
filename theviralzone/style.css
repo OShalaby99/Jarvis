@@ -1,6 +1,7 @@
 /* TheViralZone — Studio Editorial theme
    Warm paper background, ink type, one signal-orange accent, big serif headlines. */
 :root{
+  color-scheme:only light;   /* stop phone browsers from auto-darkening the site */
   --bg:#F5F2EC;
   --surface:#FFFFFF;
   --surface-2:#ECE7DE;
@@ -529,12 +530,12 @@ h1 em,h2 em,.logo-word em{font-style:normal;font-weight:300}
 /* Arabic & Russian: the display face has no Arabic letters, and long words need more room */
 [lang=ar] h1,[lang=ar] h2,[lang=ar] h3,[lang=ar] .logo-word{letter-spacing:0}
 [lang=ar] body{line-height:1.8}
-[lang=ru] h1,[lang=ru] h2{letter-spacing:-.045em;overflow-wrap:anywhere;hyphens:auto}
+[lang=ru] h1,[lang=ru] h2{letter-spacing:-.045em;overflow-wrap:break-word;hyphens:auto}
 [lang=ru] h1{font-size:clamp(32px,5.2vw,74px)}
 [dir=rtl] .checks li{padding-left:0;padding-right:26px}[dir=rtl] .checks li::before{left:auto;right:0;content:"←"}
 [dir=rtl] .tier li{padding-left:0;padding-right:22px}
 /* futuristic type: services headings and mobile header */
-.svc h3{font-weight:500;letter-spacing:-.035em;font-size:clamp(24px,2.8vw,38px);line-height:1.08;overflow-wrap:anywhere}
+.svc h3{font-weight:500;letter-spacing:-.035em;font-size:clamp(24px,2.8vw,38px);line-height:1.08;overflow-wrap:break-word}
 .svc-num{font-style:normal;font-weight:300}
 .svc-head>*{min-width:0}
 .nav-inner{position:relative}
@@ -547,5 +548,7 @@ h1 em,h2 em,.logo-word em{font-style:normal;font-weight:300}
   .nav-left .logo-word{font-size:17px}
   .lang-btn{padding:6px 9px;font-size:11px;gap:4px}
 }
-.how{grid-template-columns:repeat(6,minmax(0,1fr))}
-.how-step h3{font-weight:500;letter-spacing:-.035em;font-size:clamp(17px,1.7vw,24px);overflow-wrap:anywhere;hyphens:auto}
+@media (min-width:901px){.how{grid-template-columns:repeat(6,minmax(0,1fr))}}   /* desktop only: phones keep the single-column timeline */
+.how-step h3{font-weight:500;letter-spacing:-.035em;font-size:clamp(17px,1.7vw,24px);overflow-wrap:break-word;hyphens:auto}
+/* The display face has no italic: show accent words and numbers upright instead of a fake slant */
+h1 em,h2 em,h3 em,.logo-word em,.num,.phase span,.typer,.svc-num,.how-n{font-style:normal}
