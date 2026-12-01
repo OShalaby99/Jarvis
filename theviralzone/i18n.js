@@ -3,7 +3,8 @@
 // Blocks of text with inline formatting (<em>, <b>, <a>…) are translated as one unit so word order stays natural;
 // everything else is translated text node by text node. Content added later (cart, chat, toasts) is caught by a MutationObserver.
 (function () {
-  var LANGS = [['en', 'English', 'EN'], ['ar', 'العربية', 'AR'], ['ru', 'Русский', 'RU'], ['it', 'Italiano', 'IT'], ['es', 'Español', 'ES']];
+  // Arabic is switched off for now (i18n/ar.json is kept). To bring it back, add ['ar', 'العربية', 'AR'] after English.
+  var LANGS = [['en', 'English', 'EN'], ['ru', 'Русский', 'RU'], ['it', 'Italiano', 'IT'], ['es', 'Español', 'ES']];
   var KEY = 'tvz-lang';
   var lang = 'en';
   try { lang = localStorage.getItem(KEY) || 'en'; } catch (e) {}
