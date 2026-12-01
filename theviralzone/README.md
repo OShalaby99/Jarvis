@@ -34,3 +34,9 @@ The lounge content is stored encrypted, so ask Claude to rebuild it. The build s
 ## Images
 
 The photos load from the WordPress preview site. If they ever stop loading, a cyan gradient shows in their place. Replace them with your own images in an `images/` folder whenever you're ready.
+
+## Languages
+
+The 🌐 button in the header switches the site between English, Arabic (right-to-left), Russian, Italian and Spanish.
+Translations live in `i18n/<language>.json` as `"English text": "translation"` pairs. To fix a wording, edit the
+translation on the right-hand side and keep the English key exactly as it is. `i18n.js` applies them in the browser.
