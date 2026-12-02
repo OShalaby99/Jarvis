@@ -1,0 +1,341 @@
+{
+  "slug": "pocket-ember",
+  "brand": "Pocket Ember",
+  "domain": "pocketember.com",
+  "currency": "USD",
+  "business": {
+    "legalName": "[FILL: Legal business name, e.g. Pocket Ember LLC]",
+    "email": "[FILL: support@pocketember.com]",
+    "address": "[FILL: Business mailing address]",
+    "phone": "[FILL: Support phone (optional)]"
+  },
+  "pixels": {
+    "meta": "",
+    "tiktok": "",
+    "cloudflareBeacon": ""
+  },
+  "ogImage": "",
+  "theme": {
+    "googleFonts": "family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600;700",
+    "vars": {
+      "bg": "#F2EEE5",
+      "ink": "#18211D",
+      "muted": "#5B635E",
+      "line": "#DCD5C7",
+      "card": "#FBF9F4",
+      "soft": "#E8E1D2",
+      "stage": "linear-gradient(160deg, #22302A 0%, #121A16 100%)",
+      "accent": "#E4572E",
+      "accent-strong": "#B83E1A",
+      "accent-ink": "#FFFFFF",
+      "accent-on-ink": "#FF9B6B",
+      "font-display": "'Bricolage Grotesque'",
+      "font-body": "'DM Sans'",
+      "display-weight": "800",
+      "display-tracking": "-0.025em",
+      "radius": "18px",
+      "radius-btn": "14px"
+    }
+  },
+  "cutoff": "2026-12-16T23:59:00-05:00",
+  "cutoffHuman": "Order by Wed, Dec 16 for Christmas delivery",
+  "beforeCutoffNote": "Order in the next {time} for Christmas delivery",
+  "afterCutoffNote": "Christmas cutoff passed — order now and we'll email a printable gift card for the day",
+  "announcement": "Stocking-stuffer sale: up to 29% off multi-packs + free US shipping",
+  "returnDays": 30,
+  "holidayReturnDate": "January 31, 2027",
+  "holidayReturnShort": "Jan 31",
+  "policyUpdated": "December 2, 2026",
+  "shipping": {
+    "headline": "Free tracked shipping from our US warehouse",
+    "processing": "1–2 business days",
+    "transit": "3–5 business days"
+  },
+  "emailCode": "WARM10",
+  "emailOffer": "10% off",
+  "seo": {
+    "title": "Pocket Ember Rechargeable Hand Warmers — Magnetic 2-in-1 | Free US Shipping",
+    "description": "Rechargeable hand warmers that snap apart into two, with 3 heat levels and a built-in power bank. The stocking stuffer everyone actually uses. Free US shipping."
+  },
+  "eyebrow": "Rechargeable hand warmers",
+  "headline": "Warm hands in 5 seconds. Snaps into two.",
+  "subhead": "One magnetic warmer that splits into a pair — one for each pocket. Three heat levels, USB-C charging, and it tops up your phone in a pinch.",
+  "stageTag": "Splits into 2",
+  "ctaLabel": "Get warm",
+  "stickyCta": "Get warm",
+  "product": {
+    "handle": "pocket-ember-rechargeable-hand-warmer",
+    "title": "Pocket Ember Rechargeable Hand Warmer (Magnetic 2-in-1)",
+    "skuPrefix": "PE-WARM",
+    "type": "Hand Warmer",
+    "shopifyCategory": "Sporting Goods > Outdoor Recreation > Camping & Hiking > Hand Warmers",
+    "tags": [
+      "hand warmer",
+      "rechargeable",
+      "stocking stuffer",
+      "winter",
+      "gift for him",
+      "gift for her",
+      "holiday 2026"
+    ],
+    "unitCost": 13.0,
+    "grams": 260,
+    "colorLabel": "Color",
+    "colors": [
+      {
+        "name": "Graphite",
+        "code": "GRA",
+        "swatch": "#3A3F3C"
+      },
+      {
+        "name": "Ember",
+        "code": "EMB",
+        "swatch": "#E4572E"
+      },
+      {
+        "name": "Frost",
+        "code": "FRO",
+        "swatch": "#E9ECEA"
+      },
+      {
+        "name": "Pine",
+        "code": "PIN",
+        "swatch": "#2F5A47"
+      }
+    ],
+    "bundleLabel": "How many? (each one splits into a pair)",
+    "defaultBundle": 1,
+    "bundles": [
+      {
+        "qty": 1,
+        "label": "1 Warmer",
+        "price": 34.99,
+        "note": "Splits into 2 halves"
+      },
+      {
+        "qty": 2,
+        "label": "2 Warmers",
+        "price": 59.99,
+        "note": "Yours + a stocking stuffer",
+        "badge": "Most popular"
+      },
+      {
+        "qty": 4,
+        "label": "4 Warmers",
+        "price": 99.99,
+        "note": "The whole family, sorted",
+        "badge": "Best value"
+      }
+    ],
+    "bullets": [
+      "Magnetic design: use as one, or snap apart into two pocket warmers",
+      "3 heat levels, warm in about 5 seconds",
+      "Up to 8 hours on low; recharges by USB-C",
+      "Doubles as an emergency power bank for your phone"
+    ],
+    "highlights": [
+      {
+        "title": "5 sec",
+        "text": "to feel the heat"
+      },
+      {
+        "title": "3 levels",
+        "text": "low, medium and high"
+      },
+      {
+        "title": "2-in-1",
+        "text": "magnetic halves, one per pocket"
+      }
+    ],
+    "specs": [
+      [
+        "Heat levels",
+        "3 (approx. 104°F / 113°F / 122°F)"
+      ],
+      [
+        "Run time",
+        "Up to 8 hours on low, about 3 hours on high (per pair)"
+      ],
+      [
+        "Battery",
+        "2 × 3,000 mAh lithium-ion (6,000 mAh total)"
+      ],
+      [
+        "Charging",
+        "USB-C, about 3 hours for a full charge"
+      ],
+      [
+        "Power bank",
+        "USB-C output to top up a phone"
+      ],
+      [
+        "Safety",
+        "Over-heat, over-charge and short-circuit protection"
+      ],
+      [
+        "Size",
+        "About 2.6 × 1.8 × 1.1 in when joined"
+      ]
+    ],
+    "inBox": [
+      "Pocket Ember magnetic hand warmer (2 halves)",
+      "USB-C dual charging cable",
+      "Wrist lanyard",
+      "Gift-ready box",
+      "Quick-start guide and safety information"
+    ],
+    "descriptionHtml": "<p><strong>Warm hands in seconds — and twice as many pockets covered.</strong> Pocket Ember is a rechargeable hand warmer that snaps apart magnetically into two warmers, so both hands (or two people) stay warm.</p><ul><li>3 heat levels, warm in about 5 seconds</li><li>Up to 8 hours on low per charge</li><li>USB-C charging; doubles as an emergency phone power bank</li><li>Over-heat, over-charge and short-circuit protection</li></ul><p>Free tracked US shipping and 30-day returns. Holiday orders can be returned until January 31.</p>"
+  },
+  "benefitsEyebrow": "Why it's this year's stocking stuffer",
+  "benefitsTitle": "Small enough for a pocket. Warm enough for the stands.",
+  "benefits": [
+    {
+      "icon": "magnet",
+      "title": "One warmer, two hands",
+      "text": "Strong magnets hold the halves together. Pull them apart and you've got one for each coat pocket — or one to share."
+    },
+    {
+      "icon": "battery",
+      "title": "No more disposables",
+      "text": "Recharge it a few hundred times instead of buying and binning single-use packets every winter."
+    },
+    {
+      "icon": "phone",
+      "title": "Saves your phone too",
+      "text": "Cold drains phone batteries fast. Plug in and borrow some charge on the way home."
+    }
+  ],
+  "howTitle": "Charge, press, pocket",
+  "how": [
+    {
+      "title": "Charge",
+      "text": "Plug both halves into the dual USB-C cable. The lights go solid when it's full."
+    },
+    {
+      "title": "Press",
+      "text": "Hold the button for 2 seconds and tap to switch between low, medium and high."
+    },
+    {
+      "title": "Snap apart",
+      "text": "Pull the halves apart for two warmers, or keep them together for one powerful palm warmer."
+    }
+  ],
+  "comparison": {
+    "eyebrow": "Do the math",
+    "title": "Pocket Ember vs. disposable warmers",
+    "columns": [
+      "",
+      "Pocket Ember",
+      "Disposable packets"
+    ],
+    "rows": [
+      [
+        "Cost over a winter",
+        "$34.99 once",
+        "About $1 per pair, every use"
+      ],
+      [
+        "Adjustable heat",
+        "3 levels",
+        "No"
+      ],
+      [
+        "Warm-up time",
+        "About 5 seconds",
+        "15–30 minutes"
+      ],
+      [
+        "Charges your phone",
+        "Yes",
+        "No"
+      ],
+      [
+        "Waste",
+        "Reusable",
+        "Single-use"
+      ]
+    ],
+    "note": "Disposable warmer pricing is a typical US retail range for multi-packs in 2026."
+  },
+  "detailsTitle": "Built for cold commutes and colder bleachers",
+  "detailsText": "A pebble-smooth aluminium-alloy shell that fits in a glove, a coat pocket or a palm.",
+  "gift": {
+    "title": "The stocking stuffer nobody returns",
+    "text": "Hunters, skiers, commuters, dog-walkers, sports parents, anyone with cold hands. Each one ships in its own gift-ready box.",
+    "points": [
+      "Gift-ready box for every warmer",
+      "Gift note option at checkout",
+      "Extended returns on holiday orders until Jan 31",
+      "Order by Dec 16 for Christmas delivery"
+    ]
+  },
+  "faq": [
+    [
+      "How hot does it get?",
+      "There are three levels, roughly 104°F, 113°F and 122°F. Start on low, and don't hold it against bare skin for long periods or while sleeping."
+    ],
+    [
+      "How long does a charge last?",
+      "Up to about 8 hours on low and about 3 hours on high. Real-world times depend on the outside temperature and the heat level you use."
+    ],
+    [
+      "Can I take it on a plane?",
+      "Lithium-ion warmers like this one generally go in carry-on bags, not checked bags. Check your airline's rules before you fly."
+    ],
+    [
+      "Can kids use it?",
+      "It's designed for adults. Children should only use it with adult supervision and on the low setting."
+    ],
+    [
+      "When will it arrive?",
+      "Orders ship from our US warehouse in 1–2 business days and arrive 3–5 business days later. Order by December 16 for Christmas delivery."
+    ],
+    [
+      "What's the warranty?",
+      "If it stops working within 12 months of delivery, email us and we'll replace it."
+    ],
+    [
+      "What if I don't like it?",
+      "Return it within 30 days of delivery for a full refund. Holiday orders can be returned until January 31, 2027."
+    ]
+  ],
+  "guarantee": {
+    "title": "Warm hands, or your money back",
+    "text": "30-day returns (holiday orders until January 31) plus a 12-month replacement warranty. Just email us."
+  },
+  "finalTitle": "Cold season's here. Your hands don't have to know.",
+  "finalText": "Free US shipping, 30-day returns, and still on time for Christmas if you order by December 16.",
+  "disclaimer": "Contains lithium-ion batteries. Do not puncture, crush, or expose to water or temperatures above 140°F. Not for use by people with reduced sensation in the hands or while sleeping. Keep away from young children.",
+  "popup": {
+    "eyebrow": "Stocking-stuffer bonus",
+    "title": "Take an extra 10% off",
+    "text": "Join the Pocket Ember list for winter deals and restock alerts. Works on every pack."
+  },
+  "footerBlurb": "Rechargeable warmth for cold hands, cold commutes and cold bleachers.",
+  "discounts": [
+    {
+      "code": "WARM10",
+      "percent": 10,
+      "startsAt": "2026-12-02T00:00:00-05:00",
+      "endsAt": "2027-01-31T23:59:00-05:00",
+      "oncePerCustomer": true,
+      "purpose": "Email popup sign-up reward"
+    },
+    {
+      "code": "EMBERCREW15",
+      "percent": 15,
+      "startsAt": "2026-12-02T00:00:00-05:00",
+      "endsAt": "2027-01-31T23:59:00-05:00",
+      "oncePerCustomer": true,
+      "purpose": "TikTok/IG creator & affiliate code (track per creator by duplicating with a suffix)"
+    },
+    {
+      "code": "WARMNY15",
+      "percent": 15,
+      "startsAt": "2026-12-26T00:00:00-05:00",
+      "endsAt": "2027-01-04T23:59:00-05:00",
+      "oncePerCustomer": false,
+      "purpose": "Post-Christmas / New Year 'treat yourself' sale"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "shipping": {
+    "title": "Shipping policy",
+    "sections": [
+      [
+        "Where we ship",
+        [
+          "{{BRAND}} currently ships to addresses in the United States, including APO/FPO addresses. We do not ship internationally at this time."
+        ]
+      ],
+      [
+        "Cost",
+        [
+          "Standard tracked shipping is free on every order. There are no hidden handling fees; the price you see at checkout is the price you pay, plus any sales tax required by your state."
+        ]
+      ],
+      [
+        "How long it takes",
+        [
+          "Orders are processed in {{PROCESSING}} and ship from a US warehouse. Delivery usually takes {{TRANSIT}} after dispatch. You'll receive a tracking link by email as soon as your order ships.",
+          "Holiday delivery: orders placed by {{CUTOFF_HUMAN}} are expected to arrive before December 25. Carrier delays during peak season are outside our control; if a gift order placed before the cutoff will not make it, email us and we'll send a printable gift note right away so you have something to give on the day."
+        ]
+      ],
+      [
+        "Order issues",
+        [
+          "If your tracking hasn't updated for 5 business days, or your package arrives damaged, email {{EMAIL}} with your order number and a photo if relevant. We'll replace or refund it."
+        ]
+      ],
+      [
+        "Address changes",
+        [
+          "We can update a shipping address if you contact us within 12 hours of ordering and before the order ships."
+        ]
+      ]
+    ]
+  },
+  "returns": {
+    "title": "Returns & refunds",
+    "sections": [
+      [
+        "Our promise",
+        [
+          "If you're not happy, you can return your item within {{RETURN_DAYS}} days of delivery for a full refund of the product price. Holiday orders placed between November 1 and December 24 can be returned until {{HOLIDAY_RETURN_DATE}}, so gifts can be exchanged after the holidays."
+        ]
+      ],
+      [
+        "How to start a return",
+        [
+          "Email {{EMAIL}} with your order number and the reason for the return. We'll reply within 1 business day with return instructions and the return address. Please don't send items back without contacting us first, as returns go to a different address from where orders ship."
+        ]
+      ],
+      [
+        "Condition",
+        [
+          "Items should be returned with all original parts and packaging. Used items are accepted under our guarantee when the product didn't work as described."
+        ]
+      ],
+      [
+        "Damaged or defective items",
+        [
+          "If your item arrives damaged or stops working within the warranty period, we'll send a replacement or a full refund at no cost to you, including return shipping."
+        ]
+      ],
+      [
+        "Refunds",
+        [
+          "Refunds are issued to your original payment method within 5 business days of receiving the return. Your bank may take a few more days to show it."
+        ]
+      ]
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "sections": [
+      [
+        "Who we are",
+        [
+          "This website is operated by {{LEGAL_NAME}} (\"{{BRAND}}\", \"we\"), {{ADDRESS}}. Contact: {{EMAIL}}."
+        ]
+      ],
+      [
+        "What we collect",
+        [
+          "When you place an order, our checkout provider Shopify collects your name, email, shipping and billing address, phone number (optional) and payment details. We never see or store your full card number.",
+          "When you sign up for emails, we collect your email address and your consent choice.",
+          "We collect basic usage data (pages viewed, device type, approximate location from IP address, and the ad or link that brought you here) to run and improve the site."
+        ]
+      ],
+      [
+        "How we use it",
+        [
+          "To fulfil and deliver your order (including sharing your shipping details with our fulfillment partner and carriers), to provide customer support, to send marketing emails if you opted in, to prevent fraud, and to measure our advertising."
+        ]
+      ],
+      [
+        "Advertising and cookies",
+        [
+          "We may use the Meta Pixel and TikTok Pixel to measure ad performance and show relevant ads. These tools may set cookies or similar technologies. You can opt out of personalised ads in your Meta and TikTok ad settings, and you can block cookies in your browser."
+        ]
+      ],
+      [
+        "Your rights",
+        [
+          "Depending on where you live (for example California, Colorado, Virginia, or the EU/UK), you may have the right to access, correct, delete, or obtain a copy of your personal information, and to opt out of its sale or sharing for targeted advertising. Email {{EMAIL}} to make a request. We do not sell personal information for money."
+        ]
+      ],
+      [
+        "Retention",
+        [
+          "We keep order records for as long as required for tax and accounting purposes, and marketing data until you unsubscribe."
+        ]
+      ],
+      [
+        "Changes",
+        [
+          "We'll post any changes on this page with a new date."
+        ]
+      ]
+    ]
+  },
+  "terms": {
+    "title": "Terms of service",
+    "sections": [
+      [
+        "Overview",
+        [
+          "These terms apply to your use of {{DOMAIN}} and purchases from {{BRAND}}, operated by {{LEGAL_NAME}}. By placing an order you agree to them."
+        ]
+      ],
+      [
+        "Products and pricing",
+        [
+          "We try to describe products and prices accurately. If we make a pricing error, we'll contact you before shipping and you can cancel for a full refund. Bundle savings are calculated against our own single-item price."
+        ]
+      ],
+      [
+        "Orders",
+        [
+          "We may cancel orders we suspect to be fraudulent or that we can't fulfil, and will refund you in full if we do."
+        ]
+      ],
+      [
+        "Discount codes",
+        [
+          "One code per order. Codes can't be exchanged for cash and may expire. Codes don't apply to orders already placed."
+        ]
+      ],
+      [
+        "Product use",
+        [
+          "Read the included instructions and safety information before use. Products are for personal, non-medical use unless stated otherwise."
+        ]
+      ],
+      [
+        "Liability",
+        [
+          "To the fullest extent permitted by law, our liability for any claim related to a product is limited to the amount you paid for it. Nothing in these terms limits rights you have under consumer protection law."
+        ]
+      ],
+      [
+        "Governing law",
+        [
+          "These terms are governed by the laws of the US state where {{LEGAL_NAME}} is registered, without regard to conflict-of-law rules."
+        ]
+      ],
+      [
+        "Contact",
+        [
+          "{{LEGAL_NAME}}, {{ADDRESS}}, {{EMAIL}}."
+        ]
+      ]
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "sections": [
+      [
+        "We're here to help",
+        [
+          "Email {{EMAIL}} — we reply within 1 business day (usually much faster), 7 days a week through the holidays."
+        ]
+      ],
+      [
+        "Before you write",
+        [
+          "Have your order number handy (it's in your confirmation email). For damaged items, a quick photo helps us fix it in one reply."
+        ]
+      ],
+      [
+        "Business details",
+        [
+          "{{LEGAL_NAME}}",
+          "{{ADDRESS}}",
+          "{{PHONE}}"
+        ]
+      ]
+    ]
+  }
+}

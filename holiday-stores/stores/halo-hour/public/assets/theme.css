@@ -1,0 +1,18 @@
+:root {
+  --bg: #F8F2EE;
+  --ink: #20151A;
+  --muted: #6E5E64;
+  --line: #E6D8D3;
+  --card: #FFFCFA;
+  --soft: #F2E2DD;
+  --stage: radial-gradient(120% 90% at 50% 40%, #3A1720 0%, #1A0B10 70%);
+  --accent: #C8323E;
+  --accent-strong: #A82632;
+  --accent-ink: #FFFFFF;
+  --accent-on-ink: #FF9AA2;
+  --font-display: 'Fraunces';
+  --font-body: 'Manrope';
+  --display-weight: 500;
+  --radius: 24px;
+}
+

@@ -1,0 +1,315 @@
+{
+  "slug": "halo-hour",
+  "brand": "Halo Hour",
+  "domain": "halohour.co",
+  "currency": "USD",
+  "business": {
+    "legalName": "[FILL: Legal business name, e.g. Halo Hour LLC]",
+    "email": "[FILL: support@halohour.co]",
+    "address": "[FILL: Business mailing address]",
+    "phone": "[FILL: Support phone (optional)]"
+  },
+  "pixels": {
+    "meta": "",
+    "tiktok": "",
+    "cloudflareBeacon": ""
+  },
+  "ogImage": "",
+  "theme": {
+    "googleFonts": "family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700",
+    "vars": {
+      "bg": "#F8F2EE",
+      "ink": "#20151A",
+      "muted": "#6E5E64",
+      "line": "#E6D8D3",
+      "card": "#FFFCFA",
+      "soft": "#F2E2DD",
+      "stage": "radial-gradient(120% 90% at 50% 40%, #3A1720 0%, #1A0B10 70%)",
+      "accent": "#C8323E",
+      "accent-strong": "#A82632",
+      "accent-ink": "#FFFFFF",
+      "accent-on-ink": "#FF9AA2",
+      "font-display": "'Fraunces'",
+      "font-body": "'Manrope'",
+      "display-weight": "500",
+      "radius": "24px"
+    }
+  },
+  "cutoff": "2026-12-16T23:59:00-05:00",
+  "cutoffHuman": "Order by Wed, Dec 16 for Christmas delivery",
+  "beforeCutoffNote": "Order in the next {time} for Christmas delivery",
+  "afterCutoffNote": "Christmas cutoff passed — order now and we'll email a printable gift card for the day",
+  "announcement": "Holiday Glow Event: up to 25% off bundles + free US shipping",
+  "returnDays": 30,
+  "holidayReturnDate": "January 31, 2027",
+  "holidayReturnShort": "Jan 31",
+  "policyUpdated": "December 2, 2026",
+  "shipping": {
+    "headline": "Free tracked shipping from our US warehouse",
+    "processing": "1–2 business days",
+    "transit": "3–5 business days"
+  },
+  "emailCode": "GLOW10",
+  "emailOffer": "10% off",
+  "seo": {
+    "title": "Halo Hour LED Light Therapy Mask — Red & Near-Infrared | Free US Shipping",
+    "description": "The 10-minute red light ritual for glowing skin at home. Flexible, cordless LED mask with red, near-infrared and blue light. Free US shipping, 30-day returns."
+  },
+  "eyebrow": "The at-home LED facial",
+  "headline": "Ten minutes of red light. A whole lot of glow.",
+  "subhead": "A flexible, cordless LED mask with red, near-infrared and blue light — the same kind of light used in salon facials, for a fraction of the price of one appointment.",
+  "stageTag": "Cordless · USB-C",
+  "ctaLabel": "Get my mask",
+  "stickyCta": "Get my mask",
+  "product": {
+    "handle": "halo-hour-led-light-therapy-mask",
+    "title": "Halo Hour LED Light Therapy Mask",
+    "skuPrefix": "HH-MASK",
+    "type": "LED Face Mask",
+    "shopifyCategory": "Health & Beauty > Personal Care > Cosmetics > Skin Care",
+    "tags": [
+      "led mask",
+      "red light therapy",
+      "skincare",
+      "beauty tech",
+      "gift for her",
+      "holiday 2026"
+    ],
+    "unitCost": 29.0,
+    "grams": 450,
+    "bundleLabel": "Choose your set",
+    "defaultBundle": 1,
+    "bundles": [
+      {
+        "qty": 1,
+        "label": "1 Mask",
+        "price": 89,
+        "note": "For your nightly ritual"
+      },
+      {
+        "qty": 2,
+        "label": "2 Masks",
+        "price": 149,
+        "note": "Keep one, gift one",
+        "badge": "Most gifted"
+      },
+      {
+        "qty": 3,
+        "label": "3 Masks",
+        "price": 199,
+        "note": "Sisters, moms, best friends",
+        "badge": "Best value"
+      }
+    ],
+    "bullets": [
+      "Red (630nm), near-infrared (850nm) and blue (415nm) light modes",
+      "Soft silicone that hugs your face — no hard shell, no cord",
+      "10-minute sessions with auto shut-off; charges by USB-C",
+      "Free US shipping, 30-day returns (gifts until Jan 31)"
+    ],
+    "highlights": [
+      {
+        "title": "10 min",
+        "text": "a session, then it switches itself off"
+      },
+      {
+        "title": "3 lights",
+        "text": "red, near-infrared and blue modes"
+      },
+      {
+        "title": "Cordless",
+        "text": "wear it while you read or wind down"
+      }
+    ],
+    "specs": [
+      [
+        "Light modes",
+        "Red 630nm · Near-infrared 850nm · Blue 415nm · Red + NIR combo"
+      ],
+      [
+        "Session",
+        "10 minutes with automatic shut-off"
+      ],
+      [
+        "Material",
+        "Medical-grade flexible silicone, adjustable strap"
+      ],
+      [
+        "Power",
+        "Rechargeable battery via USB-C, wireless while in use"
+      ],
+      [
+        "Battery",
+        "About 6–8 sessions per charge"
+      ],
+      [
+        "Fit",
+        "One size, adjustable head strap; eye openings"
+      ],
+      [
+        "Weight",
+        "About 200 g (mask only)"
+      ]
+    ],
+    "inBox": [
+      "Halo Hour LED mask with remote controller",
+      "Adjustable head strap",
+      "USB-C charging cable",
+      "Soft travel pouch",
+      "Quick-start guide and safety information"
+    ],
+    "descriptionHtml": "<p><strong>Your ten-minute glow ritual.</strong> Halo Hour is a flexible, cordless LED mask with red (630nm), near-infrared (850nm) and blue (415nm) light modes, designed to support the look of smoother, brighter, more even skin with regular use.</p><ul><li>Soft silicone that contours to your face</li><li>10-minute sessions with auto shut-off</li><li>Rechargeable by USB-C, no cord while you wear it</li><li>Includes strap, cable and travel pouch</li></ul><p>Free tracked US shipping and 30-day returns. Holiday orders can be returned until January 31.</p><p><em>Cosmetic device. Not intended to diagnose, treat, cure or prevent any disease. Results vary.</em></p>"
+  },
+  "benefitsEyebrow": "Why people are switching to LED at home",
+  "benefitsTitle": "Salon-style light, on your sofa",
+  "benefits": [
+    {
+      "icon": "face",
+      "title": "Visible glow, gently",
+      "text": "Red and near-infrared light are popular in professional facials for supporting smoother-looking, radiant skin. No heat, no downtime."
+    },
+    {
+      "icon": "clock",
+      "title": "Fits a real evening",
+      "text": "Ten minutes, three to five times a week. Put it on, press start, and keep scrolling or reading — it turns itself off."
+    },
+    {
+      "icon": "gift",
+      "title": "The gift that gets used",
+      "text": "At-home beauty devices were among the top sellers of Black Friday 2026. This one comes ready to wrap in its own pouch."
+    }
+  ],
+  "howTitle": "Three steps, ten minutes",
+  "how": [
+    {
+      "title": "Cleanse",
+      "text": "Start with clean, dry skin. Skip actives like retinol right before a session."
+    },
+    {
+      "title": "Wear & relax",
+      "text": "Pick a mode on the controller and relax for 10 minutes. The mask switches off by itself."
+    },
+    {
+      "title": "Repeat",
+      "text": "Use 3–5 times a week. Most people look for changes in tone and radiance after 4–8 weeks of regular use."
+    }
+  ],
+  "comparison": {
+    "eyebrow": "The math",
+    "title": "One mask vs. salon LED facials",
+    "columns": [
+      "",
+      "Halo Hour",
+      "Salon LED facial",
+      "Premium-brand masks"
+    ],
+    "rows": [
+      [
+        "Price",
+        "$89 once",
+        "$75–$150 per visit",
+        "$300–$600"
+      ],
+      [
+        "Sessions",
+        "Unlimited, at home",
+        "One per appointment",
+        "Unlimited"
+      ],
+      [
+        "Cordless",
+        "Yes",
+        "—",
+        "Varies"
+      ],
+      [
+        "30-day returns",
+        "Yes",
+        "—",
+        "Varies"
+      ]
+    ],
+    "note": "Salon and premium-mask prices are typical US ranges as of late 2026 and vary by location and retailer."
+  },
+  "detailsTitle": "Made to be worn, not shelved",
+  "detailsText": "A soft silicone mask that bends to your face, with LEDs spread evenly across forehead, cheeks and chin.",
+  "gift": {
+    "title": "Wrapped, tracked and returnable until January 31",
+    "text": "Buying for someone? Add a gift note at checkout and we'll leave prices off the packing slip.",
+    "points": [
+      "Arrives in a gift-ready box with travel pouch",
+      "Gift note option at checkout",
+      "Extended returns on holiday orders until Jan 31",
+      "Order by Dec 16 for Christmas delivery"
+    ]
+  },
+  "faq": [
+    [
+      "Does it actually work?",
+      "LED masks use red and near-infrared light, the same type of light used in many professional facials. Many people use them to support the look of smoother, more radiant skin, and results vary from person to person. Consistency matters: think 3–5 sessions a week for at least a month."
+    ],
+    [
+      "Is it safe for my eyes?",
+      "The mask has eye openings and the light is low-intensity. Keep your eyes closed during sessions and don't look directly at the LEDs. If you have a light-sensitive eye condition, check with your doctor first."
+    ],
+    [
+      "Who shouldn't use it?",
+      "Don't use it if you are pregnant, have epilepsy or a photosensitive condition, or are taking medication that makes you sensitive to light. If you're unsure, ask your doctor before you start."
+    ],
+    [
+      "Does it get hot?",
+      "No. LED light therapy doesn't use heat; the mask may feel slightly warm at most."
+    ],
+    [
+      "How long does the battery last?",
+      "About 6–8 ten-minute sessions per charge. A full charge takes around 2–3 hours via USB-C."
+    ],
+    [
+      "When will it arrive?",
+      "Orders ship from our US warehouse in 1–2 business days and arrive 3–5 business days later. Order by December 16 for Christmas delivery."
+    ],
+    [
+      "What if I don't like it?",
+      "Return it within 30 days of delivery for a full refund. Holiday orders can be returned until January 31, 2027."
+    ]
+  ],
+  "guarantee": {
+    "title": "Glow, or your money back",
+    "text": "Use it for up to 30 days. If it's not for you, send it back for a full refund — holiday orders until January 31. No forms, no hassle: just email us."
+  },
+  "finalTitle": "Your new favorite ten minutes",
+  "finalText": "Free US shipping, 30-day returns, and it's still on time for Christmas if you order by December 16.",
+  "disclaimer": "Halo Hour is a cosmetic device intended to support the appearance of skin. It is not intended to diagnose, treat, cure or prevent any disease. Results vary. Do not use if pregnant, epileptic, photosensitive, or taking photosensitising medication; consult your doctor if unsure. Statements have not been evaluated by the FDA.",
+  "popup": {
+    "eyebrow": "Before you go",
+    "title": "Take 10% off your glow",
+    "text": "Join the Halo Hour list for skin tips and early holiday offers. Your code works on every set."
+  },
+  "footerBlurb": "At-home LED light therapy for your ten-minute glow ritual.",
+  "discounts": [
+    {
+      "code": "GLOW10",
+      "percent": 10,
+      "startsAt": "2026-12-02T00:00:00-05:00",
+      "endsAt": "2027-01-31T23:59:00-05:00",
+      "oncePerCustomer": true,
+      "purpose": "Email popup sign-up reward"
+    },
+    {
+      "code": "GLOWCREW15",
+      "percent": 15,
+      "startsAt": "2026-12-02T00:00:00-05:00",
+      "endsAt": "2027-01-31T23:59:00-05:00",
+      "oncePerCustomer": true,
+      "purpose": "TikTok/IG creator & affiliate code (track per creator by duplicating with a suffix)"
+    },
+    {
+      "code": "GLOWNY15",
+      "percent": 15,
+      "startsAt": "2026-12-26T00:00:00-05:00",
+      "endsAt": "2027-01-04T23:59:00-05:00",
+      "oncePerCustomer": false,
+      "purpose": "Post-Christmas / New Year 'treat yourself' sale"
+    }
+  ]
+}
