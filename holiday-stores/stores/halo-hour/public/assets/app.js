@@ -175,7 +175,7 @@
   }
   if (pop) {
     setTimeout(openPop, 15000);
-    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY < 10) openPop(); });
+    document.addEventListener("mouseout", function (e) { if (performance.now() > 5000 && !e.relatedTarget && e.clientY < 10) openPop(); });
     $$("[data-close]", pop).forEach(function (b) {
       b.addEventListener("click", function () { pop.close ? pop.close() : pop.removeAttribute("open"); });
     });
