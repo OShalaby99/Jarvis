@@ -1,0 +1,17 @@
+<div class="section"><div class="wrap">
+  <h1>{{ collection.title | escape }}</h1>
+  {%- paginate collection.products by 24 -%}
+  <div class="grid-3">
+    {%- for p in collection.products -%}
+      <a class="card" href="{{ p.url }}" style="text-decoration:none">
+        {%- if p.featured_image %}{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', style: 'border-radius:14px;margin-bottom:12px' }}{% endif -%}
+        <h3>{{ p.title | escape }}</h3><p>{{ p.price_min | money }}{% if p.price_varies %}+{% endif %}</p>
+      </a>
+    {%- else -%}
+      <p class="muted">No products yet.</p>
+    {%- endfor -%}
+  </div>
+  {{ paginate | default_pagination }}
+  {%- endpaginate -%}
+</div></div>
+{% schema %}{ "name": "Collection", "settings": [] }{% endschema %}

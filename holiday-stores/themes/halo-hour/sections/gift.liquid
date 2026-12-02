@@ -1,0 +1,19 @@
+{%- assign points = section.settings.points | newline_to_br | split: '<br />' -%}
+<section class="section"><div class="wrap">
+  <div class="gift">
+    <div><p class="eyebrow">Gifting, sorted</p><h2>{{ section.settings.title | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+    <ul>{%- for pt in points -%}{%- assign t = pt | strip -%}{%- if t != blank %}<li>{{ t | escape }}</li>{% endif -%}{%- endfor -%}</ul>
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Gift banner",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "points", "label": "Points (one per line)" }
+  ],
+  "presets": [{ "name": "Gift banner" }]
+}
+{% endschema %}

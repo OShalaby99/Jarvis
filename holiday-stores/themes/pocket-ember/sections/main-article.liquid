@@ -1,0 +1,6 @@
+<div class="doc">
+  <h1>{{ article.title | escape }}</h1>
+  <p class="updated">{{ article.published_at | date: '%B %-d, %Y' }}</p>
+  <div class="rte">{{ article.content }}</div>
+</div>
+{% schema %}{ "name": "Article", "settings": [] }{% endschema %}

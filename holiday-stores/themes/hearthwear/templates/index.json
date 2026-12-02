@@ -1,0 +1,195 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-landing",
+      "settings": {
+        "product": "hearthwear-oversized-sherpa-blanket-hoodie",
+        "use_product_image": false,
+        "stage_tag": "One size fits most",
+        "eyebrow": "The wearable blanket",
+        "headline": "A blanket you can wear to make cocoa.",
+        "subhead": "An oversized hoodie with a plush sherpa lining, a giant pocket and sleeves that keep the cold out. It's the cozy gift everyone ends up stealing back.",
+        "bullets": "Plush sherpa inside, soft micro-fleece outside\nOversized one-size fit — sized for adults up to about 6'3\"\nGiant front pocket and ribbed cuffs that keep the warmth in\nMachine washable, won't shed after the first wash",
+        "highlights": "Sherpa | lined, from hood to hem\n1 size | fits most adults, roomy by design\n5 colors | for matching sets and sibling swaps",
+        "color_option_name": "Color",
+        "bundle_label": "How many? (same color)",
+        "default_bundle": 2,
+        "cta_label": "Get cozy",
+        "sticky_cta": "Get cozy"
+      }
+    },
+    "benefits": {
+      "type": "benefits",
+      "settings": {
+        "eyebrow": "Why everyone wants one this winter",
+        "title": "Cozy that doesn't stop at the sofa"
+      },
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sofa",
+            "title": "Warm without the shuffle",
+            "text": "No more blanket sliding off when you reach for the remote. Sleeves, a hood and a pocket mean you stay wrapped up and hands-free."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Turn the heat down",
+            "text": "A wearable layer this warm means the thermostat can stay a couple of degrees lower on cold nights."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "wash",
+            "title": "Easy to live with",
+            "text": "Machine washable and dryer-safe on low. It stays soft wash after wash."
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3"
+      ]
+    },
+    "how": {
+      "type": "steps",
+      "settings": {
+        "title": "From box to cocoon in one move"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Pull it on",
+            "text": "It goes on like a hoodie and drapes like a blanket — roomy enough to sit cross-legged in."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Pick your spot",
+            "text": "Sofa, desk, campfire, bleachers, or that one chilly corner of the house."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Match the family",
+            "text": "Five colors make matching sets and holiday pajama photos easy."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "details": {
+      "type": "details",
+      "settings": {
+        "title": "Heavyweight, so it feels like a hug",
+        "text": "About three pounds of fleece and sherpa — weighty enough to feel like a blanket, cut to move like a hoodie.",
+        "specs": "Outer | Micro-fleece flannel, 100% polyester\nLining | Sherpa fleece, 100% polyester\nSize | One size fits most adults (about 5'0\"–6'3\")\nLength | About 35 in from shoulder to hem\nPocket | Kangaroo pocket that fits a phone, remote and snacks\nCare | Machine wash cold, tumble dry low\nWeight | About 2.9 lb",
+        "in_box": "Hearthwear oversized blanket hoodie\nReusable drawstring gift bag\nCare card"
+      }
+    },
+    "gift": {
+      "type": "gift",
+      "settings": {
+        "title": "The gift that gets worn every single day",
+        "text": "Parents, partners, roommates, teens, college students. Each hoodie arrives folded in a reusable drawstring gift bag.",
+        "points": "Reusable drawstring gift bag included\nGift note option at checkout\nExtended returns on holiday orders until Jan 31\nOrder by Dec 16 for Christmas delivery"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "title": "Good questions"
+      },
+      "blocks": {
+        "q-1": {
+          "type": "question",
+          "settings": {
+            "question": "What size should I get?",
+            "answer": "It's one oversized size that fits most adults from about 5'0\" to 6'3\". It's meant to be roomy — think blanket, not fitted hoodie."
+          }
+        },
+        "q-2": {
+          "type": "question",
+          "settings": {
+            "question": "Will it shed?",
+            "answer": "A little loose fluff on the first wash is normal for sherpa. Wash it on its own the first time, cold and inside out, and it settles down."
+          }
+        },
+        "q-3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I mix colors in a set?",
+            "answer": "Multi-packs ship in one color. Want different colors? Order them as single hoodies, or email us after checkout and we'll do our best to swap."
+          }
+        },
+        "q-4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I wash it?",
+            "answer": "Machine wash cold on gentle, tumble dry low or hang dry. Skip fabric softener to keep the sherpa fluffy."
+          }
+        },
+        "q-5": {
+          "type": "question",
+          "settings": {
+            "question": "When will it arrive?",
+            "answer": "Orders ship from our US warehouse in 1–2 business days and arrive 3–6 business days later. Order by December 16 for Christmas delivery."
+          }
+        },
+        "q-6": {
+          "type": "question",
+          "settings": {
+            "question": "What if it's not right?",
+            "answer": "Return it unworn and unwashed within 30 days of delivery for a full refund. Holiday orders can be returned until January 31, 2027."
+          }
+        }
+      },
+      "block_order": [
+        "q-1",
+        "q-2",
+        "q-3",
+        "q-4",
+        "q-5",
+        "q-6"
+      ]
+    },
+    "guarantee": {
+      "type": "guarantee",
+      "settings": {
+        "title": "The coziest thing you own, or your money back",
+        "text": "Not the warmest, softest thing in your house? Send it back within 30 days of delivery (holiday orders until January 31) for a full refund. Just email us."
+      }
+    },
+    "final": {
+      "type": "final-cta",
+      "settings": {
+        "title": "Cozy season is short. Wear it.",
+        "text": "Free US shipping, 30-day returns, and still on time for Christmas if you order by December 16.",
+        "button_label": "Get cozy",
+        "disclaimer": "Keep away from open flames and heat sources. Not intended as sleepwear for children."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "how",
+    "details",
+    "gift",
+    "faq",
+    "guarantee",
+    "final"
+  ]
+}

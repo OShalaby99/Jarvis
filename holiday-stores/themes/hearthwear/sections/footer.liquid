@@ -1,0 +1,25 @@
+<footer class="footer"><div class="wrap">
+  <div>
+    <a class="logo" href="{{ routes.root_url }}">{% render 'logo' %}<span>{{ shop.name | escape }}</span></a>
+    <p>{{ settings.footer_blurb | escape }}</p>
+    {%- if settings.support_email != blank -%}
+      <p>Questions? <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a></p>
+    {%- endif -%}
+  </div>
+  <div><h4>Help</h4><ul>
+    {%- if shop.shipping_policy %}<li><a href="{{ shop.shipping_policy.url }}">Shipping</a></li>{% endif -%}
+    {%- if shop.refund_policy %}<li><a href="{{ shop.refund_policy.url }}">Returns &amp; refunds</a></li>{% endif -%}
+    {%- if shop.contact_information %}<li><a href="{{ shop.contact_information.url }}">Contact</a></li>{% endif -%}
+    <li><a href="{{ routes.root_url }}#faq">FAQ</a></li>
+  </ul></div>
+  <div><h4>Legal</h4><ul>
+    {%- if shop.privacy_policy %}<li><a href="{{ shop.privacy_policy.url }}">Privacy policy</a></li>{% endif -%}
+    {%- if shop.terms_of_service %}<li><a href="{{ shop.terms_of_service.url }}">Terms of service</a></li>{% endif -%}
+  </ul></div>
+</div>
+<div class="wrap" style="display:block;margin-top:28px;font-size:.8rem">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ powered_by_link }}</div>
+</footer>
+
+{% schema %}
+{ "name": "Footer", "settings": [] }
+{% endschema %}

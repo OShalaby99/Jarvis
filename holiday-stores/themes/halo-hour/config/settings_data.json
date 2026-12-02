@@ -1,0 +1,22 @@
+{
+  "current": {
+    "store_slug": "halo-hour",
+    "announcement_text": "Holiday Glow Event: up to 25% off bundles + free US shipping",
+    "cutoff_iso": "2026-12-16T23:59:00-05:00",
+    "cutoff_human": "Order by Wed, Dec 16 for Christmas delivery",
+    "before_cutoff_note": "Order in the next {time} for Christmas delivery",
+    "after_cutoff_note": "Christmas cutoff passed — order now and we'll email a printable gift card for the day",
+    "shipping_headline": "Free tracked shipping from our US warehouse",
+    "return_days": 30,
+    "holiday_return_short": "Jan 31",
+    "email_code": "GLOW10",
+    "email_offer": "10% off",
+    "popup_eyebrow": "Before you go",
+    "popup_title": "Take 10% off your glow",
+    "popup_text": "Join the Halo Hour list for skin tips and early holiday offers. Your code works on every set.",
+    "footer_blurb": "At-home LED light therapy for your ten-minute glow ritual.",
+    "support_email": "",
+    "theme_color": "#F8F2EE"
+  },
+  "presets": {}
+}

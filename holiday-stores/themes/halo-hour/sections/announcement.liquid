@@ -1,0 +1,14 @@
+{%- if settings.announcement_text != blank -%}
+<div class="announce">
+  <strong>{{ settings.announcement_text | escape }}</strong><span class="cd"> · <span data-countdown>{{ settings.cutoff_human | escape }}</span></span>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "paragraph", "content": "Text and the Christmas cutoff are edited in Theme settings → Holiday." }
+  ]
+}
+{% endschema %}

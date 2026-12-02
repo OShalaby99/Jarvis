@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Halo Hour flexible LED face mask glowing red">
+  <defs>
+    <radialGradient id="hh-glow" cx="50%" cy="48%" r="50%">
+      <stop offset="0" stop-color="#FF3B4A" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#C8323E" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C8323E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hh-mask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F2F0"/>
+      <stop offset="1" stop-color="#D9CFCC"/>
+    </linearGradient>
+    <radialGradient id="hh-led" r=".5">
+      <stop offset="0" stop-color="#FFF1F1"/>
+      <stop offset=".35" stop-color="#FF5A66"/>
+      <stop offset="1" stop-color="#FF2E3E" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="hh-face"><path d="M300 108c86 0 140 62 140 158 0 108-58 222-140 222S160 374 160 266c0-96 54-158 140-158z"/></clipPath>
+  </defs>
+  <circle cx="300" cy="290" r="290" fill="url(#hh-glow)"/>
+  <!-- strap -->
+  <path d="M164 250c-46 6-74 22-74 40s28 34 74 40" fill="none" stroke="#3B2A2F" stroke-width="16" stroke-linecap="round"/>
+  <path d="M436 250c46 6 74 22 74 40s-28 34-74 40" fill="none" stroke="#3B2A2F" stroke-width="16" stroke-linecap="round"/>
+  <!-- mask body -->
+  <path d="M300 108c86 0 140 62 140 158 0 108-58 222-140 222S160 374 160 266c0-96 54-158 140-158z" fill="url(#hh-mask)"/>
+  <g clip-path="url(#hh-face)">
+    <g fill="url(#hh-led)">
+      <!-- forehead -->
+      <circle cx="240" cy="160" r="15"/><circle cx="280" cy="150" r="15"/><circle cx="320" cy="150" r="15"/><circle cx="360" cy="160" r="15"/>
+      <circle cx="220" cy="196" r="15"/><circle cx="260" cy="188" r="15"/><circle cx="300" cy="185" r="15"/><circle cx="340" cy="188" r="15"/><circle cx="380" cy="196" r="15"/>
+      <!-- cheeks -->
+      <circle cx="196" cy="300" r="15"/><circle cx="214" cy="340" r="15"/><circle cx="236" cy="378" r="15"/><circle cx="196" cy="262" r="15"/>
+      <circle cx="404" cy="300" r="15"/><circle cx="386" cy="340" r="15"/><circle cx="364" cy="378" r="15"/><circle cx="404" cy="262" r="15"/>
+      <circle cx="244" cy="306" r="15"/><circle cx="356" cy="306" r="15"/><circle cx="262" cy="344" r="15"/><circle cx="338" cy="344" r="15"/>
+      <!-- nose + chin -->
+      <circle cx="300" cy="300" r="13"/><circle cx="300" cy="420" r="15"/><circle cx="262" cy="426" r="15"/><circle cx="338" cy="426" r="15"/><circle cx="300" cy="456" r="14"/>
+    </g>
+  </g>
+  <!-- eye + mouth openings -->
+  <path d="M222 246c14-14 46-14 62 0-16 14-48 14-62 0z" fill="#1A0B10"/>
+  <path d="M316 246c14-14 46-14 62 0-16 14-48 14-62 0z" fill="#1A0B10"/>
+  <path d="M262 392c22 12 54 12 76 0-8 20-68 20-76 0z" fill="#1A0B10"/>
+  <!-- controller -->
+  <g transform="translate(430 470) rotate(-12)">
+    <rect x="0" y="0" width="70" height="104" rx="22" fill="#F4EEEC"/>
+    <circle cx="35" cy="34" r="14" fill="#C8323E"/>
+    <circle cx="35" cy="34" r="5" fill="#FFE3E5"/>
+    <rect x="20" y="64" width="30" height="6" rx="3" fill="#CDBFBC"/>
+    <rect x="20" y="78" width="30" height="6" rx="3" fill="#CDBFBC"/>
+  </g>
+  <path d="M440 520c-30 20-58 20-84 4" fill="none" stroke="#3B2A2F" stroke-width="5" stroke-linecap="round"/>
+</svg>

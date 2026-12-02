@@ -60,6 +60,19 @@ function build(slug) {
   writeFileSync(join(pub, "sitemap.xml"), sitemap(S));
   writeFileSync(join(dir, "wrangler.toml"), wrangler(S));
   writeFileSync(join(dir, "shopify", "products.csv"), productsCsv(S));
+  writeFileSync(
+    join(dir, "shopify", "policies.json"),
+    JSON.stringify(
+      Object.fromEntries(
+        Object.entries(POLICIES).map(([key, policy]) => [
+          key,
+          policy.sections.map(([h, paras]) => `<h2>${esc(h)}</h2>${paras.map((x) => `<p>${sub(x, S)}</p>`).join("")}`).join("\n"),
+        ])
+      ),
+      null,
+      2
+    ) + "\n"
+  );
 
   const todo = unfilled(S);
   console.log(`✓ ${S.brand.padEnd(14)} → stores/${slug}/public  (${S.product.bundles.length} bundles${S.product.colors ? `, ${S.product.colors.length} colors` : ""})`);

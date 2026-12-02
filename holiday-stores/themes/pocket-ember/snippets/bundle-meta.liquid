@@ -1,0 +1,22 @@
+{%- liquid
+  case label
+    when '1 Warmer'
+      if part == 'badge'
+        echo ''
+      else
+        echo 'Splits into 2 halves'
+      endif
+    when '2 Warmers'
+      if part == 'badge'
+        echo '<span class="badge">Most popular</span>'
+      else
+        echo 'Yours + a stocking stuffer'
+      endif
+    when '4 Warmers'
+      if part == 'badge'
+        echo '<span class="badge">Best value</span>'
+      else
+        echo 'The whole family, sorted'
+      endif
+  endcase
+-%}

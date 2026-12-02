@@ -1,0 +1,7 @@
+<div class="section"><div class="wrap">
+  <h1>Collections</h1>
+  <div class="grid-3">
+    {%- for c in collections -%}<a class="card" href="{{ c.url }}" style="text-decoration:none"><h3>{{ c.title | escape }}</h3><p>{{ c.products_count }} products</p></a>{%- endfor -%}
+  </div>
+</div></div>
+{% schema %}{ "name": "Collections list", "settings": [] }{% endschema %}

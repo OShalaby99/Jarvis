@@ -1,0 +1,22 @@
+{
+  "current": {
+    "store_slug": "hearthwear",
+    "announcement_text": "Cozy Season Sale: up to 21% off matching sets + free US shipping",
+    "cutoff_iso": "2026-12-16T23:59:00-05:00",
+    "cutoff_human": "Order by Wed, Dec 16 for Christmas delivery",
+    "before_cutoff_note": "Order in the next {time} for Christmas delivery",
+    "after_cutoff_note": "Christmas cutoff passed — order now and we'll email a printable gift card for the day",
+    "shipping_headline": "Free tracked shipping from our US warehouse",
+    "return_days": 30,
+    "holiday_return_short": "Jan 31",
+    "email_code": "COZY10",
+    "email_offer": "10% off",
+    "popup_eyebrow": "Cozy club",
+    "popup_title": "Take 10% off your first set",
+    "popup_text": "Join the Hearthwear list for new colors and holiday drops. Your code works on every bundle.",
+    "footer_blurb": "Oversized, sherpa-lined comfort for long winter nights.",
+    "support_email": "",
+    "theme_color": "#FBF6EF"
+  },
+  "presets": {}
+}

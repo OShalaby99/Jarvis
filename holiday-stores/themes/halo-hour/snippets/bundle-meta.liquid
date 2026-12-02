@@ -1,0 +1,22 @@
+{%- liquid
+  case label
+    when '1 Mask'
+      if part == 'badge'
+        echo ''
+      else
+        echo 'For your nightly ritual'
+      endif
+    when '2 Masks'
+      if part == 'badge'
+        echo '<span class="badge">Most gifted</span>'
+      else
+        echo 'Keep one, gift one'
+      endif
+    when '3 Masks'
+      if part == 'badge'
+        echo '<span class="badge">Best value</span>'
+      else
+        echo 'Sisters, moms, best friends'
+      endif
+  endcase
+-%}

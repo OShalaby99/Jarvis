@@ -1,0 +1,14 @@
+<section class="section"><div class="wrap">
+  <div class="guarantee">{% render 'icon', name: 'shield' %}<div><h2>{{ section.settings.title | escape }}</h2><p class="muted">{{ section.settings.text | escape }}</p></div></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Guarantee",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "presets": [{ "name": "Guarantee" }]
+}
+{% endschema %}

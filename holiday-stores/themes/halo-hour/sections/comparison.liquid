@@ -1,0 +1,31 @@
+{%- assign cols = section.settings.columns | split: '|' -%}
+{%- assign rows = section.settings.rows | newline_to_br | split: '<br />' -%}
+<section class="section" id="compare"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">{{ section.settings.eyebrow | escape }}</p><h2>{{ section.settings.title | escape }}</h2></div>
+  <div class="scroll-x"><table class="compare-table">
+    <thead><tr>{%- for c in cols -%}<th scope="col"{% if forloop.index == 2 %} class="us"{% endif %}>{{ c | strip | escape }}</th>{%- endfor -%}</tr></thead>
+    <tbody>
+      {%- for r in rows -%}
+        {%- assign cells = r | strip | split: '|' -%}
+        {%- if cells.size > 1 -%}
+        <tr>{%- for c in cells -%}{%- if forloop.first -%}<th scope="row">{{ c | strip | escape }}</th>{%- else -%}<td{% if forloop.index == 2 %} class="us"{% endif %}>{{ c | strip | escape }}</td>{%- endif -%}{%- endfor -%}</tr>
+        {%- endif -%}
+      {%- endfor -%}
+    </tbody>
+  </table></div>
+  {%- if section.settings.note != blank %}<p class="disclaimer" style="margin-top:14px">{{ section.settings.note | escape }}</p>{% endif -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "columns", "label": "Column headings (separate with |; leave the first empty)" },
+    { "type": "textarea", "id": "rows", "label": "Rows (one per line, cells separated by |)" },
+    { "type": "text", "id": "note", "label": "Footnote" }
+  ],
+  "presets": [{ "name": "Comparison table" }]
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+<div class="doc">
+  <h1>{{ blog.title | escape }}</h1>
+  {%- paginate blog.articles by 12 -%}
+    {%- for article in blog.articles -%}<h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2><p class="muted">{{ article.excerpt_or_content | strip_html | truncate: 180 }}</p>{%- endfor -%}
+    {{ paginate | default_pagination }}
+  {%- endpaginate -%}
+</div>
+{% schema %}{ "name": "Blog", "settings": [] }{% endschema %}

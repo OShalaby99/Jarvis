@@ -1,0 +1,214 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-landing",
+      "settings": {
+        "product": "pocket-ember-rechargeable-hand-warmer",
+        "use_product_image": false,
+        "stage_tag": "Splits into 2",
+        "eyebrow": "Rechargeable hand warmers",
+        "headline": "Warm hands in 5 seconds. Snaps into two.",
+        "subhead": "One magnetic warmer that splits into a pair — one for each pocket. Three heat levels, USB-C charging, and it tops up your phone in a pinch.",
+        "bullets": "Magnetic design: use as one, or snap apart into two pocket warmers\n3 heat levels, warm in about 5 seconds\nUp to 8 hours on low; recharges by USB-C\nDoubles as an emergency power bank for your phone",
+        "highlights": "5 sec | to feel the heat\n3 levels | low, medium and high\n2-in-1 | magnetic halves, one per pocket",
+        "color_option_name": "Color",
+        "bundle_label": "How many? (each one splits into a pair)",
+        "default_bundle": 2,
+        "cta_label": "Get warm",
+        "sticky_cta": "Get warm"
+      }
+    },
+    "benefits": {
+      "type": "benefits",
+      "settings": {
+        "eyebrow": "Why it's this year's stocking stuffer",
+        "title": "Small enough for a pocket. Warm enough for the stands."
+      },
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "magnet",
+            "title": "One warmer, two hands",
+            "text": "Strong magnets hold the halves together. Pull them apart and you've got one for each coat pocket — or one to share."
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "battery",
+            "title": "No more disposables",
+            "text": "Recharge it a few hundred times instead of buying and binning single-use packets every winter."
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "phone",
+            "title": "Saves your phone too",
+            "text": "Cold drains phone batteries fast. Plug in and borrow some charge on the way home."
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3"
+      ]
+    },
+    "how": {
+      "type": "steps",
+      "settings": {
+        "title": "Charge, press, pocket"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Charge",
+            "text": "Plug both halves into the dual USB-C cable. The lights go solid when it's full."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Press",
+            "text": "Hold the button for 2 seconds and tap to switch between low, medium and high."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Snap apart",
+            "text": "Pull the halves apart for two warmers, or keep them together for one powerful palm warmer."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "compare": {
+      "type": "comparison",
+      "settings": {
+        "eyebrow": "Do the math",
+        "title": "Pocket Ember vs. disposable warmers",
+        "columns": " | Pocket Ember | Disposable packets",
+        "rows": "Cost over a winter | $34.99 once | About $1 per pair, every use\nAdjustable heat | 3 levels | No\nWarm-up time | About 5 seconds | 15–30 minutes\nCharges your phone | Yes | No\nWaste | Reusable | Single-use",
+        "note": "Disposable warmer pricing is a typical US retail range for multi-packs in 2026."
+      }
+    },
+    "details": {
+      "type": "details",
+      "settings": {
+        "title": "Built for cold commutes and colder bleachers",
+        "text": "A pebble-smooth aluminium-alloy shell that fits in a glove, a coat pocket or a palm.",
+        "specs": "Heat levels | 3 (approx. 104°F / 113°F / 122°F)\nRun time | Up to 8 hours on low, about 3 hours on high (per pair)\nBattery | 2 × 3,000 mAh lithium-ion (6,000 mAh total)\nCharging | USB-C, about 3 hours for a full charge\nPower bank | USB-C output to top up a phone\nSafety | Over-heat, over-charge and short-circuit protection\nSize | About 2.6 × 1.8 × 1.1 in when joined",
+        "in_box": "Pocket Ember magnetic hand warmer (2 halves)\nUSB-C dual charging cable\nWrist lanyard\nGift-ready box\nQuick-start guide and safety information"
+      }
+    },
+    "gift": {
+      "type": "gift",
+      "settings": {
+        "title": "The stocking stuffer nobody returns",
+        "text": "Hunters, skiers, commuters, dog-walkers, sports parents, anyone with cold hands. Each one ships in its own gift-ready box.",
+        "points": "Gift-ready box for every warmer\nGift note option at checkout\nExtended returns on holiday orders until Jan 31\nOrder by Dec 16 for Christmas delivery"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "title": "Good questions"
+      },
+      "blocks": {
+        "q-1": {
+          "type": "question",
+          "settings": {
+            "question": "How hot does it get?",
+            "answer": "There are three levels, roughly 104°F, 113°F and 122°F. Start on low, and don't hold it against bare skin for long periods or while sleeping."
+          }
+        },
+        "q-2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a charge last?",
+            "answer": "Up to about 8 hours on low and about 3 hours on high. Real-world times depend on the outside temperature and the heat level you use."
+          }
+        },
+        "q-3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I take it on a plane?",
+            "answer": "Lithium-ion warmers like this one generally go in carry-on bags, not checked bags. Check your airline's rules before you fly."
+          }
+        },
+        "q-4": {
+          "type": "question",
+          "settings": {
+            "question": "Can kids use it?",
+            "answer": "It's designed for adults. Children should only use it with adult supervision and on the low setting."
+          }
+        },
+        "q-5": {
+          "type": "question",
+          "settings": {
+            "question": "When will it arrive?",
+            "answer": "Orders ship from our US warehouse in 1–2 business days and arrive 3–5 business days later. Order by December 16 for Christmas delivery."
+          }
+        },
+        "q-6": {
+          "type": "question",
+          "settings": {
+            "question": "What's the warranty?",
+            "answer": "If it stops working within 12 months of delivery, email us and we'll replace it."
+          }
+        },
+        "q-7": {
+          "type": "question",
+          "settings": {
+            "question": "What if I don't like it?",
+            "answer": "Return it within 30 days of delivery for a full refund. Holiday orders can be returned until January 31, 2027."
+          }
+        }
+      },
+      "block_order": [
+        "q-1",
+        "q-2",
+        "q-3",
+        "q-4",
+        "q-5",
+        "q-6",
+        "q-7"
+      ]
+    },
+    "guarantee": {
+      "type": "guarantee",
+      "settings": {
+        "title": "Warm hands, or your money back",
+        "text": "30-day returns (holiday orders until January 31) plus a 12-month replacement warranty. Just email us."
+      }
+    },
+    "final": {
+      "type": "final-cta",
+      "settings": {
+        "title": "Cold season's here. Your hands don't have to know.",
+        "text": "Free US shipping, 30-day returns, and still on time for Christmas if you order by December 16.",
+        "button_label": "Get warm",
+        "disclaimer": "Contains lithium-ion batteries. Do not puncture, crush, or expose to water or temperatures above 140°F. Not for use by people with reduced sensation in the hands or while sleeping. Keep away from young children."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "benefits",
+    "how",
+    "compare",
+    "details",
+    "gift",
+    "faq",
+    "guarantee",
+    "final"
+  ]
+}

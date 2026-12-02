@@ -1,0 +1,20 @@
+:root {
+  --bg: #F2EEE5;
+  --ink: #18211D;
+  --muted: #5B635E;
+  --line: #DCD5C7;
+  --card: #FBF9F4;
+  --soft: #E8E1D2;
+  --stage: linear-gradient(160deg, #22302A 0%, #121A16 100%);
+  --accent: #E4572E;
+  --accent-strong: #B83E1A;
+  --accent-ink: #FFFFFF;
+  --accent-on-ink: #FF9B6B;
+  --font-display: 'Bricolage Grotesque';
+  --font-body: 'DM Sans';
+  --display-weight: 800;
+  --display-tracking: -0.025em;
+  --radius: 18px;
+  --radius-btn: 14px;
+}
+.rte p{margin:0 0 1em}.rte img{border-radius:14px}

@@ -1,0 +1,22 @@
+{%- liquid
+  case label
+    when '1 Hoodie'
+      if part == 'badge'
+        echo ''
+      else
+        echo 'Just for you'
+      endif
+    when '2 Hoodies'
+      if part == 'badge'
+        echo '<span class="badge">Most popular</span>'
+      else
+        echo 'Matching set for two'
+      endif
+    when '3 Hoodies'
+      if part == 'badge'
+        echo '<span class="badge">Best value</span>'
+      else
+        echo 'Movie-night crew'
+      endif
+  endcase
+-%}

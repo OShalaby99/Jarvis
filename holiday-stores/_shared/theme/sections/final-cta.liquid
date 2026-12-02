@@ -1,0 +1,19 @@
+<section class="section alt final"><div class="wrap">
+  <h2>{{ section.settings.title | escape }}</h2>
+  <p class="muted">{{ section.settings.text | escape }}</p>
+  <a class="btn" href="#buy">{{ section.settings.button_label | escape }}</a>
+  {%- if section.settings.disclaimer != blank %}<p class="disclaimer" style="margin:40px auto 0">{{ section.settings.disclaimer | escape }}</p>{% endif -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Final call to action",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer (small print)" }
+  ],
+  "presets": [{ "name": "Final call to action" }]
+}
+{% endschema %}

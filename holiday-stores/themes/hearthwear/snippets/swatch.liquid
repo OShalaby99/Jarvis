@@ -1,0 +1,16 @@
+{%- liquid
+  case name
+    when 'Oatmeal'
+      echo '#D9C7AE'
+    when 'Charcoal'
+      echo '#4A4744'
+    when 'Sage'
+      echo '#9AAB8C'
+    when 'Blush'
+      echo '#E8BFB4'
+    when 'Cocoa'
+      echo '#7A5A45'
+    else
+      echo name | handleize | remove: '-'
+  endcase
+-%}

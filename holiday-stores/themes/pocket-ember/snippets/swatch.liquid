@@ -1,0 +1,14 @@
+{%- liquid
+  case name
+    when 'Graphite'
+      echo '#3A3F3C'
+    when 'Ember'
+      echo '#E4572E'
+    when 'Frost'
+      echo '#E9ECEA'
+    when 'Pine'
+      echo '#2F5A47'
+    else
+      echo name | handleize | remove: '-'
+  endcase
+-%}

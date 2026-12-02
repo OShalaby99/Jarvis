@@ -1,0 +1,18 @@
+:root {
+  --bg: #FBF6EF;
+  --ink: #2E2620;
+  --muted: #71655B;
+  --line: #E9DED1;
+  --card: #FFFDFA;
+  --soft: #F3EADF;
+  --stage: linear-gradient(170deg, #F1E4D4 0%, #E5D2BD 100%);
+  --accent: #4F6446;
+  --accent-strong: #3E5236;
+  --accent-ink: #FFFFFF;
+  --accent-on-ink: #B9CDA9;
+  --font-display: 'Young Serif';
+  --font-body: 'Nunito Sans';
+  --display-weight: 400;
+  --radius: 28px;
+}
+.rte p{margin:0 0 1em}.rte img{border-radius:14px}

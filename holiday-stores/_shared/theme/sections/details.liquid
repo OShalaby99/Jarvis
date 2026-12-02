@@ -1,0 +1,25 @@
+{%- assign specs = section.settings.specs | newline_to_br | split: '<br />' -%}
+{%- assign inbox = section.settings.in_box | newline_to_br | split: '<br />' -%}
+<section class="section alt" id="details"><div class="wrap grid-2" style="align-items:start">
+  <div><p class="eyebrow">The details</p><h2>{{ section.settings.title | escape }}</h2><p class="muted">{{ section.settings.text | escape }}</p>
+    <table class="specs"><tbody>
+      {%- for s in specs -%}{%- assign kv = s | strip | split: '|' -%}{%- if kv.size > 1 -%}<tr><th scope="row">{{ kv[0] | strip | escape }}</th><td>{{ kv[1] | strip | escape }}</td></tr>{%- endif -%}{%- endfor -%}
+    </tbody></table>
+  </div>
+  <div><h3 style="margin-top:8px">What's in the box</h3><ul class="inbox">
+    {%- for i in inbox -%}{%- assign t = i | strip -%}{%- if t != blank %}<li>{{ t | escape }}</li>{% endif -%}{%- endfor -%}
+  </ul></div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Details & specs",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "specs", "label": "Specs (Name | value, one per line)" },
+    { "type": "textarea", "id": "in_box", "label": "In the box (one per line)" }
+  ],
+  "presets": [{ "name": "Details & specs" }]
+}
+{% endschema %}

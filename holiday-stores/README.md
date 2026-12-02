@@ -12,7 +12,34 @@ Three single-product dropshipping stores built around this season's strongest pr
 - **Per-store launch kit** (supplier spec, unit economics, discount codes, ad hooks and scripts, emails): `stores/<slug>/LAUNCH.md`
 - Mobile and policy-page screenshots: [`docs/screenshots/`](docs/screenshots)
 
-## How it's built: Shopify + Cloudflare
+## Two ways to launch: pick one per store
+
+| | **Option 1: Shopify only** | **Option 2: Shopify + Cloudflare** |
+|---|---|---|
+| Storefront | Shopify theme (`themes/<slug>.zip`) | Static site on Cloudflare Pages (`stores/<slug>/public`) |
+| Checkout, orders, payments | Shopify | Shopify |
+| Setup time | ~20 min per store | ~45 min per store |
+| Edit copy | Shopify theme editor (drag/drop sections) | `store.json` → `node build.mjs` → push |
+| Email sign-ups | Shopify customers (tagged `newsletter`) | Cloudflare KV and/or webhook |
+| Hosting cost | Included in Shopify plan | Free (Cloudflare) |
+| Best for | Simplest setup, one dashboard | Fastest pages, many ad landing-page variants, own infrastructure |
+
+Both versions look the same, use the same products, SKUs, discount codes and policies, and come from the same `store.json`. **If you're unsure, start with Option 1**; you can add the Cloudflare site later without changing anything in Shopify.
+
+### Option 1: Shopify-only theme
+
+![Shopify theme](docs/screenshots/shopify-hearthwear-desktop.png)
+
+- `themes/<slug>.zip` is a complete Online Store 2.0 theme: product landing page (home + product template), benefits, how it works, comparison, specs, gift banner, FAQ, guarantee, plus cart, collection, search, blog, page, 404, password and gift-card templates.
+- Every section is editable in the theme editor; holiday text, cutoff date and popup code live in **Theme settings → Holiday / Email popup**.
+- Checkout button replaces the cart with the chosen variant and goes straight to Shopify checkout, applying any saved discount code (`?code=` links and the popup code).
+- The email popup uses Shopify's native newsletter form, so subscribers land in **Customers** with marketing consent.
+- Validated with Shopify's official Theme Check (0 errors) and rendered in a browser with mock store data (variant picking, sold-out handling, checkout redirect, popup).
+- To use real photos instead of the illustration: upload them to the product, then tick **"Show the product's main photo"** in the Product landing section.
+
+**Steps:** create the store → run `scripts/shopify-setup.mjs` (product, variants, discount codes, policies) or import the CSV → Online Store → Themes → **Add theme → Upload zip** → `themes/<slug>.zip` → Publish. Then Payments, free shipping rate, fulfillment app and domain (steps A2, A3, A7, A10 below).
+
+## Option 2: Shopify + Cloudflare
 
 ```
  Ad (TikTok / Meta) ──▶ Cloudflare Pages storefront (fast static page, your domain)
@@ -26,7 +53,7 @@ Three single-product dropshipping stores built around this season's strongest pr
 ```
 
 - `stores/<slug>/store.json` is the single source of truth: copy, prices, bundles, colors, cutoff date, discount codes, pixels.
-- `node build.mjs` regenerates every site, its Cloudflare config and its Shopify product CSV from that file. No dependencies.
+- `node build.mjs` regenerates every Cloudflare site, its config, the Shopify product CSV and policy text from that file. `node build-theme.mjs` regenerates the Shopify themes. No dependencies.
 - `stores/<slug>/public/` is the deployable site. `stores/<slug>/functions/api/` holds `checkout.js` (cart → Shopify checkout, with a cart-permalink fallback) and `subscribe.js` (email sign-ups to Cloudflare KV and/or a webhook).
 - The Christmas countdown counts to the real shipping cutoff (Dec 16, 11:59pm ET), then switches to a gift-card message. No fake timers, no fake reviews, and compare-at prices are honest (multi-packs compared with N × the real single price).
 
@@ -51,12 +78,12 @@ Things only you can decide or provide. Everything else is done.
 2. Settings → Payments: activate **Shopify Payments** (+ Shop Pay, Apple Pay, Google Pay).
 3. Settings → Shipping: one **free** US rate ("Free tracked shipping, 4–7 business days").
 4. Add the product, either way:
-   - **Script (fastest):** create a custom app (Settings → Apps and sales channels → Develop apps) with scopes `write_products, write_discounts, read_publications, write_publications`, install it, then:
+   - **Script (fastest):** create a custom app (Settings → Apps and sales channels → Develop apps) with scopes `write_products, write_discounts, read_publications, write_publications, write_legal_policies`, install it, then:
      ```bash
      cd holiday-stores
      SHOPIFY_STORE_DOMAIN=halo-hour.myshopify.com SHOPIFY_ADMIN_TOKEN=shpat_... node scripts/shopify-setup.mjs halo-hour
      ```
-     It creates the product with all variants, SKUs and costs, publishes it to every sales channel, and creates the three discount codes. (Written for the 2026-10 Admin API; it hasn't been run against a live store yet, so watch its output.)
+     It creates the product with all variants, SKUs and costs, publishes it to every sales channel, creates the three discount codes and fills the five store policies. (Written for the 2026-10 Admin API; it hasn't been run against a live store yet, so watch its output.)
    - **Manual:** Products → Import → `stores/<slug>/shopify/products.csv`, then create the codes listed in `LAUNCH.md` under Discounts.
 5. Set the **Product category** in the product page (Shopify's taxonomy; suggested value is `product.shopifyCategory` in `store.json`) and upload photos.
 6. Install the **Headless** sales channel → Create storefront → copy the **public Storefront API token**. Make sure the product is published to Headless.
@@ -82,7 +109,8 @@ Things only you can decide or provide. Everything else is done.
 ## Commands
 
 ```bash
-node build.mjs                 # rebuild all stores (or: node build.mjs halo-hour)
+node build.mjs                 # rebuild all Cloudflare sites (or: node build.mjs halo-hour)
+node build-theme.mjs           # rebuild all Shopify themes + zips
 node scripts/economics.mjs     # unit economics / break-even ROAS per bundle
 node scripts/shopify-setup.mjs <slug> --dry-run   # preview what the Shopify script will create
 node scripts/test-functions.mjs  # test checkout/subscribe functions against a mocked Shopify

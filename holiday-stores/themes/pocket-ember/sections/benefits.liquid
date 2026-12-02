@@ -1,0 +1,32 @@
+<section class="section alt"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">{{ section.settings.eyebrow | escape }}</p><h2>{{ section.settings.title | escape }}</h2></div>
+  <div class="grid-3">
+    {%- for block in section.blocks -%}
+      <div class="card" {{ block.shopify_attributes }}><div class="ico">{% render 'icon', name: block.settings.icon %}</div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+    {%- endfor -%}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Benefits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "label": "Title" }
+  ],
+  "blocks": [{
+    "type": "benefit", "name": "Benefit",
+    "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+        {"value":"check","label":"Check"},{"value":"truck","label":"Truck"},{"value":"shield","label":"Shield"},{"value":"spark","label":"Spark"},
+        {"value":"clock","label":"Clock"},{"value":"sofa","label":"Sofa"},{"value":"battery","label":"Battery"},{"value":"flame","label":"Flame"},
+        {"value":"magnet","label":"Magnet"},{"value":"gift","label":"Gift"},{"value":"phone","label":"Phone"},{"value":"face","label":"Face"},
+        {"value":"leaf","label":"Leaf"},{"value":"wash","label":"Wash"},{"value":"pocket","label":"Pocket"}
+      ]},
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ]
+  }],
+  "presets": [{ "name": "Benefits" }]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+<section class="section" id="how"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">How it works</p><h2>{{ section.settings.title | escape }}</h2></div>
+  <div class="steps">
+    {%- for block in section.blocks -%}
+      <div class="step" {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+    {%- endfor -%}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "How it works",
+  "settings": [{ "type": "text", "id": "title", "label": "Title" }],
+  "blocks": [{ "type": "step", "name": "Step", "settings": [
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ]}],
+  "presets": [{ "name": "How it works" }]
+}
+{% endschema %}

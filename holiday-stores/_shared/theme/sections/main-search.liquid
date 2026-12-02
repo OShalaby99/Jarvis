@@ -1,0 +1,12 @@
+<div class="doc">
+  <h1>Search</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:10px;margin-bottom:24px">
+    <label class="sr" for="q">Search</label>
+    <input id="q" type="search" name="q" value="{{ search.terms | escape }}" style="flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line)">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  {%- if search.performed -%}
+    {%- for item in search.results -%}<p><a href="{{ item.url }}">{{ item.title | escape }}</a></p>{%- else -%}<p class="muted">No results for "{{ search.terms | escape }}".</p>{%- endfor -%}
+  {%- endif -%}
+</div>
+{% schema %}{ "name": "Search", "settings": [] }{% endschema %}

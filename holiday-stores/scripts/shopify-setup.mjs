@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // One-command Shopify setup for a store, using the Admin GraphQL API.
 // Creates (or updates) the product with every variant, creates the discount codes,
-// and publishes the product to all sales channels (Online Store + Headless).
+// publishes the product to all sales channels (Online Store + Headless), and fills the
+// store policies (shipping, refund, privacy, terms, contact).
 //
 // Usage:
 //   SHOPIFY_STORE_DOMAIN=halo-hour.myshopify.com \
@@ -10,7 +11,7 @@
 //
 // Get an Admin token: Shopify admin -> Settings -> Apps and sales channels -> Develop apps ->
 // Create an app -> Admin API scopes: write_products, write_discounts, write_publications,
-// read_publications -> Install -> reveal the Admin API access token (starts with shpat_).
+// read_publications, write_legal_policies -> Install -> reveal the Admin API access token (starts with shpat_).
 //
 // NOTE: written against the 2026-10 Admin API but not yet run against a live store.
 // If any step fails, the CSV in stores/<slug>/shopify/products.csv and the codes listed in
@@ -160,4 +161,25 @@ for (const d of S.discounts) {
   }
 }
 
-console.log(`\nDone. Next: set SHOPIFY_STORE_DOMAIN=${domain} and SHOPIFY_STOREFRONT_TOKEN on the Cloudflare Pages project, then deploy.`);
+// ---------------------------------------------------------------------------
+// 4) Store policies (Settings -> Policies), used by the Shopify theme and checkout
+const policies = JSON.parse(readFileSync(join(ROOT, "stores", slug, "shopify", "policies.json"), "utf8"));
+const policyTypes = { shipping: "SHIPPING_POLICY", returns: "REFUND_POLICY", privacy: "PRIVACY_POLICY", terms: "TERMS_OF_SERVICE", contact: "CONTACT_INFORMATION" };
+if (Object.values(policies).some((b) => b.includes("[FILL"))) {
+  console.log("! policies still contain [FILL: ...] placeholders: fill business details in store.json, run node build.mjs, then rerun this script");
+}
+for (const [key, type] of Object.entries(policyTypes)) {
+  try {
+    const r = await gql(
+      `mutation($p: ShopPolicyInput!) { shopPolicyUpdate(shopPolicy: $p) { shopPolicy { url } userErrors { field message } } }`,
+      { p: { type, body: policies[key] } }
+    );
+    userErrors(r.shopPolicyUpdate);
+    console.log(`✓ policy ${type}`);
+  } catch (e) {
+    console.log(`! policy ${type} not set: ${e.message}  — paste it from the Cloudflare policy page instead`);
+  }
+}
+
+console.log(`\nDone. Shopify-only: upload themes/${slug}.zip (Online Store -> Themes -> Add theme -> Upload zip) and publish it.`);
+console.log(`Cloudflare storefront: set SHOPIFY_STORE_DOMAIN=${domain} and SHOPIFY_STOREFRONT_TOKEN on the Pages project, then deploy.`);

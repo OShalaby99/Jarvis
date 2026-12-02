@@ -1,0 +1,149 @@
+{%- liquid
+  assign p = product
+  if p == blank
+    assign p = section.settings.product
+  endif
+  assign color_name = section.settings.color_option_name
+  assign color_opt = p.options_with_values | where: 'name', color_name | first
+  assign bundle_opt = p.options_with_values | where: 'name', 'Bundle' | first
+  assign current = p.selected_or_first_available_variant
+  assign default_bundle = section.settings.default_bundle | default: 1
+-%}
+
+{%- if p == blank -%}
+  <section class="section"><div class="wrap"><h2>Choose a product</h2><p class="muted">Open the theme editor and pick the product for this section.</p></div></section>
+{%- else -%}
+<section class="hero" data-landing>
+  <script type="application/json" data-product-json>
+    {
+      "handle": {{ p.handle | json }},
+      "options": {{ p.options | json }},
+      "colorOption": {{ color_name | json }},
+      "defaultBundle": {{ default_bundle | minus: 1 }},
+      "variants": [
+        {%- for v in p.variants -%}
+          {"id": {{ v.id }}, "options": {{ v.options | json }}, "price": {{ v.price }}, "available": {{ v.available | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+  <div class="wrap">
+    <div>
+      <div class="stage" data-tint>
+        {%- if section.settings.stage_tag != blank %}<span class="stage-tag">{{ section.settings.stage_tag | escape }}</span>{% endif -%}
+        {%- if section.settings.use_product_image and p.featured_image -%}
+          {{ p.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '(min-width: 900px) 50vw, 100vw', alt: p.featured_image.alt | default: p.title, style: 'width:100%;height:100%;object-fit:cover' }}
+        {%- else -%}
+          {% render 'hero-art' %}
+        {%- endif -%}
+      </div>
+      {%- assign highlights = section.settings.highlights | newline_to_br | split: '<br />' -%}
+      <div class="thumbs">
+        {%- for line in highlights -%}
+          {%- assign parts = line | strip | split: '|' -%}
+          {%- if parts.size > 1 -%}<figure><b>{{ parts[0] | strip | escape }}</b>{{ parts[1] | strip | escape }}</figure>{%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="buy" id="buy">
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1>{{ section.settings.headline | default: p.title | escape }}</h1>
+      <p class="sub">{{ section.settings.subhead | escape }}</p>
+      <div class="priceline"><span class="price" data-price>{{ current.price | money }}</span><s class="compare" data-compare></s><span class="save" data-save></span></div>
+      <p class="muted" data-per-unit style="margin:0;font-size:.9rem"></p>
+      <ul class="bullets">
+        {%- assign bullets = section.settings.bullets | newline_to_br | split: '<br />' -%}
+        {%- for b in bullets -%}{%- assign t = b | strip -%}{%- if t != blank %}<li>{{ t | escape }}</li>{% endif -%}{%- endfor -%}
+      </ul>
+
+      {%- if color_opt -%}
+      <div class="field"><div class="field-label">{{ color_name | escape }} <span data-color-name>{{ color_opt.values.first | escape }}</span></div>
+        <div class="swatches" role="radiogroup" aria-label="{{ color_name | escape }}">
+          {%- for val in color_opt.values -%}
+            <button type="button" class="swatch{% if forloop.first %} is-active{% endif %}" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ val | escape }}" data-color="{{ val | escape }}" style="background:{% render 'swatch', name: val %}"></button>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      {%- if bundle_opt -%}
+      <div class="field"><div class="field-label">{{ section.settings.bundle_label | escape }}</div>
+        <div class="bundles" role="radiogroup" aria-label="{{ section.settings.bundle_label | escape }}">
+          {%- for val in bundle_opt.values -%}
+            {%- liquid
+              assign bv = nil
+              for v in p.variants
+                if v.options contains val
+                  if color_opt == blank or v.options contains color_opt.values.first
+                    assign bv = v
+                    break
+                  endif
+                endif
+              endfor
+              assign qty = val | split: ' ' | first | plus: 0
+              if qty < 1
+                assign qty = 1
+              endif
+              assign active = false
+              if forloop.index == default_bundle
+                assign active = true
+              endif
+            -%}
+            <button type="button" class="bundle{% if active %} is-active{% endif %}" role="radio" aria-checked="{{ active }}" data-bundle="{{ val | escape }}" data-qty="{{ qty }}">
+              {% render 'bundle-meta', label: val, part: 'badge' %}
+              <span class="dot" aria-hidden="true"></span>
+              <span><b>{{ val | escape }}</b><small data-bundle-note>{% render 'bundle-meta', label: val, part: 'note' %}</small></span>
+              <span class="amt"><span data-bundle-price>{{ bv.price | money }}</span><s data-bundle-compare>{% if bv.compare_at_price > bv.price %}{{ bv.compare_at_price | money }}{% endif %}</s></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <p class="code-applied" data-active-code hidden>Code <b data-active-code-text></b> will be applied at checkout.</p>
+      <form action="{{ routes.cart_add_url }}" method="post" class="cta" data-buy-form>
+        <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+        <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="return_to" value="/checkout">
+        <button class="btn btn-block" type="submit" data-checkout>{{ section.settings.cta_label | escape }} — <span data-price>{{ current.price | money }}</span></button>
+      </form>
+      <p class="checkout-msg" id="checkout-msg" role="alert" hidden></p>
+      <div class="ship">{% render 'icon', name: 'truck' %}<span><b>{{ settings.shipping_headline | escape }}</b><br><span data-countdown>{{ settings.cutoff_human | escape }}</span></span></div>
+      <div class="trust">
+        <div><b>Free shipping</b>US, tracked</div>
+        <div><b>{{ settings.return_days }}-day returns</b>Gifts until {{ settings.holiday_return_short | escape }}</div>
+        <div><b>Secure checkout</b>Powered by Shopify</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sticky" id="sticky">
+  <div class="meta"><b data-price>{{ current.price | money }}</b><span data-bundle-label></span></div>
+  <button class="btn" type="button" data-sticky-buy>{{ section.settings.sticky_cta | default: section.settings.cta_label | escape }}</button>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product landing",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product (used on the home page)" },
+    { "type": "checkbox", "id": "use_product_image", "label": "Show the product's main photo instead of the illustration", "default": false },
+    { "type": "text", "id": "stage_tag", "label": "Image tag" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "headline", "label": "Headline" },
+    { "type": "textarea", "id": "subhead", "label": "Subheading" },
+    { "type": "textarea", "id": "bullets", "label": "Bullet points (one per line)" },
+    { "type": "textarea", "id": "highlights", "label": "Highlights under the image (Title | text, one per line)" },
+    { "type": "text", "id": "color_option_name", "label": "Color option name", "default": "Color" },
+    { "type": "text", "id": "bundle_label", "label": "Bundle picker label", "default": "Choose your bundle" },
+    { "type": "range", "id": "default_bundle", "label": "Pre-selected bundle", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Buy now" },
+    { "type": "text", "id": "sticky_cta", "label": "Mobile sticky button label" }
+  ],
+  "presets": [{ "name": "Product landing" }]
+}
+{% endschema %}
