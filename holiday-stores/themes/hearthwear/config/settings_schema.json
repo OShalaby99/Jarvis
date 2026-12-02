@@ -10,38 +10,112 @@
   {
     "name": "Holiday",
     "settings": [
-      { "type": "text", "id": "store_slug", "label": "Store ID (internal)" },
-      { "type": "text", "id": "announcement_text", "label": "Announcement bar text" },
-      { "type": "text", "id": "cutoff_iso", "label": "Christmas order-by cutoff (ISO date, e.g. 2026-12-16T23:59:00-05:00)" },
-      { "type": "text", "id": "cutoff_human", "label": "Cutoff, as shown to shoppers" },
-      { "type": "text", "id": "before_cutoff_note", "label": "Countdown text before the cutoff ({time} is replaced)" },
-      { "type": "text", "id": "after_cutoff_note", "label": "Text after the cutoff" },
-      { "type": "text", "id": "shipping_headline", "label": "Shipping headline" },
-      { "type": "number", "id": "return_days", "label": "Return window (days)", "default": 30 },
-      { "type": "text", "id": "holiday_return_short", "label": "Holiday returns until (short)" }
+      {
+        "type": "text",
+        "id": "store_slug",
+        "label": "Store ID (internal)"
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name shown on the storefront (defaults to the store name)"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement bar text"
+      },
+      {
+        "type": "text",
+        "id": "cutoff_iso",
+        "label": "Christmas order-by cutoff (ISO date, e.g. 2026-12-16T23:59:00-05:00)"
+      },
+      {
+        "type": "text",
+        "id": "cutoff_human",
+        "label": "Cutoff, as shown to shoppers"
+      },
+      {
+        "type": "text",
+        "id": "before_cutoff_note",
+        "label": "Countdown text before the cutoff ({time} is replaced)"
+      },
+      {
+        "type": "text",
+        "id": "after_cutoff_note",
+        "label": "Text after the cutoff"
+      },
+      {
+        "type": "text",
+        "id": "shipping_headline",
+        "label": "Shipping headline"
+      },
+      {
+        "type": "number",
+        "id": "return_days",
+        "label": "Return window (days)",
+        "default": 30
+      },
+      {
+        "type": "text",
+        "id": "holiday_return_short",
+        "label": "Holiday returns until (short)"
+      }
     ]
   },
   {
     "name": "Email popup",
     "settings": [
-      { "type": "text", "id": "email_code", "label": "Discount code revealed after sign-up" },
-      { "type": "text", "id": "email_offer", "label": "Offer (e.g. 10% off)" },
-      { "type": "text", "id": "popup_eyebrow", "label": "Eyebrow" },
-      { "type": "text", "id": "popup_title", "label": "Title" },
-      { "type": "textarea", "id": "popup_text", "label": "Text" }
+      {
+        "type": "text",
+        "id": "email_code",
+        "label": "Discount code revealed after sign-up"
+      },
+      {
+        "type": "text",
+        "id": "email_offer",
+        "label": "Offer (e.g. 10% off)"
+      },
+      {
+        "type": "text",
+        "id": "popup_eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "type": "text",
+        "id": "popup_title",
+        "label": "Title"
+      },
+      {
+        "type": "textarea",
+        "id": "popup_text",
+        "label": "Text"
+      }
     ]
   },
   {
     "name": "Footer",
     "settings": [
-      { "type": "text", "id": "footer_blurb", "label": "Footer blurb" },
-      { "type": "text", "id": "support_email", "label": "Support email" }
+      {
+        "type": "text",
+        "id": "footer_blurb",
+        "label": "Footer blurb"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email"
+      }
     ]
   },
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "theme_color", "label": "Browser theme color" }
+      {
+        "type": "color",
+        "id": "theme_color",
+        "label": "Browser theme color"
+      }
     ]
   }
 ]

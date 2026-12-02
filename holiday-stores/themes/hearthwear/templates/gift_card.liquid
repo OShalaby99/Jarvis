@@ -3,7 +3,7 @@
 <html lang="{{ request.locale.iso_code }}">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Your {{ shop.name }} gift card</title>
+  <title>Your {{ settings.brand_name | default: shop.name }} gift card</title>
   {% render 'fonts' %}
   {{ 'base.css' | asset_url | stylesheet_tag }}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
@@ -11,13 +11,13 @@
 </head>
 <body>
   <div class="doc" style="text-align:center">
-    <p class="eyebrow">{{ shop.name | escape }}</p>
+    <p class="eyebrow">{{ settings.brand_name | default: shop.name | escape }}</p>
     <h1>A gift for you: {{ gift_card.initial_value | money }}</h1>
     {%- if gift_card.expired or gift_card.enabled == false %}<p>This gift card is no longer active.</p>{% endif -%}
     <p class="muted">Balance: {{ gift_card.balance | money }}</p>
     <div class="codebox"><span>{{ gift_card.code | format_code }}</span></div>
     {%- if gift_card.pass_url %}<p><a href="{{ gift_card.pass_url }}">Add to Apple Wallet</a></p>{% endif -%}
-    <p><a class="btn" href="{{ shop.url }}">Shop {{ shop.name | escape }}</a> <button class="btn" type="button" onclick="window.print()">Print</button></p>
+    <p><a class="btn" href="{{ shop.url }}">Shop {{ settings.brand_name | default: shop.name | escape }}</a> <button class="btn" type="button" onclick="window.print()">Print</button></p>
   </div>
 </body>
 </html>

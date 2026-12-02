@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+  <title>{{ page_title }}{% assign brand = settings.brand_name | default: shop.name %}{% unless page_title contains brand %} — {{ brand }}{% endunless %}</title>
   {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
   <meta name="theme-color" content="{{ settings.theme_color }}">
-  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  <meta property="og:site_name" content="{{ settings.brand_name | default: shop.name | escape }}">
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:url" content="{{ canonical_url }}">
   {%- if page_description %}<meta property="og:description" content="{{ page_description | escape }}">{% endif %}

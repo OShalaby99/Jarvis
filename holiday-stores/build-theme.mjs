@@ -136,6 +136,7 @@ function buildTheme(slug) {
       {
         current: {
           store_slug: S.slug,
+          brand_name: S.brand,
           announcement_text: S.announcement,
           cutoff_iso: S.cutoff,
           cutoff_human: S.cutoffHuman,

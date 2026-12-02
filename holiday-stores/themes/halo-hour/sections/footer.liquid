@@ -1,6 +1,6 @@
 <footer class="footer"><div class="wrap">
   <div>
-    <a class="logo" href="{{ routes.root_url }}">{% render 'logo' %}<span>{{ shop.name | escape }}</span></a>
+    <a class="logo" href="{{ routes.root_url }}">{% render 'logo' %}<span>{{ settings.brand_name | default: shop.name | escape }}</span></a>
     <p>{{ settings.footer_blurb | escape }}</p>
     {%- if settings.support_email != blank -%}
       <p>Questions? <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a></p>
@@ -17,7 +17,7 @@
     {%- if shop.terms_of_service %}<li><a href="{{ shop.terms_of_service.url }}">Terms of service</a></li>{% endif -%}
   </ul></div>
 </div>
-<div class="wrap" style="display:block;margin-top:28px;font-size:.8rem">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ powered_by_link }}</div>
+<div class="wrap" style="display:block;margin-top:28px;font-size:.8rem">© {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name | escape }}. {{ powered_by_link }}</div>
 </footer>
 
 {% schema %}

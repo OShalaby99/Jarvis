@@ -1,5 +1,5 @@
 <header class="header"><div class="wrap">
-  <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">{% render 'logo' %}<span>{{ shop.name | escape }}</span></a>
+  <a class="logo" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }} home">{% render 'logo' %}<span>{{ settings.brand_name | default: shop.name | escape }}</span></a>
   <nav class="nav" aria-label="Main">
     {%- if template.name == 'index' or template.name == 'product' -%}
       <a href="#how">How it works</a><a href="#details">Details</a><a href="#faq">FAQ</a>

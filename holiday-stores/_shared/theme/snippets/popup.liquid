@@ -18,7 +18,7 @@
           <input type="hidden" name="contact[tags]" value="newsletter,popup">
           <label class="sr" for="pop-email">Email</label>
           <input id="pop-email" name="contact[email]" type="email" autocomplete="email" placeholder="you@example.com" required>
-          <p class="consent" style="text-align:left;font-size:.78rem;color:var(--muted);margin:4px 0 14px">By signing up you agree to receive marketing emails from {{ shop.name | escape }}. Unsubscribe any time.{% if shop.privacy_policy %} See our <a href="{{ shop.privacy_policy.url }}">privacy policy</a>.{% endif %}</p>
+          <p class="consent" style="text-align:left;font-size:.78rem;color:var(--muted);margin:4px 0 14px">By signing up you agree to receive marketing emails from {{ settings.brand_name | default: shop.name | escape }}. Unsubscribe any time.{% if shop.privacy_policy %} See our <a href="{{ shop.privacy_policy.url }}">privacy policy</a>.{% endif %}</p>
           <button class="btn btn-block" type="submit">Unlock {{ settings.email_offer | escape }}</button>
           {%- if form.errors %}<p class="popup-error" data-popup-error>{{ form.errors.translated_fields.email | default: 'Email' }} {{ form.errors.messages.email | default: 'could not be saved.' }}</p>{% endif -%}
           <button class="muted" type="button" data-close style="background:none;border:0;margin-top:12px;font-size:.85rem;text-decoration:underline">No thanks</button>
