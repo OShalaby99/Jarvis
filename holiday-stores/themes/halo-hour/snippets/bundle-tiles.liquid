@@ -1,0 +1,21 @@
+{%- assign active = false -%}{%- if default_bundle == 1 -%}{%- assign active = true -%}{%- endif -%}
+<button type="button" class="bundle{% if active %} is-active{% endif %}" role="radio" aria-checked="{{ active }}" data-bundle="1 Mask" data-qty="1" data-tier-price="8900">
+  
+  <span class="dot" aria-hidden="true"></span>
+  <span><b>1 Mask</b><small>For your nightly ritual</small></span>
+  <span class="amt"><span data-bundle-price>{{ 8900 | money }}</span><s data-bundle-compare></s></span>
+</button>
+{%- assign active = false -%}{%- if default_bundle == 2 -%}{%- assign active = true -%}{%- endif -%}
+<button type="button" class="bundle{% if active %} is-active{% endif %}" role="radio" aria-checked="{{ active }}" data-bundle="2 Masks" data-qty="2" data-tier-price="14900">
+  <span class="badge">Most gifted</span>
+  <span class="dot" aria-hidden="true"></span>
+  <span><b>2 Masks</b><small>Keep one, gift one</small></span>
+  <span class="amt"><span data-bundle-price>{{ 14900 | money }}</span><s data-bundle-compare>{{ unit_price | times: 2 | money }}</s></span>
+</button>
+{%- assign active = false -%}{%- if default_bundle == 3 -%}{%- assign active = true -%}{%- endif -%}
+<button type="button" class="bundle{% if active %} is-active{% endif %}" role="radio" aria-checked="{{ active }}" data-bundle="3 Masks" data-qty="3" data-tier-price="19900">
+  <span class="badge">Best value</span>
+  <span class="dot" aria-hidden="true"></span>
+  <span><b>3 Masks</b><small>Sisters, moms, best friends</small></span>
+  <span class="amt"><span data-bundle-price>{{ 19900 | money }}</span><s data-bundle-compare>{{ unit_price | times: 3 | money }}</s></span>
+</button>

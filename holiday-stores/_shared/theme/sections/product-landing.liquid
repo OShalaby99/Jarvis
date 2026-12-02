@@ -108,12 +108,19 @@
           {%- endfor -%}
         </div>
       </div>
+      {%- else -%}
+      {%- comment -%} Quantity tiers: one variant per color, bundle savings come from automatic discounts {%- endcomment -%}
+      <div class="field"><div class="field-label">{{ section.settings.bundle_label | escape }}</div>
+        <div class="bundles" role="radiogroup" aria-label="{{ section.settings.bundle_label | escape }}" data-tier-mode>
+          {% render 'bundle-tiles', default_bundle: default_bundle, unit_price: current.price %}
+        </div>
+      </div>
       {%- endif -%}
 
       <p class="code-applied" data-active-code hidden>Code <b data-active-code-text></b> will be applied at checkout.</p>
       <form action="{{ routes.cart_add_url }}" method="post" class="cta" data-buy-form>
         <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
-        <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="quantity" value="1" data-qty-input>
         <input type="hidden" name="return_to" value="/checkout">
         <button class="btn btn-block" type="submit" data-checkout>{{ section.settings.cta_label | escape }} — <span data-price>{{ current.price | money }}</span></button>
       </form>

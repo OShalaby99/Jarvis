@@ -62,6 +62,23 @@ function buildTheme(slug) {
       .join("\n")}\n  endcase\n-%}`
   );
 
+  // Quantity-tier bundle buttons (one variant per color; savings via automatic discounts)
+  snip(
+    "bundle-tiles",
+    P.bundles
+      .map((b, i) => {
+        const cents = Math.round(b.price * 100);
+        return `{%- assign active = false -%}{%- if default_bundle == ${i + 1} -%}{%- assign active = true -%}{%- endif -%}
+<button type="button" class="bundle{% if active %} is-active{% endif %}" role="radio" aria-checked="{{ active }}" data-bundle="${b.label.replace(/"/g, "&quot;")}" data-qty="${b.qty}" data-tier-price="${cents}">
+  ${b.badge ? `<span class="badge">${b.badge}</span>` : ""}
+  <span class="dot" aria-hidden="true"></span>
+  <span><b>${b.label}</b><small>${b.note || ""}</small></span>
+  <span class="amt"><span data-bundle-price>{{ ${cents} | money }}</span><s data-bundle-compare>${b.qty > 1 ? `{{ unit_price | times: ${b.qty} | money }}` : ""}</s></span>
+</button>`;
+      })
+      .join("\n")
+  );
+
   // Templates: home page and product page share the same landing layout
   const sections = (withProduct) => {
     const s = {

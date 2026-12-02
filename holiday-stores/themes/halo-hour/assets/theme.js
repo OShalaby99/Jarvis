@@ -55,29 +55,43 @@
     };
     var singleTile = tiles.filter(function (t) { return t.getAttribute("data-qty") === "1"; })[0];
 
+    // Tier mode: one variant per color; a bundle is a quantity, and its price comes from an automatic discount.
+    var tierMode = bundleIdx < 0 && !!$("[data-tier-mode]", landing);
+    state.qty = 1;
+
     var render = function () {
       var v = findVariant(state.color, state.bundle) || P.variants[0];
       var tile = tiles.filter(function (t) { return t.getAttribute("data-bundle") === state.bundle; })[0];
       var qty = tile ? parseInt(tile.getAttribute("data-qty"), 10) || 1 : 1;
-      var single = singleTile ? findVariant(state.color, singleTile.getAttribute("data-bundle")) : null;
-      var full = single ? single.price * qty : v.price;
-      var save = full - v.price;
+      var single = tierMode ? v : singleTile ? findVariant(state.color, singleTile.getAttribute("data-bundle")) : null;
+      var price = tierMode && tile ? parseInt(tile.getAttribute("data-tier-price"), 10) || v.price * qty : v.price;
+      var full = single ? single.price * qty : price;
+      var save = full - price;
+      state.qty = tierMode ? qty : 1;
 
-      $$("[data-price]").forEach(function (el) { el.textContent = money(v.price); });
+      $$("[data-price]").forEach(function (el) { el.textContent = money(price); });
       $$("[data-compare]").forEach(function (el) { el.textContent = save > 0 ? money(full) : ""; el.hidden = !(save > 0); });
       $$("[data-save]").forEach(function (el) {
         el.textContent = save > 0 ? "You save " + money(save) + " (" + Math.round((save / full) * 100) + "%)" : "Free shipping included";
       });
-      $$("[data-per-unit]").forEach(function (el) { el.textContent = qty > 1 ? money(Math.round(v.price / qty)) + " each" : ""; });
+      $$("[data-per-unit]").forEach(function (el) { el.textContent = qty > 1 ? money(Math.round(price / qty)) + " each" : ""; });
       $$("[data-bundle-label]").forEach(function (el) { el.textContent = state.bundle || ""; });
       $$("[data-variant-id]").forEach(function (el) { el.value = v.id; });
+      $$("[data-qty-input]").forEach(function (el) { el.value = state.qty; });
 
       tiles.forEach(function (t) {
         var on = t.getAttribute("data-bundle") === state.bundle;
         t.classList.toggle("is-active", on);
         t.setAttribute("aria-checked", on ? "true" : "false");
-        var tv = findVariant(state.color, t.getAttribute("data-bundle"));
         var tq = parseInt(t.getAttribute("data-qty"), 10) || 1;
+        if (tierMode) {
+          var tp = parseInt(t.getAttribute("data-tier-price"), 10) || v.price * tq;
+          $("[data-bundle-price]", t).textContent = money(tp);
+          $("[data-bundle-compare]", t).textContent = v.price * tq > tp ? money(v.price * tq) : "";
+          t.disabled = !v.available;
+          return;
+        }
+        var tv = findVariant(state.color, t.getAttribute("data-bundle"));
         if (tv) {
           $("[data-bundle-price]", t).textContent = money(tv.price);
           var tFull = single ? single.price * tq : tv.price;
@@ -125,7 +139,7 @@
           return fetch("/cart/add.js", {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ items: [{ id: v.id, quantity: 1 }] }),
+            body: JSON.stringify({ items: [{ id: v.id, quantity: state.qty || 1 }] }),
           });
         })
         .then(function (r) { if (!r.ok) throw new Error("add"); location.href = dest; })
