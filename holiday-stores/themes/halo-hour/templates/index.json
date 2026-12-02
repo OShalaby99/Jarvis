@@ -4,13 +4,13 @@
       "type": "product-landing",
       "settings": {
         "product": "halo-hour-led-light-therapy-mask",
-        "use_product_image": false,
-        "stage_tag": "Cordless · USB-C",
+        "use_product_image": true,
+        "stage_tag": "Rechargeable · 7 colors",
         "eyebrow": "The at-home LED facial",
         "headline": "Ten minutes of red light. A whole lot of glow.",
-        "subhead": "A flexible, cordless LED mask with red, near-infrared and blue light — the same kind of light used in salon facials, for a fraction of the price of one appointment.",
-        "bullets": "Red (630nm), near-infrared (850nm) and blue (415nm) light modes\nSoft silicone that hugs your face — no hard shell, no cord\n10-minute sessions with auto shut-off; charges by USB-C\nFree US shipping, 30-day returns (gifts until Jan 31)",
-        "highlights": "10 min | a session, then it switches itself off\n3 lights | red, near-infrared and blue modes\nCordless | wear it while you read or wind down",
+        "subhead": "A soft silicone LED mask with red, near-infrared and five more light colors — the same kind of light used in salon facials, for a fraction of the price of one appointment.",
+        "bullets": "Red (630nm) and near-infrared (850nm) light, plus 5 more colors\nSoft, flexible silicone that contours to your face\nRechargeable handheld controller — no wall plug during sessions\nFree US shipping, 30-day returns (gifts until Jan 31)",
+        "highlights": "10 min | a session, 3–5 times a week\n7 colors | including red and near-infrared\nSilicone | soft and flexible, not a hard shell",
         "color_option_name": "Color",
         "bundle_label": "Choose your set",
         "default_bundle": 2,
@@ -46,7 +46,7 @@
           "settings": {
             "icon": "gift",
             "title": "The gift that gets used",
-            "text": "At-home beauty devices were among the top sellers of Black Friday 2026. This one comes ready to wrap in its own pouch."
+            "text": "At-home beauty devices were among the top sellers of Black Friday 2026 — and this is one gift that gets used every week."
           }
         }
       },
@@ -96,7 +96,7 @@
         "eyebrow": "The math",
         "title": "One mask vs. salon LED facials",
         "columns": " | Halo Hour | Salon LED facial | Premium-brand masks",
-        "rows": "Price | $89 once | $75–$150 per visit | $300–$600\nSessions | Unlimited, at home | One per appointment | Unlimited\nCordless | Yes | — | Varies\n30-day returns | Yes | — | Varies",
+        "rows": "Price | $89 once | $75–$150 per visit | $300–$600\nSessions | Unlimited, at home | One per appointment | Unlimited\nRechargeable | Yes | — | Varies\n30-day returns | Yes | — | Varies",
         "note": "Salon and premium-mask prices are typical US ranges as of late 2026 and vary by location and retailer."
       }
     },
@@ -104,17 +104,17 @@
       "type": "details",
       "settings": {
         "title": "Made to be worn, not shelved",
-        "text": "A soft silicone mask that bends to your face, with LEDs spread evenly across forehead, cheeks and chin.",
-        "specs": "Light modes | Red 630nm · Near-infrared 850nm · Blue 415nm · Red + NIR combo\nSession | 10 minutes with automatic shut-off\nMaterial | Medical-grade flexible silicone, adjustable strap\nPower | Rechargeable battery via USB-C, wireless while in use\nBattery | About 6–8 sessions per charge\nFit | One size, adjustable head strap; eye openings\nWeight | About 200 g (mask only)",
-        "in_box": "Halo Hour LED mask with remote controller\nAdjustable head strap\nUSB-C charging cable\nSoft travel pouch\nQuick-start guide and safety information"
+        "text": "A soft silicone mask that bends to your face, with LEDs spread across forehead, cheeks and chin, and a handheld controller to switch colors.",
+        "specs": "Light colors | 7, including red (630nm) and near-infrared (850nm)\nSessions | 10 minutes, 3–5 times a week recommended\nMaterial | Soft, flexible silicone with adjustable head strap\nPower | Rechargeable handheld controller\nColor | Black\nPackage size | About 12.2 × 8.7 × 1.2 in\nShipping weight | About 1.5 lb",
+        "in_box": "Halo Hour LED mask (black)\nHandheld controller\nAdjustable head strap\nCharging cable\nInstructions and safety information"
       }
     },
     "gift": {
       "type": "gift",
       "settings": {
-        "title": "Wrapped, tracked and returnable until January 31",
+        "title": "Tracked, fast, and returnable until January 31",
         "text": "Buying for someone? Add a gift note at checkout and we'll leave prices off the packing slip.",
-        "points": "Arrives in a gift-ready box with travel pouch\nGift note option at checkout\nExtended returns on holiday orders until Jan 31\nOrder by Dec 16 for Christmas delivery"
+        "points": "Ships from our US warehouse in 3–5 business days\nGift note option at checkout\nExtended returns on holiday orders until Jan 31\nOrder by Dec 16 for Christmas delivery"
       }
     },
     "faq": {
@@ -148,14 +148,14 @@
           "type": "question",
           "settings": {
             "question": "Does it get hot?",
-            "answer": "No. LED light therapy doesn't use heat; the mask may feel slightly warm at most."
+            "answer": "No. LED light therapy doesn't use heat; at most the mask may feel slightly warm."
           }
         },
         "q-5": {
           "type": "question",
           "settings": {
-            "question": "How long does the battery last?",
-            "answer": "About 6–8 ten-minute sessions per charge. A full charge takes around 2–3 hours via USB-C."
+            "question": "Does it need to be plugged in?",
+            "answer": "No. The mask connects to a small handheld controller with a rechargeable battery, so you can relax on the sofa without a wall plug. Charge the controller before your first session."
           }
         },
         "q-6": {

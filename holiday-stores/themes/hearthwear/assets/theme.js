@@ -159,6 +159,17 @@
   tick();
   setInterval(tick, 30000);
 
+  // ---------- Photo gallery ----------
+  var stageImg = $("[data-stage-img]");
+  $$("[data-gallery-src]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!stageImg) return;
+      stageImg.srcset = "";
+      stageImg.src = b.getAttribute("data-gallery-src");
+      $$(".gallery-thumb").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+    });
+  });
+
   // ---------- Email popup (Shopify customer form) ----------
   var pop = $("#popup");
   var openPop = function () { if (pop && !pop.open) { if (pop.showModal) pop.showModal(); else pop.setAttribute("open", ""); } };

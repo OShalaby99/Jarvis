@@ -1,5 +1,13 @@
 # Halo Hour launch kit: LED light therapy mask
 
+## 0. Chosen supplier (set up Dec 2, 2026)
+
+- **CJdropshipping product** `1925369449174839297`: "7 Color Cordless LED Face Mask For Wrinkle & Acne Reducing - Black", variant SKU `CJMB238234401AZ` (vid `1925369449250336769`)
+- **Ships from CJ's US warehouse**, free shipping, 3–5 business days. Cost **$34.14** landed.
+- **US stock at setup: 68 units.** That's roughly 30–60 orders depending on bundle mix. Check stock daily once ads run; the backup is CJ `1783401290169589760` (silicone mask, US stock 41, vaguer specs).
+- Photos used: 3 clean product shots. The supplier's before/after and "clinically proven 70/80/75%" images were deliberately **not** used (unsubstantiated claims; ad platforms reject them).
+- To do in the CJ app: connect our Shopify product to this CJ product: `HH-MASK-1` → 1 unit, `HH-MASK-2` → 2 units, `HH-MASK-3` → 3 units.
+
 ## 1. Supplier spec (what to buy)
 
 Search terms (CJ Dropshipping US warehouse, AutoDS, Spocket, DSers "US"): `flexible silicone LED face mask red light near infrared`, `wireless LED mask 630nm 850nm`.

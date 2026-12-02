@@ -69,7 +69,7 @@ function buildTheme(slug) {
         type: "product-landing",
         settings: {
           ...(withProduct ? { product: P.handle } : {}),
-          use_product_image: false,
+          use_product_image: Boolean(S.useProductImage),
           stage_tag: S.stageTag,
           eyebrow: S.eyebrow,
           headline: S.headline,
