@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Payment — TheViralZone</title>
+<meta name="description" content="Payment result.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="i18n.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F5F2EC">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-left">
+      <a href="index.html" class="nav-link home-btn"><span aria-hidden="true">⌂</span> Home</a>
+      <a href="index.html" class="logo" data-noi18n aria-label="TheViralZone home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M34.52 52.00L49.09 20.89L44.74 18.85L29.22 52.00Z" fill="#FF5B1F"/><path d="M52.00 9.00L53.73 24.17L39.24 17.38Z" fill="#FF5B1F"/><path d="M8.10 13.89L22.83 52.00L34.08 52.00L17.90 10.11Z" fill="currentColor"/><path d="M6.00 9.50L21.00 9.50L21.00 13.00L6.00 13.00Z" fill="currentColor"/></svg><span class="logo-word">The<em>Viral</em>Zone</span></a>
+    </div>
+    <nav class="links" aria-label="Main">
+      <a href="websites-that-sell.html" class="nav-link">Websites That Sell</a>
+      <a href="campaigns-that-convert.html" class="nav-link">Campaigns That Convert</a>
+      <a href="get-a-quote.html" class="nav-link">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section page-hero">
+    <div class="wrap">
+      <p class="tag" id="pr-tag">PAYMENT</p>
+      <h1 id="pr-title">Checking your <em>payment</em>…</h1>
+      <p class="lead" id="pr-msg"></p>
+      <p class="fine" id="pr-ref"></p>
+      <div class="cta-row" id="pr-actions">
+        <a class="btn" href="https://wa.me/201028060467?text=Hi%20TheViralZone%2C%20I%20just%20paid%20my%20deposit" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        <a class="btn btn-ghost" href="index.html">Back to home</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M34.52 52.00L49.09 20.89L44.74 18.85L29.22 52.00Z" fill="#FF5B1F"/><path d="M52.00 9.00L53.73 24.17L39.24 17.38Z" fill="#FF5B1F"/><path d="M8.10 13.89L22.83 52.00L34.08 52.00L17.90 10.11Z" fill="currentColor"/><path d="M6.00 9.50L21.00 9.50L21.00 13.00L6.00 13.00Z" fill="currentColor"/></svg><span class="logo-word">The<em>Viral</em>Zone</span></span>
+    <span class="muted">Websites · Campaigns · Content · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:realomarmohamed@gmail.com">Email us</a></span>
+    <a class="lounge" href="manage.html">Manage</a>
+  </div>
+</footer>
+<script>
+// Paymob sends the visitor back here with the result in the address. The server checks Paymob's signature
+// (HMAC) before the order is marked paid in the CRM; this page shows the outcome.
+(function(){var q=new URLSearchParams(location.search),t=document.getElementById("pr-title"),m=document.getElementById("pr-msg"),r=document.getElementById("pr-ref");
+function show(state){
+  if(state==="paid"){t.innerHTML="Payment <em>received</em>. Thank you!";
+    m.textContent="Your deposit went through. We'll message you within 24 hours to book your kickoff call. A receipt is on its way to your email.";
+    try{window.TVZCart?TVZCart.set([]):localStorage.removeItem("tvz-cart")}catch(e){}}
+  else if(state==="pending"){t.innerHTML="Payment <em>pending</em>.";m.textContent="Your bank is still processing the payment. You'll get an email as soon as it's confirmed."}
+  else if(state==="failed"){t.innerHTML="Payment <em>didn't go through</em>.";
+    m.textContent="Nothing was charged. You can try again from your cart, or message us and we'll help.";
+    document.getElementById("pr-actions").insertAdjacentHTML("afterbegin",'<a class="btn" href="get-a-quote.html#cart">Back to cart</a>')}
+  else{t.innerHTML="No payment <em>found</em>.";m.textContent="Open your cart to check out."}}
+var id=q.get("id")||q.get("order");if(id){r.textContent="";r.append("Payment reference:"," "+id)}
+if(!q.has("success")){show("none");return}
+var claimed=q.get("success")==="true"?"paid":q.get("pending")==="true"?"pending":"failed";
+fetch("/api/payment/confirm"+location.search).then(function(x){return x.json().then(function(d){return{ok:x.ok,d:d}})})
+  .then(function(res){show(res.ok&&res.d.status?(res.d.status==="paid"?"paid":res.d.status==="pending"?"pending":"failed"):claimed)})
+  .catch(function(){show(claimed)});})();
+</script>
+<script src="cart.js"></script>
+<script src="track.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

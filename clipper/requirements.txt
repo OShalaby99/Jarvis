@@ -1,0 +1,9 @@
+faster-whisper>=1.1
+yt-dlp>=2025.1.1
+opencv-python-headless>=4.9,<5
+flask>=3.0
+google-api-python-client>=2.120
+google-auth-oauthlib>=1.2
+requests>=2.31
+pyyaml>=6.0
+tzdata>=2024.1

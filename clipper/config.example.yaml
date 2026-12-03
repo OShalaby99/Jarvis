@@ -1,0 +1,60 @@
+# TheViralZone Clipper settings.
+# Copy this file to config.yaml and edit it. Lines starting with # are notes.
+
+# ---------------------------------------------------------------- campaigns
+# One block per Whop / Content Rewards campaign you join.
+campaigns:
+  - name: Example Podcast Campaign            # any name you like
+    whop_url: https://whop.com/                # the campaign page, so you can find it again
+    sources:                                   # source videos the campaign gives you
+      - https://www.youtube.com/watch?v=VIDEO_ID   # YouTube / Google Drive / direct links, or
+      # - C:\Users\you\Videos\episode-12.mp4       # a file on your PC
+    clips_needed: 4                            # clips per platform
+    candidates: 8                              # drafts to make, so you can pick the best 4
+    caption_must_include: ""                   # text the campaign requires, e.g. "@creator #ad"
+    hashtags: ["#podcast", "#fyp", "#viral"]
+    rules: >-                                  # campaign rules the AI must follow when picking clips
+      Keep the creator's name visible. No copyrighted music. Clips 15-60 seconds.
+
+# ---------------------------------------------------------------- posting schedule
+schedule:
+  timezone: America/New_York        # US Eastern; 21:00 ET is 18:00 Pacific
+  slots: ["12:30", "16:00", "19:30", "21:30"]   # US peak windows for short-form video
+  max_per_platform_per_day: 4
+  min_gap_minutes: 150              # spacing between two posts on the same platform
+
+# ---------------------------------------------------------------- platforms
+# mode: auto   = posts by itself through the platform's official API
+#       assist = at the scheduled time, hands you the file and caption to post or schedule yourself
+#       off    = don't post there
+platforms:
+  instagram:
+    mode: auto
+  youtube:
+    mode: assist      # switch to auto once Google approves your YouTube API audit
+    privacy: public
+  tiktok:
+    mode: assist      # assist until TikTok approves your app, then auto. (inbox = sends to TikTok drafts)
+
+# ---------------------------------------------------------------- AI and editing
+whisper:
+  model: small        # small fits the GTX 1050; use base if transcription is too slow
+  device: auto        # auto = graphics card if it works, otherwise processor
+language: en
+
+llm:
+  base_url: https://openrouter.ai/api/v1
+  model: google/gemma-4-31b-it:free               # free model on OpenRouter
+  fallback_models: ["nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free"]
+  # If these stop working, the clipper automatically tries other free models.
+  api_key_env: OPENROUTER_API_KEY                  # set this in .env
+
+render:
+  min_seconds: 15
+  max_seconds: 60
+  encoder: auto        # auto = NVIDIA (h264_nvenc) if available, otherwise libx264
+  caption_font: Arial Black
+  highlight_color: "00E5FF"   # active-word colour (RRGGBB)
+
+web:
+  port: 8765

@@ -1,0 +1,98 @@
+{
+  "_note": "Prices in USD. The checkout server uses this file as the source of truth; keep it in sync with the prices shown on the pages. Benchmarked against US agency rates, Nov 2026.",
+  "usd_to_egp": 54.6,
+  "deposit_rate": 0.5,
+  "groups": {
+    "site": [
+      "launch",
+      "business",
+      "signature"
+    ],
+    "brand": [
+      "starter",
+      "full"
+    ],
+    "plan": [
+      "spark",
+      "amplify",
+      "dominate"
+    ]
+  },
+  "items": {
+    "launch": {
+      "name": "Website — Launch",
+      "usd": 1800,
+      "type": "once"
+    },
+    "business": {
+      "name": "Website — Business",
+      "usd": 4500,
+      "type": "once"
+    },
+    "signature": {
+      "name": "Website — Signature",
+      "usd": 9500,
+      "type": "once"
+    },
+    "ecom": {
+      "name": "Online store upgrade",
+      "usd": 3500,
+      "type": "once"
+    },
+    "copy": {
+      "name": "Full copywriting",
+      "usd": 1200,
+      "type": "once"
+    },
+    "care": {
+      "name": "Website care plan",
+      "usd": 149,
+      "type": "monthly"
+    },
+    "starter": {
+      "name": "Brand Starter",
+      "usd": 2500,
+      "type": "once"
+    },
+    "full": {
+      "name": "Full Brand Identity",
+      "usd": 7500,
+      "type": "once"
+    },
+    "spark": {
+      "name": "Spark plan",
+      "usd": 1500,
+      "type": "monthly"
+    },
+    "amplify": {
+      "name": "Amplify plan",
+      "usd": 3500,
+      "type": "monthly"
+    },
+    "dominate": {
+      "name": "Dominate plan",
+      "usd": 7500,
+      "type": "monthly"
+    },
+    "edits": {
+      "name": "10 short-form edits",
+      "usd": 1000,
+      "type": "once"
+    },
+    "ads": {
+      "name": "3 custom video ads",
+      "usd": 1500,
+      "type": "once"
+    },
+    "shoot": {
+      "name": "Brand photo shoot",
+      "usd": 1200,
+      "type": "once"
+    },
+    "film": {
+      "name": "Hero brand film",
+      "usd": 4500,
+      "type": "once"
+    }
+  }
+}
